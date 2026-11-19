@@ -1,0 +1,245 @@
+% !TeX program = xelatex
+% 模板：docs/templates/experiment_report.tex。
+% 依据：README.md、课堂PPT及实验者确认的六次测量和频率B类分量约定。
+% 重算：.venv/Scripts/python.exe scripts/lab6_young_modulus.py。
+\documentclass[12pt,a4paper]{ctexart}
+\usepackage[left=2cm,right=2cm,top=2.5cm,bottom=2cm]{geometry}
+\usepackage{graphicx,xeCJK,setspace,calc,enumitem,indentfirst,fontspec}
+\usepackage{amsmath,booktabs,float,caption,needspace}
+\setCJKmainfont{SimSun}[BoldFont=SimHei]
+\setCJKsansfont{SimHei}
+\setmainfont{Times New Roman}
+\captionsetup{font=small,labelsep=quad,skip=4pt}
+\newcommand{\coverval}[2]{\underline{\makebox[#1][l]{#2}}}
+\newcommand{\coverdate}[2]{\underline{\makebox[#1][c]{#2}}}
+\newcommand{\formulanotes}[1]{%
+  \par\begingroup\small\setstretch{1}%
+  \noindent\begin{tabular}{@{}p{0.49\linewidth}@{\hspace{0.02\linewidth}}p{0.49\linewidth}@{}}%
+    #1%
+  \end{tabular}\par\endgroup\vspace{3pt}%
+}
+\setlist[enumerate]{label=\arabic*.,leftmargin=2em,itemsep=0.2em,topsep=0pt,parsep=0pt}
+\newcommand{\theTitle}{物理实验报告}
+\newcommand{\expName}{动态法测量材料杨氏模量}
+\newcommand{\tableID}{}
+\newcommand{\teacher}{}
+\newcommand{\className}{}
+\newcommand{\studentName}{}
+\newcommand{\studentID}{}
+\newcommand{\expYear}{2026}
+\newcommand{\expMonth}{11}
+\newcommand{\expDay}{19}
+\newcommand{\expWeekday}{四}
+\newcommand{\expTime}{上午}
+\input{young_values.tex}
+
+\begin{document}
+\begin{titlepage}
+  \centering
+  \vspace*{1cm}
+  \includegraphics[width=0.45\textwidth]{../templates/ZJU-name.png}\par
+  \vspace{1.5cm}
+  {\heiti\fontsize{32pt}{40pt}\selectfont\theTitle\par}
+  \vspace{2.5cm}
+  {\fontsize{14pt}{22pt}\selectfont
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{r l}
+      \textbf{实验名称：} & \coverval{8cm}{\expName} \\[0.1cm]
+      \textbf{实验桌号：} & \coverval{8cm}{\tableID} \\[0.1cm]
+      \textbf{指导教师：} & \coverval{8cm}{\teacher} \\[0.5cm]
+      \textbf{班级：} & \coverval{8cm}{\className} \\[0.1cm]
+      \textbf{姓名：} & \coverval{8cm}{\studentName} \\[0.1cm]
+      \textbf{学号：} & \coverval{8cm}{\studentID} \\
+    \end{tabular}\par
+  }
+  \vspace{2cm}
+  {\fontsize{14pt}{20pt}\selectfont
+    \textbf{实验日期：}
+    \coverdate{1.2cm}{\expYear} 年
+    \coverdate{1cm}{\expMonth} 月
+    \coverdate{1cm}{\expDay} 日 \hspace{1cm}
+    星期 \coverdate{1cm}{\expWeekday} \expTime\par
+  }
+  \vfill
+  {\fontsize{14pt}{20pt}\selectfont 浙江大学物理实验教学中心\par}
+  \vspace*{1.5cm}
+\end{titlepage}
+
+\setstretch{1.5}
+\raggedbottom
+\section{预习报告}
+\input{prelab_content.tex}
+
+\clearpage
+\section{原始数据}
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox[c][3cm][c]{0.85\linewidth}{\centering 原始数据照片\\（公开版省略）}}
+  \caption{铜棒尺寸、质量和共振频率原始记录}
+\end{figure}
+
+\clearpage
+\section{结果与分析}
+\setstretch{1.2}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\subsection{数据处理与结果}
+\noindent\textbf{（1）铜棒参数与零点修正}
+
+长度和直径各测六次，质量测一次。直径按测微器零点读数修正：
+\[
+  d_i=d_{\text{读},i}-d_0,\qquad
+  \bar d=\YoungDiameterReading-\YoungZero=\YoungDiameter\,\mathrm{mm}.
+\]
+\formulanotes{
+  $d_{\text{读},i}$：第$i$次测微器直径读数（mm） & $d_0$：测微器零点读数（mm） \\
+  $d_i$：第$i$次修正直径（mm） & $\bar d$：六次修正直径的平均值（mm） \\
+  $i=1,\ldots,6$：测量次数 &
+}
+\begin{table}[H]
+  \centering\small\singlespacing
+  \caption{铜棒长度、直径及修正结果}
+  \renewcommand{\arraystretch}{1.14}
+  \setlength{\tabcolsep}{15pt}
+  \input{young_parameters_table.tex}
+\end{table}
+铜棒平均长度$\bar L=\YoungLength\,\mathrm{mm}$，质量$m=\YoungMass\,\mathrm g$。
+
+\medskip
+\noindent\textbf{（2）悬挂位置与共振频率}
+
+两侧悬点对称移动，记录各位置下信号峰峰值最大时的频率。
+\begin{table}[H]
+  \centering\small\singlespacing
+  \caption{悬挂位置与共振频率}
+  \renewcommand{\arraystretch}{1.10}
+  \setlength{\tabcolsep}{23pt}
+  \input{young_frequency_table.tex}
+\end{table}
+其中$x$为悬点距相应棒端的距离。35\,mm处接近波节，未找到共振峰，频率留空，不参与拟合。
+
+\clearpage
+\noindent\textbf{（3）二次拟合与杨氏模量}
+
+用九个有效点作最小二乘拟合：
+\[
+  f(x)=a(x-b)^2+c.
+\]
+\formulanotes{
+  $f$：共振频率（Hz） & $x$：悬点距棒端的距离（mm） \\
+  $a$：曲线二次项系数（Hz/mm$^2$） & $b$：最低点的悬挂位置（mm） \\
+  $c$：最低点频率，即自由共振基频（Hz） &
+}
+\begin{table}[H]
+  \centering\small\singlespacing
+  \caption{拟合参数及参数标准误差}
+  \renewcommand{\arraystretch}{1.18}
+  \setlength{\tabcolsep}{15pt}
+  \input{young_fit_parameters_table.tex}
+\end{table}
+参数标准误差由最小二乘拟合的协方差计算。拟合优度$R^2=\YoungRSquared$。
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.94\textwidth]{figures/young_resonance_fit.png}
+  \caption{悬挂位置与共振频率的二次拟合}
+\end{figure}
+自由共振基频为$f_1=c=\YoungFOne\,\mathrm{Hz}$。各量换算为SI单位，得
+\[
+  E=1.6067\,f_1^2\frac{\bar L^3m}{\bar d^4}
+   =\YoungE\,\mathrm{GPa}.
+\]
+\formulanotes{
+  $E$：杨氏模量 & $f_1$：自由共振基频（Hz） \\
+  $\bar L$、$\bar d$：平均长度、平均直径（m） & $m$：铜棒质量（kg）；$1\,\mathrm{GPa}=10^9\,\mathrm{Pa}$
+}
+
+\clearpage
+\subsection{误差分析}
+\noindent\textbf{铜棒参数与共振基频的不确定度}
+
+长度和直径平均值的A类标准不确定度为
+\[
+  u_A(\bar L)=\sqrt{\frac{\sum_{i=1}^6(L_i-\bar L)^2}{6(6-1)}},\qquad
+  u_A(\bar d)=\sqrt{\frac{\sum_{i=1}^6(d_i-\bar d)^2}{6(6-1)}}.
+\]
+\formulanotes{
+  $L_i$、$d_i$：第$i$次长度、修正直径 & $u_A(\bar L)$、$u_A(\bar d)$：两平均值的A类标准不确定度
+}
+长度、直径、质量和频率的仪器允差分别为0.2\,mm、0.004\,mm、0.001\,g和0.1\,Hz，均按均匀分布换算：
+\[
+  u_B=\frac{\Delta_{\text{仪}}}{\sqrt3},\qquad
+  u=\sqrt{u_A^2+u_B^2}.
+\]
+\formulanotes{
+  $\Delta_{\text{仪}}$：相应仪器允差 & $u_B$：B类标准不确定度 \\
+  $u$：合成标准不确定度 &
+}
+质量仅评定B类分量；频率的A类分量取拟合参数$c$的标准误差。
+\begin{table}[H]
+  \centering\small\singlespacing
+  \caption{各测量量的标准不确定度}
+  \renewcommand{\arraystretch}{1.2}
+  \setlength{\tabcolsep}{18pt}
+  \input{young_uncertainty_table.tex}
+\end{table}
+
+以三倍拟合标准误差估计频率误差，再合入仪器B类分量：
+\[
+  \Delta f_1=\sqrt{(\YoungFrequencyMultiplier s_c)^2+u_B(f_1)^2}
+           =\YoungDeltaFrequency\,\mathrm{Hz}.
+\]
+\formulanotes{
+  $s_c=\YoungFStandardError\,\mathrm{Hz}$：参数$c$的标准误差 & $\Delta f_1$：传播计算所用的频率不确定度估计
+}
+长度、直径和质量的传播分量取各自合成标准不确定度，按给定公式计算：
+\[
+  \frac{\Delta E}{E}
+  =\sqrt{\left(\frac{3\Delta L}{\bar L}\right)^2
+        +\left(\frac{4\Delta d}{\bar d}\right)^2
+        +\left(\frac{\Delta m}{m}\right)^2
+        +\left(\frac{2\Delta f_1}{f_1}\right)^2}
+  =\YoungRelativeUncertainty\%.
+\]
+\formulanotes{
+  $\Delta L$、$\Delta d$、$\Delta m$：长度、直径、质量的不确定度分量 & $\Delta E$：杨氏模量的不确定度估计 \\
+  $\Delta E/E$：杨氏模量的相对不确定度 &
+}
+最终结果为
+\[
+  \boxed{E=(\YoungERounded\pm\YoungDeltaERounded)\,\mathrm{GPa}}
+\]
+其中不确定度按上述课件方法估计。
+
+\subsection{实验探讨}
+
+拟合最低点为\YoungBFitRounded\,mm，接近理论节点位置$0.224\bar L=\YoungNode\,\mathrm{mm}$，
+说明节点附近的悬挂约束较小。所得杨氏模量为\YoungERounded\,GPa，
+主要误差来自尺寸读数和波节附近的共振判定。
+
+\clearpage
+\section{思考题}
+\begin{enumerate}[itemsep=1em]
+  \item \textbf{如何区分假的共振峰？}
+
+  轻按铜棒。若出现嗡嗡振动声，且示波器波形明显减小或消失，说明是铜棒本身的共振；
+  若按住后波形变化很小，则可能是装置带来的假峰。
+
+  \item \textbf{测量的实验条件是否满足杆振动模型的要求？}
+
+  近似满足。铜棒长径比约为\YoungAspect，两端没有夹持，采用小幅弯曲振动；
+  悬线和换能器仍会带来附加约束，与理想自由杆有一定差别。
+
+  \item \textbf{假如不完全满足，为什么仍能用这种方法测出横杆基频？}
+
+  悬点接近基振节点时，对铜棒振动的影响较小。
+  测量多个悬挂位置的共振频率，用二次拟合求最低点，就能估计自由杆的基频。
+
+  \item \textbf{能否观察$n=2,3$等高阶本征振动来测量杨氏模量？有什么困难？}
+
+  可以，测得高阶共振频率后，换用对应阶次的公式计算。
+  困难是高阶节点更多、悬点较难布置，多个振动模态也更容易混在一起，辨认共振峰较困难。
+\end{enumerate}
+
+\end{document}

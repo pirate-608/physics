@@ -1,0 +1,7 @@
+﻿record_type,trial,excitation_potential_V,excitation_energy_eV,u_A_energy_eV,u_B_energy_eV,u_energy_eV,reference_energy_eV,relative_error_percent
+trial,1,11.708333333,11.708333333,,,,,
+trial,2,11.733333333,11.733333333,,,,,
+trial,3,11.733333333,11.733333333,,,,,
+trial,4,11.683333333,11.683333333,,,,,
+trial,5,11.683333333,11.683333333,,,,,
+mean,,11.708333333,11.708333333,0.011180340,0.067598094,0.068516438,11.640000000,0.587056128

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1280" viewBox="0 0 1600 1280">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#17212b">
+<text x="55" y="60" font-size="34" fill="#17212b" text-anchor="start" font-weight="bold">斜入射：入射光已带有相位差，出射光程差必须减去它</text>
+<text x="55" y="104" font-size="23" fill="#64748b" text-anchor="start" font-weight="normal">上图使用你的光栅常数 d = 3332.94 nm、绿光 λ = 546.07 nm；角度以同一法线为基准。</text>
+<text x="55" y="165" font-size="26" fill="#17212b" text-anchor="start" font-weight="bold">(a) 垂直入射：正、负同级对称</text>
+<text x="825" y="165" font-size="26" fill="#17212b" text-anchor="start" font-weight="bold">(b) 斜入射：相对零级的角距也不同</text>
+<line x1="348.333" y1="505.556" x2="348.333" y2="238.889" stroke="#7c3aed" stroke-width="6" opacity="1"/>
+<line x1="63.889" y1="372.222" x2="748.333" y2="372.222" stroke="#64748b" stroke-width="1.7" opacity="1" stroke-dasharray="7 6"/>
+<text x="726.1111111111111" y="390.0" font-size="22" fill="#64748b" text-anchor="middle" font-weight="normal">法线</text>
+<line x1="81.667" y1="372.222" x2="348.333" y2="372.222" stroke="#0f766e" stroke-width="3.5" opacity="1"/>
+<line x1="207.000" y1="372.222" x2="249.667" y2="372.222" stroke="#0f766e" stroke-width="3.5" opacity="1"/>
+<polygon points="249.667,372.222 237.667,367.062 237.667,377.382" fill="#0f766e" stroke="#0f766e" stroke-width="1" opacity="1"/>
+<line x1="348.333" y1="372.222" x2="675.860" y2="258.626" stroke="#2563eb" stroke-width="3.5" opacity="1"/>
+<line x1="557.950" y1="299.521" x2="610.355" y2="281.345" stroke="#2563eb" stroke-width="3.5" opacity="1"/>
+<polygon points="610.355,281.345 597.326,280.403 600.708,290.153" fill="#2563eb" stroke="#2563eb" stroke-width="1" opacity="1"/>
+<text x="675.8600263938013" y="233.7373690095431" font-size="21" fill="#2563eb" text-anchor="middle" font-weight="normal">+2级  19.13°</text>
+<line x1="348.333" y1="372.222" x2="686.111" y2="372.222" stroke="#64748b" stroke-width="3.5" opacity="1"/>
+<line x1="564.511" y1="372.222" x2="618.556" y2="372.222" stroke="#64748b" stroke-width="3.5" opacity="1"/>
+<polygon points="618.556,372.222 606.556,367.062 606.556,377.382" fill="#64748b" stroke="#64748b" stroke-width="1" opacity="1"/>
+<text x="686.1111111111111" y="358.0" font-size="21" fill="#64748b" text-anchor="middle" font-weight="normal">零级  0.00°</text>
+<line x1="348.333" y1="372.222" x2="675.860" y2="485.818" stroke="#ea580c" stroke-width="3.5" opacity="1"/>
+<line x1="557.950" y1="444.924" x2="610.355" y2="463.099" stroke="#ea580c" stroke-width="3.5" opacity="1"/>
+<polygon points="610.355,463.099 600.708,454.292 597.326,464.042" fill="#ea580c" stroke="#ea580c" stroke-width="1" opacity="1"/>
+<text x="675.8600263938013" y="509.8181865460124" font-size="21" fill="#ea580c" text-anchor="middle" font-weight="normal">-2级  -19.13°</text>
+<text x="170.5555555555556" y="327.77777777777777" font-size="22" fill="#17212b" text-anchor="middle" font-weight="normal">入射角 i = 0°</text>
+<text x="348.33333333333337" y="212.22222222222223" font-size="23" fill="#7c3aed" text-anchor="middle" font-weight="normal">透射光栅</text>
+<text x="415" y="565" font-size="24" fill="#17212b" text-anchor="middle" font-weight="normal">相对零级的角距：+2级 19.13°；−2级 19.13°</text>
+<line x1="1118.333" y1="505.556" x2="1118.333" y2="238.889" stroke="#7c3aed" stroke-width="6" opacity="1"/>
+<line x1="833.889" y1="372.222" x2="1518.333" y2="372.222" stroke="#64748b" stroke-width="1.7" opacity="1" stroke-dasharray="7 6"/>
+<text x="1496.111111111111" y="390.0" font-size="22" fill="#64748b" text-anchor="middle" font-weight="normal">法线</text>
+<line x1="855.718" y1="418.528" x2="1118.333" y2="372.222" stroke="#0f766e" stroke-width="3.5" opacity="1"/>
+<line x1="979.147" y1="396.764" x2="1021.166" y2="389.356" stroke="#0f766e" stroke-width="3.5" opacity="1"/>
+<polygon points="1021.166,389.356 1008.452,386.358 1010.244,396.521" fill="#0f766e" stroke="#0f766e" stroke-width="1" opacity="1"/>
+<line x1="1118.333" y1="372.222" x2="1418.289" y2="198.428" stroke="#2563eb" stroke-width="3.5" opacity="1"/>
+<line x1="1310.305" y1="260.994" x2="1358.298" y2="233.187" stroke="#2563eb" stroke-width="3.5" opacity="1"/>
+<polygon points="1358.298,233.187 1345.328,234.738 1350.502,243.668" fill="#2563eb" stroke="#2563eb" stroke-width="1" opacity="1"/>
+<text x="1418.2890360680049" y="173.53933408500725" font-size="21" fill="#2563eb" text-anchor="middle" font-weight="normal">+2级  30.09°</text>
+<line x1="1118.333" y1="372.222" x2="1450.980" y2="313.568" stroke="#64748b" stroke-width="3.5" opacity="1"/>
+<line x1="1331.227" y1="334.683" x2="1384.450" y2="325.299" stroke="#64748b" stroke-width="3.5" opacity="1"/>
+<polygon points="1384.450,325.299 1371.737,322.301 1373.529,332.464" fill="#64748b" stroke="#64748b" stroke-width="1" opacity="1"/>
+<text x="1450.9795076841235" y="299.3455044325035" font-size="21" fill="#64748b" text-anchor="middle" font-weight="normal">零级  10.00°</text>
+<line x1="1118.333" y1="372.222" x2="1460.863" y2="425.620" stroke="#ea580c" stroke-width="3.5" opacity="1"/>
+<line x1="1337.552" y1="406.397" x2="1392.357" y2="414.941" stroke="#ea580c" stroke-width="3.5" opacity="1"/>
+<polygon points="1392.357,414.941 1381.295,407.994 1379.705,418.191" fill="#ea580c" stroke="#ea580c" stroke-width="1" opacity="1"/>
+<text x="1460.8628049319827" y="449.62015162147657" font-size="21" fill="#ea580c" text-anchor="middle" font-weight="normal">-2级  -8.86°</text>
+<text x="940.5555555555555" y="327.77777777777777" font-size="22" fill="#17212b" text-anchor="middle" font-weight="normal">入射角 i = 10°</text>
+<text x="1118.3333333333333" y="212.22222222222223" font-size="23" fill="#7c3aed" text-anchor="middle" font-weight="normal">透射光栅</text>
+<text x="1185" y="565" font-size="24" fill="#17212b" text-anchor="middle" font-weight="normal">相对零级的角距：+2级 20.09°；−2级 18.86°</text>
+<line x1="55.000" y1="610.000" x2="1545.000" y2="610.000" stroke="#cbd5e1" stroke-width="1.5" opacity="1"/>
+<text x="55" y="670" font-size="26" fill="#17212b" text-anchor="start" font-weight="bold">(c) 相邻两缝的光程差：把两条路放在同一对波面之间比较</text>
+<line x1="510.000" y1="1051.562" x2="510.000" y2="798.438" stroke="#7c3aed" stroke-width="5" opacity="1"/>
+<line x1="245.711" y1="927.443" x2="510.000" y2="831.250" stroke="#2563eb" stroke-width="3" opacity="1"/>
+<line x1="309.141" y1="904.357" x2="351.427" y2="888.966" stroke="#2563eb" stroke-width="3" opacity="1"/>
+<polygon points="351.427,888.966 338.386,888.221 341.915,897.919" fill="#2563eb" stroke="#2563eb" stroke-width="1" opacity="1"/>
+<line x1="510.000" y1="831.250" x2="642.281" y2="711.960" stroke="#ea580c" stroke-width="3" opacity="1"/>
+<line x1="592.014" y1="757.290" x2="613.179" y2="738.203" stroke="#ea580c" stroke-width="3" opacity="1"/>
+<polygon points="613.179,738.203 600.812,742.408 607.723,750.072" fill="#ea580c" stroke="#ea580c" stroke-width="1" opacity="1"/>
+<line x1="245.711" y1="1114.943" x2="510.000" y2="1018.750" stroke="#2563eb" stroke-width="3" opacity="1"/>
+<line x1="309.141" y1="1091.857" x2="351.427" y2="1076.466" stroke="#2563eb" stroke-width="3" opacity="1"/>
+<polygon points="351.427,1076.466 338.386,1075.721 341.915,1085.419" fill="#2563eb" stroke="#2563eb" stroke-width="1" opacity="1"/>
+<line x1="510.000" y1="1018.750" x2="684.054" y2="861.789" stroke="#ea580c" stroke-width="3" opacity="1"/>
+<line x1="617.914" y1="921.434" x2="645.762" y2="896.320" stroke="#ea580c" stroke-width="3" opacity="1"/>
+<polygon points="645.762,896.320 633.395,900.525 640.306,908.189" fill="#ea580c" stroke="#ea580c" stroke-width="1" opacity="1"/>
+<line x1="516.413" y1="1036.369" x2="434.649" y2="811.724" stroke="#2563eb" stroke-width="2" opacity="1" stroke-dasharray="6 5"/>
+<line x1="657.543" y1="994.861" x2="497.443" y2="817.326" stroke="#ea580c" stroke-width="2" opacity="1" stroke-dasharray="6 5"/>
+<line x1="449.739" y1="853.183" x2="510.000" y2="831.250" stroke="#2563eb" stroke-width="7" opacity="1"/>
+<line x1="510.000" y1="1018.750" x2="603.251" y2="934.656" stroke="#ea580c" stroke-width="7" opacity="1"/>
+<path d="M461.191,849.015 L465.360,860.467 L453.907,864.636" fill="none" stroke="#64748b" stroke-width="1.7" opacity="1"/>
+<path d="M594.201,942.818 L586.039,933.768 L595.089,925.606" fill="none" stroke="#64748b" stroke-width="1.7" opacity="1"/>
+<path d="M510.000,973.750 L509.738,973.751 L509.476,973.753 L509.215,973.757 L508.953,973.762 L508.691,973.769 L508.430,973.777 L508.168,973.787 L507.906,973.799 L507.645,973.812 L507.383,973.826 L507.122,973.842 L506.861,973.860 L506.600,973.879 L506.339,973.899 L506.078,973.921 L505.817,973.945 L505.557,973.970 L505.296,973.997 L505.036,974.025 L504.776,974.054 L504.516,974.085 L504.256,974.118 L503.997,974.152 L503.737,974.188 L503.478,974.225 L503.219,974.264 L502.960,974.304 L502.702,974.346 L502.444,974.389 L502.186,974.434 L501.928,974.480 L501.671,974.528 L501.414,974.577 L501.157,974.627 L500.900,974.680 L500.644,974.733 L500.388,974.789 L500.132,974.845 L499.877,974.903 L499.622,974.963 L499.368,975.024 L499.114,975.087 L498.860,975.151 L498.606,975.216 L498.353,975.283 L498.100,975.352 L497.848,975.422 L497.596,975.493 L497.345,975.566 L497.094,975.640 L496.843,975.716 L496.593,975.794 L496.343,975.872 L496.094,975.952 L495.845,976.034 L495.597,976.117 L495.349,976.202 L495.102,976.288 L494.855,976.375 L494.609,976.464" fill="none" stroke="#2563eb" stroke-width="1.8" opacity="1"/>
+<text x="487.49999999999994" y="960.625" font-size="23" fill="#2563eb" text-anchor="start" font-weight="normal">i</text>
+<path d="M510.000,880.938 L510.608,880.934 L511.215,880.923 L511.823,880.904 L512.430,880.878 L513.037,880.845 L513.643,880.804 L514.249,880.756 L514.854,880.700 L515.458,880.637 L516.062,880.566 L516.664,880.489 L517.266,880.403 L517.867,880.311 L518.466,880.211 L519.064,880.104 L519.661,879.989 L520.256,879.867 L520.850,879.738 L521.442,879.602 L522.033,879.458 L522.622,879.308 L523.208,879.150 L523.793,878.985 L524.376,878.812 L524.956,878.633 L525.535,878.447 L526.111,878.253 L526.685,878.053 L527.256,877.845 L527.824,877.630 L528.390,877.409 L528.953,877.181 L529.514,876.945 L530.071,876.703 L530.625,876.454 L531.177,876.199 L531.725,875.936 L532.270,875.667 L532.811,875.392 L533.349,875.110 L533.884,874.821 L534.415,874.525 L534.942,874.223 L535.466,873.915 L535.986,873.601 L536.502,873.280 L537.014,872.952 L537.522,872.619 L538.026,872.279 L538.526,871.933 L539.021,871.581 L539.512,871.224 L539.999,870.860 L540.481,870.490 L540.959,870.114 L541.432,869.733 L541.900,869.345 L542.363,868.952 L542.822,868.554 L543.276,868.149" fill="none" stroke="#ea580c" stroke-width="1.8" opacity="1"/>
+<text x="542.8125" y="888.4375" font-size="23" fill="#ea580c" text-anchor="start" font-weight="normal">θ</text>
+<circle cx="510.0" cy="831.25" r="4.5" fill="#17212b"/>
+<text x="524.0625" y="815.3125" font-size="24" fill="#17212b" text-anchor="start" font-weight="bold">A</text>
+<circle cx="510.0" cy="1018.75" r="4.5" fill="#17212b"/>
+<text x="489.37499999999994" y="1037.5" font-size="24" fill="#17212b" text-anchor="start" font-weight="bold">B</text>
+<circle cx="449.73866159188697" cy="853.1833334575958" r="4.5" fill="#17212b"/>
+<text x="432.8636615918869" y="836.3083334575958" font-size="24" fill="#17212b" text-anchor="start" font-weight="bold">C</text>
+<circle cx="603.2513610971816" cy="934.6564047928331" r="4.5" fill="#17212b"/>
+<text x="617.3138610971815" y="955.2814047928331" font-size="24" fill="#17212b" text-anchor="start" font-weight="bold">D</text>
+<text x="523.125" y="932.5" font-size="26" fill="#7c3aed" text-anchor="start" font-weight="normal">d</text>
+<text x="416.25" y="793.75" font-size="22" fill="#2563eb" text-anchor="middle" font-weight="normal">入射波面</text>
+<text x="627.1875" y="1009.375" font-size="22" fill="#ea580c" text-anchor="middle" font-weight="normal">出射波面</text>
+<text x="985" y="715" font-size="23" fill="#64748b" text-anchor="start" font-weight="normal">下图另取 i = 20°，θ = 42.04°</text>
+<text x="985" y="765" font-size="25" fill="#2563eb" text-anchor="start" font-weight="normal">C 与 B 在同一入射波面</text>
+<text x="985" y="810" font-size="25" fill="#ea580c" text-anchor="start" font-weight="normal">A 与 D 在同一出射波面</text>
+<text x="985" y="890" font-size="25" fill="#2563eb" text-anchor="start" font-weight="normal">A 路：入射多走 CA = d sin i</text>
+<text x="985" y="940" font-size="25" fill="#ea580c" text-anchor="start" font-weight="normal">B 路：出射多走 BD = d sin θ</text>
+<text x="985" y="1020" font-size="27" fill="#17212b" text-anchor="start" font-weight="bold">B 路 − A 路：</text>
+<text x="985" y="1070" font-size="30" fill="#17212b" text-anchor="start" font-weight="bold">δ = d(sin θ − sin i)</text>
+<text x="985" y="1120" font-size="27" fill="#17212b" text-anchor="start" font-weight="normal">明纹要求 δ = kλ</text>
+<text x="55" y="1215" font-size="25" fill="#17212b" text-anchor="start" font-weight="normal">斜入射使两缝在入射时已“不同步”；光栅方程同时计入入射段与出射段。</text>
+</g>
+</svg>

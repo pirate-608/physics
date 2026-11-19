@@ -1,0 +1,5 @@
+﻿row_type,color,line,trial,phi_1,phi_2,phi_1_prime,phi_2_prime,theta_arcsec,theta_dms,lambda_nm,d_nm,D_rad_per_nm,u_d_nm,u_D_rad_per_nm
+measurement,yellow,a,1,343°58′,163°58′,24°27′,204°28′,72885,20°14′45″,576.680754614,,,,
+measurement,yellow,b,1,343°53′,163°53′,24°33′,204°33′,73200,20°20′00″,579.067818616,,,,
+difference,yellow,b-a,,,,,,315,0°05′15″,2.38706400206,,0.000639766296245,,
+theory,yellow,"mean(a,b)",,,,,,73042.5,20°17′22.5″,,3332.94440754,0.000639766234075,,

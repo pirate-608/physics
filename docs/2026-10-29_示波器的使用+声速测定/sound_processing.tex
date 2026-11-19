@@ -1,0 +1,80 @@
+\noindent\textbf{（4）声速测定：逐差法}
+
+谐振频率为$f=\SoundFrequencyKHz\,\mathrm{kHz}$，三次温度读数为
+\SoundTemperatureOne、\SoundTemperatureTwo、\SoundTemperatureThree\,$^\circ$C，
+平均温度为$t=\SoundMeanTemperature\,{}^\circ\mathrm C$。该温度下的理论声速为
+\[
+  v_{\text{理论}}=331.45\sqrt{1+\frac{t/{}^\circ\mathrm C}{273.15}}\,\mathrm{m/s}
+  =\SoundTheorySpeed\,\mathrm{m/s}.
+\]
+\formulanotes{
+  $f$：超声波谐振频率 & $t$：三次环境温度的平均值 \\
+  $v_{\text{理论}}$：该温度下的理论声速 &
+}
+\begin{table}[H]
+  \centering\small\singlespacing
+  \caption{声速测定的接收端位置}
+  \renewcommand{\arraystretch}{1.08}
+  \setlength{\tabcolsep}{21pt}
+  \input{sound_positions_table.tex}
+\end{table}
+
+驻波法相邻极大位置间隔为半波长，按前后各六点配对：
+\[
+  \lambda_i=\frac{2(x_{i+6}-x_i)}{6},\qquad
+  \bar\lambda=\frac16\sum_{i=1}^{6}\lambda_i,\qquad
+  v_i=f\lambda_i,\qquad v=f\bar\lambda.
+\]
+\formulanotes{
+  $x_i$、$x_{i+6}$：第$i$、$i+6$个位置（$i=1,\ldots,6$） & $\lambda_i$：第$i$对位置所得波长 \\
+  $\bar\lambda$：六个逐差波长的平均值 & $v_i$：第$i$对声速；$v$：平均声速
+}
+相位法记录同一斜率直线再现的位置，相邻记录间距为一个波长（正、负斜率交替取点则为半波长），故
+$\lambda_i=(x_{i+6}-x_i)/6$，其余处理相同。计算时频率取Hz、波长取m。
+\begin{table}[H]
+  \centering\small\singlespacing
+  \caption{两种测量方法的逐差结果}
+  \renewcommand{\arraystretch}{1.1}
+  \setlength{\tabcolsep}{5pt}
+  \input{sound_difference_table.tex}
+\end{table}
+
+\clearpage
+\noindent\textbf{（5）声速测定：最小二乘法}
+
+两种方法各用全部12个位置拟合，保留截距：
+\[
+  x_i=a+bi,\qquad
+  b=\frac{\sum(i-\bar i)(x_i-\bar x)}{\sum(i-\bar i)^2},\qquad
+  a=\bar x-b\bar i.
+\]
+\formulanotes{
+  $a$：拟合截距（mm） & $b$：相邻记录间距（mm） \\
+  $\bar i$：12个序号的平均值 & $\bar x$：12个位置的平均值
+}
+驻波法取$\lambda=2b$，相位法取$\lambda=\SoundPhaseFactor b$，再由$v=f\lambda$求声速。
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figures/sound_linear_fit_zh.png}
+  \caption{接收端位置与序号的最小二乘拟合；$R^2$为决定系数}
+\end{figure}
+
+拟合所得的波长与声速为：
+\[
+\begin{aligned}
+  \text{驻波法：}\quad &\lambda=\SoundStandingFitWavelength\,\mathrm{mm},
+    &&v=\SoundStandingFitSpeed\,\mathrm{m/s};\\
+  \text{相位比较法：}\quad &\lambda=\SoundPhaseFitWavelength\,\mathrm{mm},
+    &&v=\SoundPhaseFitSpeed\,\mathrm{m/s}.
+\end{aligned}
+\]
+
+相对理论声速的百分偏差为：
+\[
+  E=\left|\frac{v-v_{\text{理论}}}{v_{\text{理论}}}\right|\times100\%.
+\]
+\formulanotes{
+  $E$：实验声速相对理论值的百分偏差 &
+}
+四组结果的汇总与比较见表\ref{tab:sound-summary}。
+

@@ -1,0 +1,4 @@
+# Optional public-mirror export and PDF audit tools.
+pypdf
+Pillow
+fonttools

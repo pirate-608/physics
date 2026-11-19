@@ -1,0 +1,4 @@
+interface:
+  display_name: "大物数据处理分析"
+  short_description: "复用项目脚本处理实验数据，生成结果表、拟合图和所需不确定度"
+  default_prompt: "使用 $physics-lab-data-analysis 按本次实验步骤处理已确认数据，生成结果表、拟合图和所需误差分析。"

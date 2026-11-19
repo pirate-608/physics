@@ -1,0 +1,599 @@
+@charset "UTF-8";
+:root {
+  /* == 字体设置 == */
+  --base-Latin-font: "Latin Modern Roman", "Latin Modern Roman 10", Times;
+  --base-Chinese-font: "家族宋", "宋体-简", "华文宋体", "Noto Serif CJK SC";
+  --base-font-size: 10.5pt;
+  --quote-font: "Latin Modern Roman", "Latin Modern Roman 10", Times,
+    "Times New Roman", "华文仿宋";
+  --quote-font-size: 1.1em;
+  --code-font: "Latin Modern Mono", "Latin Modern Mono 10", "Consolas", "Courier New";
+  --ui-font: "阿里巴巴普惠体 2.0", "微软雅黑";
+  --sourceMode-font: "SF Mono", "阿里巴巴普惠体 2.0", "微软雅黑";
+  --toc-font: "";
+  --toc-font-size: "";
+  --math-font-size: 1.1em;
+  --table-title-font: "";
+  --table-font: "";
+  --heading-Latin-font: var(--base-Latin-font);
+  --heading-Chinese-font: "家族宋", "宋体-简", "华文宋体", "Noto Serif CJK SC";
+  --title-Chinese-font: "家族宋", "宋体-简", "华文宋体", "Noto Serif CJK SC";
+  --title-font-size: 2em;
+  --h2-Chinese-font: "家族宋", "宋体-简", "华文宋体", "Noto Serif CJK SC";
+  --h2-font-size: 1.65em;
+  --h3-Chinese-font: "家族宋", "宋体-简", "华文宋体", "Noto Serif CJK SC";
+  --h3-font-size: 1.35em;
+  --h4-Chinese-font: "家族宋", "宋体-简", "华文宋体", "Noto Serif CJK SC";
+  --h4-font-size: 1.15em;
+  --h5-Chinese-font: "家族宋", "宋体-简", "华文宋体", "Noto Serif CJK SC";
+  --h5-font-size: 1.10em;
+  --h6-Chinese-font: "家族宋", "宋体-简", "华文宋体", "Noto Serif CJK SC";
+  --h6-font-size: 1.05em;
+  --strong-weight: 900;
+  --base-line-height: 1.618em;
+  /* == 页面设置 == */
+  --set-margin: 1.8cm 2cm 1.2cm 2cm !important;
+  /* == 控制设置 == */
+  --toc-show-title: none;
+  /* == 颜色设置 == */
+  --link-color-light: #2E67D3;
+  --link-color-dark: #8bb1f9;
+  /* == 二级标题强制分页 == */
+  --page-break-before-h2: auto;
+}
+
+/* Obsidian 预览容器 */
+.markdown-preview-view {
+  padding: 0 !important;
+  margin: 0 auto !important;
+  max-width: 21cm;
+  background-color: white;
+  font-family: var(--base-Latin-font), var(--base-Chinese-font), serif;
+  font-size: var(--base-font-size);
+  counter-reset: heading-h2 heading-h3 heading-h4 heading-h5 heading-h6;
+}
+
+@media print {
+  .markdown-preview-view {
+    padding: 0 !important;
+  }
+  h2 {
+    break-before: var(--page-break-before-h2);
+  }
+  h2:first-of-type {
+    break-before: avoid-page;
+  }
+  @page {
+    margin: 1.8cm 2cm 1.2cm 2cm !important;
+  }
+}
+
+@media screen {
+  .markdown-preview-view {
+    padding: var(--set-margin);
+    box-shadow: 0 0 24px 12px #cccccc;
+  }
+}
+
+/* 基础元素 */
+.markdown-preview-view .md-math-block,
+.markdown-preview-view .md-rawblock,
+.markdown-preview-view p {
+  margin-top: 1em;
+  margin-bottom: 1em;
+}
+
+.markdown-preview-view p {
+  text-align: left;
+  line-height: var(--base-line-height);
+}
+
+.markdown-preview-view a {
+  color: var(--link-color-light);
+}
+
+hr {
+  border-top: solid 1px #ddd;
+  margin-top: 1.8em;
+  margin-bottom: 1.8em;
+}
+
+img {
+  break-inside: avoid-page;
+}
+
+strong {
+  font-weight: var(--strong-weight);
+}
+
+.MathJax {
+  font-size: var(--math-font-size);
+}
+
+/* 元数据（YAML front matter）背景框 */
+pre.md-meta-block {
+  background: #cccccc;
+  padding: 1.4em;
+  font-family: var(--code-font), var(--ui-font), monospace;
+  font-size: 0.8em;
+}
+
+/* 标题样式 */
+.markdown-preview-view h1,
+.markdown-preview-view h2,
+.markdown-preview-view h3,
+.markdown-preview-view h4,
+.markdown-preview-view h5,
+.markdown-preview-view h6 {
+  font-weight: bold;
+  break-after: avoid-page !important;
+}
+
+.markdown-preview-view h1 {
+  font-family: var(--heading-Latin-font), var(--title-Chinese-font), serif;
+  text-align: center;
+  column-span: all;
+  font-size: var(--title-font-size);
+  font-weight: var(--strong-weight);
+}
+
+.markdown-preview-view h2 {
+  font-family: var(--heading-Latin-font), var(--h2-Chinese-font), serif;
+  font-size: var(--h2-font-size);
+  font-weight: var(--strong-weight);
+}
+
+.markdown-preview-view h3 {
+  font-family: var(--heading-Latin-font), var(--h3-Chinese-font), serif;
+  font-size: var(--h3-font-size);
+  line-height: var(--h3-font-size);
+  font-weight: var(--strong-weight);
+}
+
+.markdown-preview-view h4 {
+  font-family: var(--heading-Latin-font), var(--h4-Chinese-font), serif;
+  font-size: var(--h4-font-size);
+  line-height: var(--h4-font-size);
+}
+
+.markdown-preview-view h5 {
+  font-family: var(--heading-Latin-font), var(--h5-Chinese-font), serif;
+  font-size: var(--h5-font-size);
+  line-height: var(--h5-font-size);
+}
+
+.markdown-preview-view h6 {
+  font-family: var(--heading-Latin-font), var(--h6-Chinese-font), serif;
+  font-size: var(--h6-font-size);
+  line-height: var(--h5-font-size);
+}
+
+/* 脚注（编辑时） */
+.md-def-footnote {
+  display: flex;
+  position: relative;
+  font-size: 0.95em;
+  opacity: 1;
+  margin: 0;
+}
+.md-def-footnote:not(:first-child), .md-def-footnote + *:not(.md-def-footnote) {
+  margin-top: 1em;
+}
+.md-def-footnote + .md-def-footnote {
+  margin-top: 0.5em;
+}
+.md-def-footnote .md-def-name {
+  font-weight: inherit;
+  padding: 0;
+  flex-shrink: 0;
+  width: 3em;
+  margin-inline-start: -1ch;
+  white-space: nowrap;
+  text-align: left;
+}
+.md-def-footnote .md-def-name:before {
+  content: "［";
+  position: static;
+  color: inherit;
+}
+.md-def-footnote .md-def-name:after {
+  content: "］";
+  position: static;
+  color: inherit;
+}
+.md-def-footnote:hover .md-reverse-footnote-area {
+  position: absolute;
+  right: -6px;
+  display: inline;
+}
+
+/* 脚注（导出后） */
+.footnotes-area {
+  padding-inline-start: 2.5em;
+}
+.footnotes-area hr {
+  display: none;
+}
+.footnotes-area .footnote-line {
+  color: var(--text-color);
+  font-size: 0.95em;
+  margin-top: 0.5em;
+}
+.footnotes-area .footnote-line *:not(.md-fn-count) {
+  display: inline-block;
+  vertical-align: top;
+}
+.footnotes-area .footnote-line span.md-fn-count {
+  font-weight: inherit;
+  padding: 0;
+  margin-inline-start: -3em;
+  white-space: nowrap;
+  display: inline-block;
+  width: 2.5em;
+}
+.footnotes-area .footnote-line span.md-fn-count:before {
+  content: "［";
+  position: static;
+  color: inherit;
+}
+.footnotes-area .footnote-line span.md-fn-count:after {
+  content: "］";
+  position: static;
+  color: inherit;
+}
+.footnotes-area .footnote-line a.reversefootnote {
+  display: none;
+}
+
+/* 脚注上标 */
+sup.md-footnote {
+  display: inline;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  color: inherit;
+}
+sup.md-footnote a {
+  color: inherit !important;
+}
+sup.md-footnote:not(.md-expand) {
+  margin-inline: -0.44em;
+}
+sup.md-footnote:not(.md-expand):before {
+  content: "［";
+}
+sup.md-footnote:not(.md-expand):after {
+  content: "］";
+}
+
+/* 列表 */
+.markdown-preview-view ul {
+  list-style: disc;
+}
+.markdown-preview-view ul ul {
+  list-style: "–   ";
+}
+.markdown-preview-view ul ul ul {
+  list-style: "◦  ";
+}
+.markdown-preview-view ol {
+  list-style: decimal;
+}
+.markdown-preview-view ol ol {
+  counter-reset: liist;
+  list-style: none;
+}
+.markdown-preview-view ol ol > li {
+  counter-increment: liist;
+  position: relative;
+}
+.markdown-preview-view ol ol > li::before {
+  content: "(" counter(liist, lower-alpha) ")";
+  position: absolute;
+  left: -1.8em;
+}
+.markdown-preview-view ol ol ol {
+  counter-reset: liiist;
+  list-style: none;
+  margin: 0;
+}
+.markdown-preview-view ol ol ol > li {
+  counter-increment: liiist;
+  position: relative;
+}
+.markdown-preview-view ol ol ol > li::before {
+  content: counter(liiist, lower-roman) ".";
+  align-self: flex-end;
+  position: absolute;
+  left: -4.5em;
+  width: 4em;
+  text-align: right;
+}
+.markdown-preview-view ol,
+.markdown-preview-view ul {
+  padding-inline-start: 2em;
+}
+.markdown-preview-view li {
+  position: relative;
+}
+.markdown-preview-view li + li,
+.markdown-preview-view ul + ol > li,
+.markdown-preview-view ol + ul > li,
+.markdown-preview-view li > ul > li,
+.markdown-preview-view li > ol > li {
+  margin-top: -0.8em;
+}
+
+/* 任务列表 */
+.md-task-list-item > input {
+  margin-top: 0.42em;
+  margin-left: -1.5em;
+  width: 1em !important;
+  height: 1em !important;
+}
+
+/* 表格 */
+.markdown-preview-view table {
+  border-top: 1.2pt solid;
+  border-bottom: 1.2pt solid;
+  font-family: var(--table-font), var(--base-Latin-font), var(--base-Chinese-font), serif;
+  text-align: center;
+  break-inside: avoid-page;
+  border-spacing: 6px;
+  width: auto;
+  margin: 0 auto;
+}
+.markdown-preview-view table td {
+  padding: 2px;
+}
+.markdown-preview-view table tr {
+  padding: 2px;
+}
+.markdown-preview-view th {
+  padding: 0px 6px;
+}
+.markdown-preview-view thead {
+  border-bottom: 0.5pt solid;
+  font-family: var(--table-title-font), var(--heading-Latin-font), var(--heading-Chinese-font), serif !important;
+  font-weight: var(--strong-weight);
+}
+
+/* 引用 */
+blockquote {
+  font-style: normal;
+  font-family: var(--quote-font), var(--base-Latin-font), var(--base-Chinese-font), -apple-system, serif;
+  font-size: var(--quote-font-size);
+  padding-left: 2em;
+  padding-right: 2em;
+  margin-left: 0;
+}
+blockquote blockquote {
+  border-left: 4px solid hsl(0, 0%, 70%);
+  padding-left: calc(2ch - 4px);
+  padding-right: 0;
+  margin-left: -4px;
+  border-radius: 0;
+}
+
+/* 行内代码 */
+code {
+  font-family: var(--code-font), var(--ui-font), monospace;
+}
+h1 code, h2 code, h3 code, h4 code, h5 code, h6 code,
+p code,
+li code {
+  color: rgb(60, 112, 198);
+  background-color: #fefefe;
+  box-shadow: 0 0 1px 1px #c8d3df;
+  font-family: var(--code-font), var(--ui-font), monospace;
+  box-sizing: border-box;
+  border-right: 0px;
+  margin: 0 2px 0 2px;
+  padding: 0 2px 0 2px;
+  border-radius: 2px 2px 2px 2px;
+}
+
+/* 代码块 */
+.md-fences,
+.CodeMirror pre,
+.CodeMirror-wrap {
+  font-size: 1em;
+}
+.CodeMirror-code pre,
+.CodeMirror-sizer {
+  font-family: var(--code-font), var(--ui-font), monospace;
+}
+
+/* 目录（[TOC] 生成） */
+.md-toc {
+  font-size: var(--toc-font-size);
+}
+.md-toc-content {
+  margin-left: 2em;
+  counter-reset: toc-h2 toc-h3 toc-h4 toc-h5 toc-h6;
+  break-after: page;
+}
+.md-toc-inner {
+  margin-left: 0 !important;
+  color: var(--text-color) !important;
+}
+.md-toc-item {
+  color: var(--text-color) !important;
+}
+.md-toc-h2,
+.md-toc-h3,
+.md-toc-h4,
+.md-toc-h5,
+.md-toc-h6 {
+  font-size: var(--toc-font-size);
+  font-family: var(--toc-font), var(--base-Latin-font), var(--base-Chinese-font), serif;
+}
+.md-toc-h2 {
+  font-weight: var(--strong-weight);
+}
+/* ===== 优化后的封面样式 ===== */
+.cover {
+  width: 100%;
+  min-height: 0;           /* 取消强制占满，由内容自然撑开 */
+  border: none;
+  margin: 0 auto;
+  text-align: center;
+  padding: 2cm 0 1cm 0;    /* 上下留白，左右自动 */
+  box-sizing: border-box;
+  break-after: page;        /* 封面后分页 */
+  page-break-after: always;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; /* 内容从顶部开始，通过 margin 调整间距 */
+}
+
+/* 校徽图片 */
+.cover-logo {
+  width: 100%;
+  margin-bottom: 8mm;
+}
+.cover-logo img {
+  width: 40%;
+  max-width: 360px;
+  height: auto;
+}
+
+/* 主标题 */
+.cover-title {
+  font-size: 36pt;
+  font-weight: 700;
+  letter-spacing: 10pt;
+  line-height: 1.2;
+  margin-bottom: 15mm;      /* 增加标题下方空间 */
+}
+
+/* 个人信息容器 */
+.cover-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto 10mm auto;
+}
+
+/* 每一行 */
+.cover-row {
+  display: flex;
+  justify-content: flex-start;
+  align-items: baseline;
+  width: 100%;
+  margin: 4pt 0;            /* 行间距适当增大 */
+}
+
+/* 标签（冒号前） */
+.cover-label {
+  flex: 0 0 7em;
+  text-align: right;
+  padding-right: 0.5em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* 下划线部分 */
+.cover-underline {
+  flex: 0 0 80mm;
+  border-bottom: 1px solid #000;
+  text-align: center;
+  line-height: 1.6;          /* 提高行高，避免文字贴边 */
+  min-height: 1.6em;         /* 确保即使内容为空也有高度 */
+}
+
+/* 日期行 */
+.cover-date {
+  margin: 8mm auto 6mm auto;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 2px;
+  font-size: 14pt;
+}
+.cover-date .date-label {
+  font-weight: 700;
+  margin-right: 2px;
+}
+.cover-date .date-underline {
+  display: inline-block;
+  width: 12mm;
+  border-bottom: 1px solid #000;
+  text-align: center;
+  line-height: 1.4;
+}
+.cover-date .date-placeholder {
+  display: inline-block;
+  width: 10mm;
+}
+
+/* 辅助信息（选课系统日期 + 教学中心） */
+.cover-extra {
+  margin: 5mm auto 8mm auto;
+  line-height: 1.8;
+}
+.extra-line {
+  color: #666;
+  font-size: 12pt;
+}
+.institute {
+  font-size: 14pt;
+  margin-top: 2mm;
+}
+
+/* 补做说明 */
+.cover-supplement {
+  margin-top: 10mm;
+  text-align: left;
+  width: 85%;
+  margin-left: auto;
+  margin-right: auto;
+  color: #666;
+  font-size: 12pt;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+.supplement-label {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.supplement-content {
+  font-weight: 500;
+  white-space: nowrap;
+}
+/* ===== 封面样式更新 ===== */
+.cover {
+  /* 原有样式保持不变，只需调整间距 */
+  padding: 2cm 0 0.5cm 0;   /* 减少底部留白，因为删除了多余内容 */
+}
+
+/* 个人信息区统一字体大小 14pt */
+.cover-info {
+  font-size: 14pt;          /* 与日期行一致 */
+  margin-bottom: 8mm;       /* 适当缩小底部间距 */
+}
+
+/* 确保下划线的行高适配大字体 */
+.cover-underline {
+  line-height: 1.6;
+  min-height: 1.6em;
+}
+
+/* 日期行原有字体 14pt 保持不变 */
+.cover-date {
+  font-size: 14pt;
+  margin: 6mm auto 6mm auto; /* 微调间距 */
+}
+
+/* 浙江大学物理实验教学中心单独样式 */
+.institute {
+  font-size: 14pt;
+  margin-top: 4mm;
+  line-height: 1.8;
+}

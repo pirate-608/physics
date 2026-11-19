@@ -1,0 +1,90 @@
+# Python 环境、缓存和测试产物
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# 本地环境变量（示例配置可提交）
+.env
+.env.*
+!.env.example
+!.env.template
+
+# LaTeX 编译中间产物；正式 PDF、TeX 和图表保留
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.xdv
+*.dvi
+*.nav
+*.snm
+*.vrb
+*.bcf
+*.blg
+*.run.xml
+
+# 编辑器、笔记软件工作区和系统文件
+.vscode/
+.idea/
+.obsidian/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+
+# Office 锁文件、自动保存和临时文件
+~$*
+.~lock.*#
+*.tmp
+*.temp
+.tmp/
+tmp/
+temp/
+
+# 工作区内的个人文件和误放入实验目录的其他课程文稿
+/profile.*
+/data/raw/lab4/第二部分_理论视角与案例背景_重回汉唐.docx
+/data/raw/lab4/第四部分：重回汉唐的平衡机制.docx
+
+# 含视频的超大课件（约285 MiB），仅在本地保留
+/docs/2026-10-29_示波器的使用+声速测定/materials/声速的测定2025.pptx
+
+# Private original photos and signatures
+/data/raw/lab1/lab1_raw_data.jpg
+/data/raw/lab1/lab1_raw_data1.jpg
+/data/raw/lab1/lab1_raw_data2.jpg
+/data/raw/lab2/lab2_raw_data​.jpg
+/data/raw/lab3/lab3_raw_data.jpg
+/data/raw/lab4/lab​4_v​_​sound​_raw_data.jpg
+/data/raw/lab4/raw​_data1​.jpg
+/data/raw/lab5/raw​_data​.jpg
+/data/raw/lab6/raw​.jpg
+/docs/2026-09-24_分光计的调整和使用+光栅衍射/lab1_raw_data.jpg
+/docs/2026-10-15_光电效应测定普朗克常数/assets/images/raw​.jpg
+/docs/2026-10-15_光电效应测定普朗克常数/figures/raw_data.jpg
+/docs/2026-10-22_碰撞实验/figures/raw_data.jpg
+/docs/2026-10-29_示波器的使用+声速测定/figures/raw_data1.jpg
+/docs/2026-10-29_示波器的使用+声速测定/figures/sound_raw_data.jpg
+/docs/2026-11-12_弗兰克赫兹实验/figures/franck_hertz_raw_data.jpg
+/docs/2026-11-19_动态法测量材料杨氏模量/figures/young_raw_data.jpg
+/docs/templates/lab1_raw_data.jpg
+/docs/templates/signature.png
+/data/raw/**/*.jpg
+/data/raw/**/*.jpeg
+/data/raw/**/*.png

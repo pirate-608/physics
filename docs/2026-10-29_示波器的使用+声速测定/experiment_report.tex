@@ -1,0 +1,214 @@
+% !TeX program = xelatex
+% 模板：docs/templates/experiment_report.tex。
+% 内容依据：示波器讲义、声速的测定2025.pptx及steps/中的步骤图。
+% 重算：python scripts/lab4_oscilloscope.py；python scripts/lab4_sound.py。
+\documentclass[12pt,a4paper]{ctexart}
+\usepackage[left=2cm,right=2cm,top=2.5cm,bottom=2cm]{geometry}
+\usepackage{graphicx,xeCJK,setspace,calc,enumitem,indentfirst,fontspec}
+\usepackage{amsmath,amssymb,booktabs,float,caption,textcomp,needspace}
+\setCJKmainfont{SimSun}[BoldFont=SimHei]
+\setCJKsansfont{SimHei}
+\setmainfont{Times New Roman}
+\captionsetup{font=small,labelsep=quad,skip=4pt}
+\newcommand{\coverval}[2]{\underline{\makebox[#1][l]{#2}}}
+\newcommand{\coverdate}[2]{\underline{\makebox[#1][c]{#2}}}
+\newcommand{\formulanotes}[1]{%
+  \par\begingroup\small\setstretch{1}%
+  \noindent\begin{tabular}{@{}p{0.49\linewidth}@{\hspace{0.02\linewidth}}p{0.49\linewidth}@{}}%
+    #1%
+  \end{tabular}\par\endgroup\vspace{3pt}%
+}
+\setlist[enumerate]{label=\arabic*.,leftmargin=2em,itemsep=0.2em,topsep=0pt,parsep=0pt}
+\newcommand{\theTitle}{物理实验报告}
+\newcommand{\expName}{示波器的使用+声速测定}
+\newcommand{\tableID}{}
+\newcommand{\teacher}{}
+\newcommand{\className}{}
+\newcommand{\studentName}{}
+\newcommand{\studentID}{}
+\newcommand{\expYear}{2026}
+\newcommand{\expMonth}{10}
+\newcommand{\expDay}{29}
+\newcommand{\expWeekday}{四}
+\newcommand{\expTime}{上午}
+\input{oscilloscope_values.tex}
+\input{sound_values.tex}
+
+\begin{document}
+\begin{titlepage}
+  \centering
+  \vspace*{1cm}
+  \includegraphics[width=0.45\textwidth]{ZJU-name.png}\par
+  \vspace{1.5cm}
+  {\heiti\fontsize{32pt}{40pt}\selectfont\theTitle\par}
+  \vspace{2.5cm}
+  {\fontsize{14pt}{22pt}\selectfont
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{r l}
+      \textbf{实验名称：} & \coverval{8cm}{\expName} \\[0.1cm]
+      \textbf{实验桌号：} & \coverval{8cm}{\tableID} \\[0.1cm]
+      \textbf{指导教师：} & \coverval{8cm}{\teacher} \\[0.5cm]
+      \textbf{班级：} & \coverval{8cm}{\className} \\[0.1cm]
+      \textbf{姓名：} & \coverval{8cm}{\studentName} \\[0.1cm]
+      \textbf{学号：} & \coverval{8cm}{\studentID} \\
+    \end{tabular}
+  }\par
+  \vspace{2.5cm}
+  {\fontsize{14pt}{20pt}\selectfont
+    \textbf{实验日期：}
+    \coverdate{1.2cm}{\expYear} 年
+    \coverdate{1cm}{\expMonth} 月
+    \coverdate{1cm}{\expDay} 日 \hspace{1cm}
+    星期 \coverdate{1cm}{\expWeekday} \expTime
+  }\par
+  \vfill
+  {\fontsize{14pt}{20pt}\selectfont 浙江大学物理实验教学中心}
+  \vspace*{1.5cm}
+\end{titlepage}
+
+\setstretch{1.5}
+\raggedbottom
+\section{预习报告}
+\input{prelab_content.tex}
+
+\clearpage
+\section{原始数据}
+第一周：示波器调整和使用。
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox[c][3cm][c]{0.85\linewidth}{\centering 原始数据照片\\（公开版省略）}}
+  \caption{示波器实验原始记录}
+\end{figure}
+
+\clearpage
+第二周：声速测定。
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox[c][3cm][c]{0.85\linewidth}{\centering 原始数据照片\\（公开版省略）}}
+  \caption{声速测定原始记录}
+\end{figure}
+
+\clearpage
+\section{结果与分析}
+\setstretch{1.2}
+\setlength{\intextsep}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\subsection{数据处理与结果}
+
+\noindent\textbf{（1）李萨如图形测未知频率（X-Y模式）}
+\[
+  f_{yi}=\frac{n_{xi}}{n_{yi}}f_{xi},\qquad
+  \bar f_y=\frac16\sum_{i=1}^{6}f_{yi}.
+\]
+\formulanotes{
+  $f_{xi}$：第$i$组X通道已知频率 & $f_{yi}$：第$i$组Y通道待测频率 \\
+  $n_{yi}$：竖直辅助线的最大交点数 & $n_{xi}$：水平辅助线的最大交点数 \\
+  $\bar f_y$：六组待测频率的平均值 & $i=1,\ldots,6$：组号
+}
+\begin{table}[H]
+  \centering\small\singlespacing
+  \caption{李萨如图形法的频率数据与结果}
+  \renewcommand{\arraystretch}{1.12}
+  \setlength{\tabcolsep}{13pt}
+  \input{lissajous_table.tex}
+\end{table}
+
+\smallskip
+\noindent\textbf{（2）二极管正向导通电压（光标法）}
+\[
+  U_{\text{导通}}=\frac12U_{1p-p}-U_{2p}=\DiodeVoltage\,\mathrm V.
+\]
+\formulanotes{
+  $U_{\text{导通}}$：二极管正向导通电压 & $U_{1p-p}$：CH1输入电压峰峰值 \\
+  $U_{2p}$：CH2输出相对零电平的正峰值 &
+}
+\begin{table}[H]
+  \centering\small\singlespacing
+  \caption{二极管正向导通电压}
+  \renewcommand{\arraystretch}{1.12}
+  \setlength{\tabcolsep}{17pt}
+  \input{diode_table.tex}
+\end{table}
+
+\smallskip
+\noindent\textbf{（3）R-C电路输入、输出相位差（光标法）}
+\[
+  \Delta\varphi=\frac{\Delta t}{T}\times360^\circ=\PhaseDifference^\circ.
+\]
+\formulanotes{
+  $\Delta\varphi$：输入、输出信号的相位差 & $\Delta t$：两波形对应同相位点的时间差 \\
+  $T$：信号周期 &
+}
+\begin{table}[H]
+  \centering\small\singlespacing
+  \caption{R-C电路的时间读数与相位差}
+  \renewcommand{\arraystretch}{1.12}
+  \setlength{\tabcolsep}{17pt}
+  \input{rc_phase_table.tex}
+\end{table}
+
+\clearpage
+\input{sound_processing.tex}
+
+\subsection{误差分析}
+
+\noindent\textbf{李萨如图形测未知频率}
+
+六组频率为\FrequencyMin～\FrequencyMax\,Hz。平均值的A类标准不确定度为
+\[
+  u_A(\bar f_y)=\sqrt{\frac{\sum_{i=1}^6(f_{yi}-\bar f_y)^2}{6(6-1)}}
+              =\FrequencyA\,\mathrm{Hz}.
+\]
+\formulanotes{
+  $u_A(\bar f_y)$：六组频率平均值的A类标准不确定度 &
+}
+频率结果为$\bar f_y=(\MeanFrequencyRounded\pm\FrequencyARounded)\,\mathrm{Hz}$（A类标准不确定度）。
+
+\input{sound_error.tex}
+
+\subsection{实验探讨}
+
+\begin{table}[H]
+  \centering\small\singlespacing
+  \caption{两种测量方法与两种处理方法的四组结果}
+  \label{tab:sound-summary}
+  \renewcommand{\arraystretch}{1.16}
+  \setlength{\tabcolsep}{5.5pt}
+  \input{sound_summary_table.tex}
+\end{table}
+
+由表\ref{tab:sound-summary}可见，同一方法的两种处理所得声速接近，最小二乘法的A类不确定度更小。
+四组声速均比理论值高\SoundMinError\%～\SoundMaxError\%，相位比较法更接近理论声速。
+
+\clearpage
+\section{思考题}
+
+\noindent\textbf{（一）示波器的使用}
+\medskip
+
+\noindent\textbf{1. 示波器的电压和时间测量精度如何影响测量结果的精度？}
+
+电压读数误差直接进入导通电压，时间读数误差进入频率与相位差；放大波形并对准光标可减小读数误差。
+
+\smallskip
+\noindent\textbf{2. 讨论李萨如图形测量未知信号频率的优点与不足。}
+
+优点：已知$f_x$即可由交点比求$f_y=(n_x/n_y)f_x$，不必测周期。
+不足：图形须稳定，交点较多时计数易错，也不易判断是否已调到最稳定。
+
+\smallskip
+\noindent\textbf{3. RC电路常用作电路的低通滤波器，请结合实验进行讨论。}
+
+以电容两端为输出时，低频信号衰减小、高频信号衰减大，起低通滤波作用。本实验测得输入、输出的相位差为\PhaseDifference$^\circ$。
+
+\smallskip
+\noindent\textbf{4. 示波器频谱的精度和测量范围受什么因素影响，又如何影响测量？}
+
+记录时间越长，频率分辨率越高；测量上限由示波器带宽和采样率决定，采样率不足会出现混叠。
+
+\input{sound_questions.tex}
+
+\end{document}

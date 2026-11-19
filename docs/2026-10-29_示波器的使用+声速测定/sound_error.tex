@@ -1,0 +1,36 @@
+\needspace{5\baselineskip}
+\smallskip
+\noindent\textbf{声速测定}
+
+逐差法由六个波长的离散性评定均值的A类标准不确定度：
+\[
+  u_A(\bar\lambda)=\sqrt{\frac{\sum_{i=1}^{6}(\lambda_i-\bar\lambda)^2}{6(6-1)}}.
+\]
+\formulanotes{
+  $u_A(\bar\lambda)$：逐差波长均值的A类标准不确定度 &
+}
+最小二乘法由拟合残差评定斜率的不确定度：
+\[
+  u_A(b)=\sqrt{\frac{\sum_{i=1}^{12}(x_i-a-bi)^2}
+                       {(12-2)\sum_{i=1}^{12}(i-\bar i)^2}}.
+\]
+\formulanotes{
+  $u_A(b)$：拟合斜率的A类标准不确定度 & $x_i-a-bi$：第$i$个位置的拟合残差
+}
+逐差法取$u_A(\lambda)=u_A(\bar\lambda)$；最小二乘法中，驻波法取$u_A(\lambda)=2u_A(b)$，
+相位法取$u_A(\lambda)=u_A(b)$。按不确定度传播关系
+\[
+  \frac{u_v}{v}=\sqrt{\left(\frac{u_f}{f}\right)^2+
+                          \left(\frac{u_\lambda}{\lambda}\right)^2}.
+\]
+\formulanotes{
+  $u_v$：声速标准不确定度 & $u_f$：谐振频率标准不确定度 \\
+  $u_\lambda$：波长标准不确定度 &
+}
+频率与位置读数的仪器允差未记录，本次评定的是位置数据项$u_A(v)=f\,u_A(\lambda)$，
+四种处理的数值见表\ref{tab:sound-summary}。
+
+主要误差来自空程差和人眼判位。反转初期旋钮与接收端位移不同步，位置差会失真；
+固定零偏可由位置差或拟合截距消除。极大值附近振幅变化平缓，李萨如直线的状态
+也难以精确判定；越过目标后回调会把判位误差与空程差叠加。测量时应退回足够距离后
+同向逼近，并重复判位。

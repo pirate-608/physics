@@ -1,0 +1,4 @@
+interface:
+  display_name: "大物实验报告"
+  short_description: "将处理结果写入现有实验报告，统一章节并完成探讨和思考题"
+  default_prompt: "使用 $physics-lab-report 将数据处理结果落实到本项目实验报告，补齐指定的探讨和思考题并检查整体结构。"

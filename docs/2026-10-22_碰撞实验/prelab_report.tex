@@ -1,0 +1,108 @@
+% !TeX program = xelatex
+% 模板：docs/templates/prelab-template.tex。
+% 内容依据：materials/碰撞实验2025.pptx，第3、11、13至22、27页。
+% 本次指导教师未提供，封面留空。
+\documentclass[12pt,a4paper]{ctexart}
+\usepackage[left=2cm,right=2cm,top=2.5cm,bottom=2cm]{geometry}
+\usepackage{graphicx,xeCJK,setspace,calc,enumitem,indentfirst,fontspec,amsmath}
+\setCJKmainfont{SimSun}[BoldFont=SimHei]
+\setCJKsansfont{SimHei}
+\setmainfont{Times New Roman}
+\newcommand{\coverline}[1]{\underline{\makebox[#1]{}}}
+\newcommand{\coverval}[2]{\underline{\makebox[#1][l]{#2}}}
+\newcommand{\coverdate}[2]{\underline{\makebox[#1][c]{#2}}}
+\newcommand{\theTitle}{物理实验预习报告}
+\newcommand{\expName}{碰撞实验}
+\newcommand{\teacher}{}
+\newcommand{\className}{}
+\newcommand{\studentName}{}
+\newcommand{\studentID}{}
+\newcommand{\expYear}{2026}
+\newcommand{\expMonth}{10}
+\newcommand{\expDay}{22}
+\newcommand{\expWeekday}{四}
+\newcommand{\expTime}{上午}
+\newcommand{\formulanotes}[1]{%
+  \par\begingroup\small\setstretch{1}%
+  \noindent\begin{tabular}{@{}p{0.49\linewidth}@{\hspace{0.02\linewidth}}p{0.49\linewidth}@{}}%
+    #1%
+  \end{tabular}\par\endgroup
+}
+
+\begin{document}
+\begin{titlepage}
+  \centering
+  \vspace*{1cm}
+  \includegraphics[width=0.45\textwidth]{ZJU-name.png}
+  \vspace{1.5cm}
+
+  {\heiti\fontsize{32pt}{40pt}\selectfont\textbf{\theTitle}}
+  \vspace{2.5cm}
+
+  {\fontsize{14pt}{22pt}\selectfont
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{r l}
+      \textbf{实验名称：} & \coverval{8cm}{\expName} \\[0.1cm]
+      \textbf{指导教师：} & \coverval{8cm}{\teacher} \\[0.5cm]
+      \textbf{班级：} & \coverval{8cm}{\className} \\[0.1cm]
+      \textbf{姓名：} & \coverval{8cm}{\studentName} \\[0.1cm]
+      \textbf{学号：} & \coverval{8cm}{\studentID} \\
+    \end{tabular}
+  }
+  \vspace{2.5cm}
+
+  {\fontsize{14pt}{20pt}\selectfont
+    \textbf{实验日期：}
+    \coverdate{1.2cm}{\expYear} 年
+    \coverdate{1cm}{\expMonth} 月
+    \coverdate{1cm}{\expDay} 日 \hspace{1cm}
+    星期 \coverdate{1cm}{\expWeekday} \expTime
+  }
+  \vfill
+  {\fontsize{14pt}{20pt}\selectfont 浙江大学物理实验教学中心}
+  \vspace*{1.5cm}
+\end{titlepage}
+
+\setstretch{1.5}
+\raggedbottom
+\section*{1. 实验综述}
+
+目的：验证动量守恒，研究空气阻力、动能损耗及恢复系数。
+
+先比较斜轨加速度与重力加速度沿轨道分量，测得导轨倾斜角，再调平导轨。用光电门测速，
+由两门间的动能变化求平均阻力，取较宽速度范围、至少6个点检验阻力与速度的线性关系；
+再设计弹性和完全非弹性碰撞，比较碰前后动量、动能：
+\[
+  |v|=\frac dt,\qquad
+  P=\sum_{i=1}^{2}m_i v_i,\qquad
+  E=\frac12\sum_{i=1}^{2}m_i v_i^2,\qquad
+  e=\frac{v_{2,1}-v_{1,1}}{v_{1,0}-v_{2,0}}.
+\]
+\formulanotes{
+  $d$：挡光片宽度 & $t$：遮光时间 \\
+  $v$（$v_i$）：有符号速度 & $m_i$：第$i$个滑块的质量 \\
+  $P$：系统总动量 & $E$：系统总动能 \\
+  $v_{i,0}$：第$i$个滑块碰前速度 & $v_{i,1}$：第$i$个滑块碰后速度 \\
+  $e$：恢复系数 & $i=1,2$：滑块编号
+}
+理想弹性碰撞$e=1$、动能守恒；完全非弹性碰撞$e=0$、碰后共速。
+
+\vspace{0.3cm}
+\section*{2. 实验重点}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,itemsep=0.2em,topsep=0pt,parsep=0pt]
+  \item 先开气泵再放滑块；结束先取滑块再关泵，沿导轨轴向轻推。
+  \item 纵、横两方向均调平：静态近乎静止，动态两光电门测速差小于1\%。
+  \item 按情形选col或S2模式；col每门触发两次，S2碰撞后按停止键读数。
+\end{enumerate}
+
+\vspace{0.3cm}
+\section*{3. 实验难点}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,itemsep=0.2em,topsep=0pt,parsep=0pt]
+  \item 统一速度正负及测量时序，避免混淆碰前、碰后或不同滑块的读数。
+  \item 光电门间距适当，既完整测得碰撞前后速度，又减小阻力做功。
+  \item 碰前总动量不宜过小；完全非弹性碰撞须可靠粘连，避免滑块偏转。
+\end{enumerate}
+
+\end{document}

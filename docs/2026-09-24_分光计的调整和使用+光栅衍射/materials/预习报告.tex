@@ -1,0 +1,116 @@
+% !TeX program = xelatex
+% 基于 docs/templates/prelab-template.tex，内容依据 materials 中的讲义与课件。
+\documentclass[12pt, a4paper]{ctexart}
+
+% ================= 宏包引入 =================
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xeCJK}
+\usepackage{setspace}
+\usepackage{calc}
+\usepackage{enumitem}
+\usepackage{indentfirst}
+\usepackage{fontspec}
+\usepackage{amsmath}
+
+% ================= 页面设置 =================
+\geometry{
+  a4paper,
+  left=2cm,
+  right=2cm,
+  top=2.5cm,
+  bottom=2cm
+}
+
+% ================= 字体设置 =================
+\setCJKmainfont{SimSun}[BoldFont=SimHei]
+\setCJKsansfont{SimHei}
+\setmainfont{Times New Roman}
+
+% ================= 封面命令 =================
+\newcommand{\coverline}[1]{\underline{\makebox[#1]{}}}
+\newcommand{\coverval}[2]{\underline{\makebox[#1][l]{#2}}}
+\newcommand{\coverdate}[2]{\underline{\makebox[#1][c]{#2}}}
+
+% ================= 封面信息 =================
+\newcommand{\theTitle}{物理实验预习报告}
+\newcommand{\expName}{分光计的调整和使用 + 光栅衍射}
+\newcommand{\teacher}{}
+\newcommand{\className}{}
+\newcommand{\studentName}{}
+\newcommand{\studentID}{}
+\newcommand{\expYear}{2026}
+\newcommand{\expMonth}{09}
+\newcommand{\expDay}{24}
+\newcommand{\expWeekday}{四}
+\newcommand{\expTime}{上午}
+
+\newcommand{\SchoolLogo}{%
+  \IfFileExists{../../templates/ZJU-name.png}{%
+    \includegraphics[width=0.45\textwidth]{../../templates/ZJU-name.png}%
+  }{%
+    {\heiti\fontsize{26pt}{34pt}\selectfont 浙江大学}%
+  }%
+}
+
+\begin{document}
+
+% ================= 封面 =================
+\begin{titlepage}
+  \centering
+  \vspace*{1cm}
+  \SchoolLogo
+
+  \vspace{1.5cm}
+
+  {\heiti\fontsize{32pt}{40pt}\selectfont
+  \textbf{\theTitle}}
+
+  \vspace{2.5cm}
+
+  {\fontsize{14pt}{22pt}\selectfont
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{r l}
+      \textbf{实验名称：} & \coverval{8cm}{\expName} \\[0.1cm]
+      \textbf{指导教师：} & \coverval{8cm}{\teacher} \\[0.5cm]
+      \textbf{班级：}     & \coverval{8cm}{\className} \\[0.1cm]
+      \textbf{姓名：}     & \coverval{8cm}{\studentName} \\[0.1cm]
+      \textbf{学号：}     & \coverval{8cm}{\studentID} \\
+    \end{tabular}
+  }
+
+  \vspace{2.5cm}
+
+  {\fontsize{14pt}{20pt}\selectfont
+    \textbf{实验日期：}
+    \coverdate{1.2cm}{\expYear} 年
+    \coverdate{1cm}{\expMonth} 月
+    \coverdate{1cm}{\expDay} 日 \hspace{1cm}
+    星期 \coverdate{1cm}{\expWeekday} \expTime
+  }
+
+  \vfill
+  {\fontsize{14pt}{20pt}\selectfont 浙江大学物理实验教学中心}
+  \vspace*{1.5cm}
+\end{titlepage}
+
+% ================= 正文 =================
+\setstretch{1.5}
+
+\section*{1. 实验综述}
+\textbf{（简述本实验的目的、原理、方法和内容，不超过200字。）}
+
+目的：了解分光计结构，掌握其调整与使用方法，并用以测量三棱镜顶角、折射率以及光栅常数和汞灯谱线波长。
+
+原理与方法：分光计是精密测角仪，调整须达到“等高共轴、两个焦距、三个垂直”——平行光管发出平行光、望远镜调焦至无穷远，且望远镜光轴、平行光管光轴、载物台平面均垂直于仪器主轴，调节按光路逆行顺序进行。测量时用棱脊分束法或自准直法测顶角；用掠入射法、最小偏向角法测折射率；将光栅面调至垂直平行光管，由光栅方程$d\sin\theta=k\lambda$以汞灯绿线（546.07 nm）一级衍射角求光栅常数$d$与角色散率$d\theta/d\lambda=k/(d\cos\theta)$，再反求紫、蓝、黄谱线波长。两游标窗均需读数取平均以消除偏心差。
+
+\section*{2. 实验重点}
+\textbf{（简述本实验的学习重点，不超过100字。）}
+
+分光计的结构与自准直调焦原理；“等高共轴、两个焦距、三个垂直”的调整标准与顺序；逐次减半法；双游标读数消除偏心差；棱脊分束法测顶角；光栅方程与角色散率，由已知波长定标$d$后再测未知波长。
+
+\section*{3. 实验难点}
+\textbf{（简述本实验的实现难点，不超过100字。）}
+
+望远镜与平行光管调焦须同时做到清晰且无视差；逐次减半法需在两反射面间反复交替调节，调好后望远镜与载物台的倾角螺钉不能再动；双游标读数须规范并修正过$0^\circ/360^\circ$；衍射谱线弱，需仔细对准叉丝竖线。
+\end{document}

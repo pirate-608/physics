@@ -1,0 +1,4 @@
+interface:
+  display_name: "大物原始数据整理"
+  short_description: "识别手写实验记录、核对模糊读数，并整理为 Markdown 和 CSV"
+  default_prompt: "使用 $physics-lab-data-intake 整理本项目的原始数据图片，核对疑点并生成 Markdown 和 CSV。"

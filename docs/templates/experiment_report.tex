@@ -1,0 +1,141 @@
+% !TeX program = xelatex
+\documentclass[12pt, a4paper]{ctexart}
+
+% ================= 宏包引入 =================
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xeCJK}
+\usepackage{setspace}
+\usepackage{calc}
+\usepackage{enumitem}
+\usepackage{indentfirst}
+\usepackage{fontspec}
+
+% ================= 页面设置 =================
+\geometry{
+  a4paper,
+  left=2cm,
+  right=2cm,
+  top=2.5cm,
+  bottom=2cm
+}
+
+% ================= 字体设置 =================
+\setCJKmainfont{SimSun}[BoldFont=SimHei]
+\setCJKsansfont{SimHei}
+\setmainfont{Times New Roman}
+
+% ================= 自定义下划线命令 =================
+\newcommand{\coverline}[1]{\underline{\makebox[#1]{}}}
+
+% ================= 封面信息（在这里修改） =================
+\newcommand{\theTitle}{物理实验报告}
+\newcommand{\expName}{这里填实验名称}
+\newcommand{\tableNo}{01}      % 实验桌号
+\newcommand{\teacher}{这里填指导教师}
+\newcommand{\className}{1234}
+\newcommand{\studentName}{张三}
+\newcommand{\studentID}{123456}
+\newcommand{\expYear}{2025}
+\newcommand{\expMonth}{07}
+\newcommand{\expDay}{20}
+\newcommand{\expWeekday}{日}
+\newcommand{\expTime}{上/下午}
+
+% ================= 图片容错处理 =================
+\newcommand{\SchoolLogo}{%
+  \IfFileExists{ZJU-name.png}{%
+    \includegraphics[width=0.45\textwidth]{ZJU-name.png}%
+  }{%
+    \fbox{\parbox[c][2cm][c]{0.45\textwidth}{\centering
+    校名艺术字\\(请放置 ZJU-name.png)}}%
+  }%
+}
+
+\begin{document}
+
+% ================= 封面开始 =================
+\begin{titlepage}
+  \centering
+
+  % 1. 校名艺术字
+  \vspace*{1cm}
+  \SchoolLogo
+
+  \vspace{1.5cm}
+
+  % 2. 主标题
+  {\CJKfamily{SimHei}\fontsize{32pt}{40pt}\selectfont
+  \textbf{\theTitle}}
+
+  \vspace{2.5cm}
+
+  % 3. 个人信息区（比预习报告多了一行实验桌号）
+  {\fontsize{14pt}{22pt}\selectfont
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{r l}
+      \textbf{实验名称：} & \coverline{8cm} \\[0.1cm]
+      \textbf{实验桌号：} & \coverline{8cm} \\[0.1cm]
+      \textbf{指导教师：} & \coverline{8cm} \\[0.5cm]
+      \textbf{班级：}     & \coverline{8cm} \\[0.1cm]
+      \textbf{姓名：}     & \coverline{8cm} \\[0.1cm]
+      \textbf{学号：}     & \coverline{8cm} \\
+    \end{tabular}
+  }
+
+  \vspace{2.5cm}
+
+  % 4. 日期区
+  {\fontsize{14pt}{20pt}\selectfont
+    \textbf{实验日期：}
+    \coverline{1.2cm} 年
+    \coverline{1cm} 月
+    \coverline{1cm} 日 \hspace{1cm}
+    星期 \coverline{1cm} 上/下午
+  }
+
+  \vfill
+
+  % 5. 教学中心
+  {\fontsize{14pt}{20pt}\selectfont 浙江大学物理实验教学中心}
+
+  \vspace*{1.5cm}
+\end{titlepage}
+% ================= 封面结束 =================
+
+% ================= 正文开始 =================
+\setstretch{1.5} % 1.5倍行距
+
+\section{预习报告}
+\textit{（注：将已经写好的“物理实验预习报告”内容拷贝过来。）}
+\vspace{0.5cm}
+
+\section{原始数据}
+\textit{（将有学生和老师签名的“自备数据记录草稿纸”的扫描或手机拍摄图粘贴在下方。）}
+\vspace{1cm}
+% 贴图示例：
+% \begin{center}
+%     \includegraphics[width=0.8\textwidth]{your-data-image.jpg}
+% \end{center}
+\vspace{1cm}
+
+\section{结果与分析}
+\subsection{数据处理与结果}
+（列出数据表格、选择数据处理方法、给定测量或计算结果。）
+
+\vspace{0.5cm}
+
+\subsection{误差分析}
+（运用测量误差、相对误差、不确定度等分析实验结果。）
+
+\vspace{0.5cm}
+
+\subsection{实验探讨}
+（对实验内容、现象和结果的小结，不超过100字。）
+
+\vspace{0.5cm}
+
+\section{思考题}
+（解答教材或讲义或老师指定的思考题。）
+
+\end{document}

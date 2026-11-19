@@ -1,0 +1,244 @@
+% !TeX program = xelatex
+% 模板：docs/templates/experiment_report.tex。
+% 内容依据：materials/碰撞实验2025.pptx，steps/F_air.png、col.png、qa.png。
+% 重算数据和图：在仓库根目录运行 .venv/Scripts/python scripts/lab3_collision.py。
+\documentclass[12pt,a4paper]{ctexart}
+\usepackage[left=2cm,right=2cm,top=2.5cm,bottom=2cm]{geometry}
+\usepackage{graphicx,xeCJK,setspace,calc,enumitem,indentfirst,fontspec}
+\usepackage{amsmath,amssymb,booktabs,float,caption}
+\setCJKmainfont{SimSun}[BoldFont=SimHei]
+\setCJKsansfont{SimHei}
+\setmainfont{Times New Roman}
+\captionsetup{font=small,labelsep=quad,skip=4pt}
+\setlength{\textfloatsep}{10pt}
+\setlength{\intextsep}{6pt}
+\newcommand{\coverval}[2]{\underline{\makebox[#1][l]{#2}}}
+\newcommand{\coverdate}[2]{\underline{\makebox[#1][c]{#2}}}
+\newcommand{\formulanotes}[1]{%
+  \par\begingroup\small\setstretch{1}%
+  \noindent\begin{tabular}{@{}p{0.49\linewidth}@{\hspace{0.02\linewidth}}p{0.49\linewidth}@{}}%
+    #1%
+  \end{tabular}\par\endgroup\vspace{3pt}%
+}
+\newcommand{\theTitle}{物理实验报告}
+\newcommand{\expName}{碰撞实验}
+\newcommand{\tableID}{}
+\newcommand{\teacher}{}
+\newcommand{\className}{}
+\newcommand{\studentName}{}
+\newcommand{\studentID}{}
+\newcommand{\expYear}{2026}
+\newcommand{\expMonth}{10}
+\newcommand{\expDay}{22}
+\newcommand{\expWeekday}{四}
+\newcommand{\expTime}{上午}
+\input{collision_values.tex}
+
+\begin{document}
+\begin{titlepage}
+  \centering
+  \vspace*{1cm}
+  \includegraphics[width=0.45\textwidth]{ZJU-name.png}
+  \vspace{1.5cm}
+
+  {\heiti\fontsize{32pt}{40pt}\selectfont\theTitle}
+  \vspace{2.5cm}
+
+  {\fontsize{14pt}{22pt}\selectfont
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{r l}
+      \textbf{实验名称：} & \coverval{8cm}{\expName} \\[0.1cm]
+      \textbf{实验桌号：} & \coverval{8cm}{\tableID} \\[0.1cm]
+      \textbf{指导教师：} & \coverval{8cm}{\teacher} \\[0.5cm]
+      \textbf{班级：} & \coverval{8cm}{\className} \\[0.1cm]
+      \textbf{姓名：} & \coverval{8cm}{\studentName} \\[0.1cm]
+      \textbf{学号：} & \coverval{8cm}{\studentID} \\
+    \end{tabular}
+  }
+  \vspace{2.5cm}
+
+  {\fontsize{14pt}{20pt}\selectfont
+    \textbf{实验日期：}
+    \coverdate{1.2cm}{\expYear} 年
+    \coverdate{1cm}{\expMonth} 月
+    \coverdate{1cm}{\expDay} 日 \hspace{1cm}
+    星期 \coverdate{1cm}{\expWeekday} \expTime
+  }
+  \vfill
+  {\fontsize{14pt}{20pt}\selectfont 浙江大学物理实验教学中心}
+  \vspace*{1.5cm}
+\end{titlepage}
+
+\setstretch{1.5}
+\raggedbottom
+\section{预习报告}
+\input{prelab_content.tex}
+
+\clearpage
+\section{原始数据}
+
+两滑块质量分别为$m_1=\MassOne\,\mathrm{kg}$、$m_2=\MassTwo\,\mathrm{kg}$。
+从实验者看，光电门1在左、光电门2在右，向右为正。
+单滑块阻力实验使用$m_1$；原始速度、加速度单位分别为cm/s、cm/s$^2$。
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox[c][3cm][c]{0.85\linewidth}{\centering 原始数据照片\\（公开版省略）}}
+  \caption{原始实验数据记录}
+\end{figure}
+
+\clearpage
+\section{结果与分析}
+\setstretch{1.2}
+\setlength{\intextsep}{4pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\subsection{数据处理与结果}
+
+\noindent\textbf{（1）空气阻力与速度}
+
+每组速度取两次通过光电门的均值，加速度采用原始记录，按国际单位制计算：
+\[
+  v_i=\frac{u_{1i}+u_{2i}}2,\qquad f_i=m_1 a_i.
+\]
+\formulanotes{
+  $u_{1i}$：第$i$组光电门1的速度 & $u_{2i}$：第$i$组光电门2的速度 \\
+  $v_i$：第$i$组两门平均速度 & $a_i$：第$i$组记录的加速度 \\
+  $f_i$：第$i$组有符号空气阻力 & $i=1,\ldots,6$：组号
+}
+
+\begin{table}[H]
+  \centering\small\singlespacing
+  \caption{单滑块空气阻力数据与计算结果}
+  \label{tab:air}
+  \renewcommand{\arraystretch}{1.12}
+  \setlength{\tabcolsep}{13pt}
+  \input{air_table.tex}
+\end{table}
+
+剔除第5组后，对其余5组作最小二乘拟合。以下求和与均值仅计参与拟合的数据：
+\[
+  K=\frac{\sum_i(v_i-\bar v)(f_i-\bar f)}{\sum_i(v_i-\bar v)^2},
+  \qquad b=\bar f-K\bar v.
+\]
+\formulanotes{
+  $K$：拟合斜率（kg/s） & $b$：拟合截距（N） \\
+  $\bar v$：所用5组平均速度的均值 & $\bar f$：所用5组阻力的均值
+}
+所用5组均值为$\bar v=\AirMeanV\,\mathrm{m/s}$、$\bar a=\AirMeanA\,\mathrm{m/s^2}$，
+其中$\bar a$为所用加速度的均值。
+\[
+  f=(\AirSlopeMilli\times10^{-3}\,\mathrm{kg/s})\,v
+       \AirInterceptMilli\times10^{-3}\,\mathrm N,
+  \qquad R^2=\AirRSquared.
+\]
+\formulanotes{
+  $v$：拟合自变量，即两门平均速度 & $f$：拟合得到的阻力 \\
+  $R^2$：决定系数，反映线性拟合程度 &
+}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.80\textwidth]{figures/air_resistance_fit_zh.png}
+  \caption{空气阻力与速度的最小二乘拟合，数字为组号；第5组按粗大误差剔除}
+\end{figure}
+
+\clearpage
+\noindent\textbf{（2）两种对碰的动量、动能与恢复系数}
+
+分别计算碰前、碰后的总动量和总动能，速度及动量均保留正负号：
+\[
+\begin{aligned}
+  P_1&=m_1v_{10}+m_2v_{20}, & P_2&=m_1v_{11}+m_2v_{21},\\
+  E_1&=\tfrac12m_1v_{10}^2+\tfrac12m_2v_{20}^2,
+    & E_2&=\tfrac12m_1v_{11}^2+\tfrac12m_2v_{21}^2.
+\end{aligned}
+\]
+\formulanotes{
+  $v_{10}$：滑块1碰前速度 & $v_{20}$：滑块2碰前速度 \\
+  $v_{11}$：滑块1碰后速度 & $v_{21}$：滑块2碰后速度 \\
+  $P_1$：碰前总动量 & $P_2$：碰后总动量 \\
+  $E_1$：碰前总动能 & $E_2$：碰后总动能
+}
+\[
+  \Delta P=P_2-P_1,\qquad \Delta E=E_2-E_1,\qquad
+  e=\frac{v_{21}-v_{11}}{v_{10}-v_{20}}.
+\]
+\formulanotes{
+  $\Delta P$：总动量变化 & $\Delta E$：总动能变化 \\
+  $e$：恢复系数 & $\Delta P/P_1$：动量相对差值 \\
+  $\Delta E/E_1$：动能相对变化 &
+}
+
+\begin{table}[H]
+  \centering\small\singlespacing
+  \caption{a：完全弹性对碰的数据与计算结果}
+  \label{tab:elastic}
+  \renewcommand{\arraystretch}{1.15}
+  \setlength{\tabcolsep}{4.3pt}
+  \input{collision_a_table.tex}
+\end{table}
+
+a组$e$为\ElasticMinE～\ElasticMaxE，平均值为\ElasticMeanE；
+动能减少\ElasticLossMin\%～\ElasticLossMax\%，与理想弹性碰撞存在偏离。
+
+\clearpage
+\begin{table}[H]
+  \centering\small\singlespacing
+  \caption{b：完全非弹性对碰的数据与计算结果}
+  \label{tab:inelastic}
+  \renewcommand{\arraystretch}{1.15}
+  \setlength{\tabcolsep}{4.3pt}
+  \input{collision_b_table.tex}
+\end{table}
+
+碰后两滑块粘连，一侧光电门速度为人为造成的无效读数，另一侧为碰后的共同速度，故$e=0$；
+b组动能减少
+\InelasticLossMin\%～\InelasticLossMax\%。
+
+\noindent{\small 注：我整理时认为，自己b第3组的速度可能读数有误，实际共速可能为$1.33\,\mathrm{cm/s}$；若按此值计算，
+$\Delta P=\BThreeHypDeltaScaled\times10^{-4}\,\mathrm{kg\,m/s}$，
+$\Delta P/P_1=\BThreeHypRelative\%$；原表仍保留$3.33\,\mathrm{cm/s}$及对应结果。}
+
+\subsection{误差分析}
+
+a组$|\Delta P/P_1|$为\ElasticPMin\%～\ElasticPMax\%，
+b组为\InelasticPMin\%～\InelasticPMax\%。
+相对差值偏大的主要原因是初始总动量过小：两滑块质量接近，手动相向释放时速率容易接近，
+初始动量大幅抵消，较小的$|P_1|$放大了测速偏差及外力冲量造成的动量相对差值。
+改进时应有意拉开两滑块的初始速率，增大$|P_1|$。
+
+导轨残余倾斜或滑块接触导轨会产生外力冲量，门间阻力也使测得速度偏离碰撞瞬时速度。
+碰撞中的形变、振动等会造成动能损耗。应进一步调平导轨，适当缩短测速距离。
+
+剔除第5组后，空气阻力拟合的$R^2=\AirRSquared$，其余数据近似呈线性关系。
+仍可通过扩大速度范围、增加重复测量并保持导轨水平及气流稳定来改善测量。
+
+\subsection{实验探讨}
+
+\begin{itemize}
+  \item 空气阻力与速度的关系测定：剔除第5组后，阻力与速度近似呈线性关系。
+  \item 动能变化：弹性对碰的平均恢复系数为\ElasticMeanE，存在动能损耗；完全非弹性对碰共速且动能显著减少。
+  \item 动量守恒：本实验中初始总动量较小，导致测量误差被放大，与守恒相比，动量的变化较大甚至超过50%。
+\end{itemize}
+\section{思考题}
+
+\noindent\textbf{1. 本实验的假设前提“碰撞前、后的速度均保持不变”是否合理？}
+
+作为短时间近似是合理的：气垫导轨调平后外力较小，测速至碰撞的短时间内速度变化较小。
+实际仍有阻力，应使光电门靠近碰撞位置，以减小这一近似带来的偏差。
+
+\smallskip
+\noindent\textbf{2. 还有其他的方法测量速度吗？}
+
+可以用视频逐帧追踪滑块位置，或用激光、超声位移传感器记录位置随时间的变化，再由位移与时间求速度。
+
+\smallskip
+\noindent\textbf{3. 利用气垫导轨你还能设计哪些实验？}
+
+可用斜轨研究匀加速运动、检验牛顿第二定律；用弹簧连接滑块研究简谐振动及阻尼；
+用滑块与悬挂砝码组成系统研究机械能转化。
+
+\end{document}

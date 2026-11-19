@@ -1,0 +1,185 @@
+{
+  "length_mm": 159.5,
+  "diameter_reading_mean_mm": 6.001333333333332,
+  "zero_reading_mm": 0.031,
+  "diameter_mm": 5.970333333333333,
+  "mass_g": 37.463,
+  "fit": {
+    "a_Hz_per_mm2": 0.01110734463276964,
+    "b_mm": 35.281281790436225,
+    "c_Hz": 742.1962963342933,
+    "standard_errors": [
+      0.0010255550943712465,
+      0.8942798014560013,
+      0.2775282618304054
+    ],
+    "covariance_abc": [
+      [
+        1.0517632515908165e-06,
+        -0.0007072248571594678,
+        -0.00017643586734050973
+      ],
+      [
+        -0.0007072248571594676,
+        0.7997363632921851,
+        0.05659901707103661
+      ],
+      [
+        -0.00017643586734050973,
+        0.056599017071036595,
+        0.07702193611460606
+      ]
+    ],
+    "r_squared": 0.9796866026810833,
+    "sse_Hz2": 1.919796610169364,
+    "degrees_of_freedom": 6,
+    "residual_standard_deviation_Hz": 0.5656554620039428,
+    "used_points": 9
+  },
+  "fit_rows": [
+    {
+      "index": 1,
+      "position_mm": 5.0,
+      "position_over_length": 0.03134796238244514,
+      "frequency_Hz": 752.6,
+      "fit_frequency_Hz": 752.3812429378536,
+      "residual_Hz": 0.21875706214643742,
+      "fit_used": 1
+    },
+    {
+      "index": 2,
+      "position_mm": 10.0,
+      "position_over_length": 0.06269592476489028,
+      "frequency_Hz": 749.6,
+      "fit_frequency_Hz": 749.295480225989,
+      "residual_Hz": 0.30451977401105523,
+      "fit_used": 1
+    },
+    {
+      "index": 3,
+      "position_mm": 15.0,
+      "position_over_length": 0.09404388714733543,
+      "frequency_Hz": 746.2,
+      "fit_frequency_Hz": 746.7650847457628,
+      "residual_Hz": -0.5650847457627606,
+      "fit_used": 1
+    },
+    {
+      "index": 4,
+      "position_mm": 20.0,
+      "position_over_length": 0.12539184952978055,
+      "frequency_Hz": 744.4,
+      "fit_frequency_Hz": 744.7900564971751,
+      "residual_Hz": -0.3900564971751237,
+      "fit_used": 1
+    },
+    {
+      "index": 5,
+      "position_mm": 25.0,
+      "position_over_length": 0.15673981191222572,
+      "frequency_Hz": 743.6,
+      "fit_frequency_Hz": 743.370395480226,
+      "residual_Hz": 0.22960451977405683,
+      "fit_used": 1
+    },
+    {
+      "index": 6,
+      "position_mm": 30.0,
+      "position_over_length": 0.18808777429467086,
+      "frequency_Hz": 742.2,
+      "fit_frequency_Hz": 742.5061016949153,
+      "residual_Hz": -0.30610169491524175,
+      "fit_used": 1
+    },
+    {
+      "index": 7,
+      "position_mm": 35.0,
+      "position_over_length": 0.219435736677116,
+      "frequency_Hz": null,
+      "fit_frequency_Hz": 742.1971751412431,
+      "residual_Hz": null,
+      "fit_used": 0
+    },
+    {
+      "index": 8,
+      "position_mm": 40.0,
+      "position_over_length": 0.2507836990595611,
+      "frequency_Hz": 743.3,
+      "fit_frequency_Hz": 742.4436158192093,
+      "residual_Hz": 0.8563841807906556,
+      "fit_used": 1
+    },
+    {
+      "index": 9,
+      "position_mm": 45.0,
+      "position_over_length": 0.28213166144200624,
+      "frequency_Hz": 743.5,
+      "fit_frequency_Hz": 743.2454237288141,
+      "residual_Hz": 0.254576271185897,
+      "fit_used": 1
+    },
+    {
+      "index": 10,
+      "position_mm": 50.0,
+      "position_over_length": 0.31347962382445144,
+      "frequency_Hz": 744.0,
+      "fit_frequency_Hz": 744.6025988700572,
+      "residual_Hz": -0.6025988700572498,
+      "fit_used": 1
+    }
+  ],
+  "uncertainties": [
+    {
+      "quantity": "L",
+      "value": 159.5,
+      "unit": "mm",
+      "tolerance": 0.2,
+      "u_A": 0.06831300510639761,
+      "u_B": 0.11547005383792516,
+      "u_combined": 0.13416407864998753,
+      "delta_for_propagation": 0.13416407864998753,
+      "propagated_relative_contribution": 0.002523462294357132
+    },
+    {
+      "quantity": "d",
+      "value": 5.970333333333333,
+      "unit": "mm",
+      "tolerance": 0.004,
+      "u_A": 0.0006146362971527755,
+      "u_B": 0.002309401076758503,
+      "u_combined": 0.002389793110524635,
+      "delta_for_propagation": 0.002389793110524635,
+      "propagated_relative_contribution": 0.001601112016430999
+    },
+    {
+      "quantity": "m",
+      "value": 37.463,
+      "unit": "g",
+      "tolerance": 0.001,
+      "u_A": 0.0,
+      "u_B": 0.0005773502691896258,
+      "u_combined": 0.0005773502691896258,
+      "delta_for_propagation": 0.0005773502691896258,
+      "propagated_relative_contribution": 1.54112129084597e-05
+    },
+    {
+      "quantity": "f1",
+      "value": 742.1962963342933,
+      "unit": "Hz",
+      "tolerance": 0.1,
+      "u_A": 0.2775282618304054,
+      "u_B": 0.05773502691896258,
+      "u_combined": 0.2834700503544235,
+      "delta_for_propagation": 0.8345841829107402,
+      "propagated_relative_contribution": 0.0022489580910946354
+    }
+  ],
+  "frequency_error_multiplier": 3.0,
+  "young_modulus_Pa": 105891879593.67288,
+  "delta_young_modulus_Pa": 396062124.997664,
+  "relative_uncertainty_percent": 0.3740250211040063,
+  "standard_young_uncertainty_Pa": 326640897.7195781,
+  "standard_relative_uncertainty_percent": 0.30846642723970985,
+  "theoretical_node_mm": 35.728,
+  "aspect_ratio": 26.715426274356545
+}

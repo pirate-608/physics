@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="640" viewBox="0 0 1600 640">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#17212b">
+<text x="55" y="60" font-size="34" fill="#17212b" text-anchor="start" font-weight="bold">谱线倾斜：先看零级狭缝像，再检查光栅姿态</text>
+<text x="55" y="104" font-size="23" fill="#64748b" text-anchor="start" font-weight="normal">将各级视场并列示意；实际需转动望远镜分别观察。叉丝已调成竖直。</text>
+<ellipse cx="145" cy="340" rx="67" ry="70" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<line x1="145.000" y1="278.000" x2="145.000" y2="402.000" stroke="#64748b" stroke-width="1.5" opacity="1" stroke-dasharray="5 5"/>
+<line x1="86.000" y1="340.000" x2="204.000" y2="340.000" stroke="#64748b" stroke-width="1.5" opacity="1" stroke-dasharray="5 5"/>
+<line x1="145.000" y1="288.000" x2="145.000" y2="392.000" stroke="#15803d" stroke-width="6" opacity="1"/>
+<text x="145" y="450" font-size="21" fill="#17212b" text-anchor="middle" font-weight="normal">−级</text>
+<ellipse cx="290" cy="340" rx="67" ry="70" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<line x1="290.000" y1="278.000" x2="290.000" y2="402.000" stroke="#64748b" stroke-width="1.5" opacity="1" stroke-dasharray="5 5"/>
+<line x1="231.000" y1="340.000" x2="349.000" y2="340.000" stroke="#64748b" stroke-width="1.5" opacity="1" stroke-dasharray="5 5"/>
+<line x1="290.000" y1="288.000" x2="290.000" y2="392.000" stroke="#15803d" stroke-width="6" opacity="1"/>
+<text x="290" y="450" font-size="21" fill="#17212b" text-anchor="middle" font-weight="normal">零级</text>
+<ellipse cx="435" cy="340" rx="67" ry="70" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<line x1="435.000" y1="278.000" x2="435.000" y2="402.000" stroke="#64748b" stroke-width="1.5" opacity="1" stroke-dasharray="5 5"/>
+<line x1="376.000" y1="340.000" x2="494.000" y2="340.000" stroke="#64748b" stroke-width="1.5" opacity="1" stroke-dasharray="5 5"/>
+<line x1="435.000" y1="288.000" x2="435.000" y2="392.000" stroke="#15803d" stroke-width="6" opacity="1"/>
+<text x="435" y="450" font-size="21" fill="#17212b" text-anchor="middle" font-weight="normal">+级</text>
+<text x="290" y="168" font-size="27" fill="#17212b" text-anchor="middle" font-weight="bold">方向正常</text>
+<text x="290" y="548" font-size="24" fill="#17212b" text-anchor="middle" font-weight="normal">狭缝像与竖叉丝平行</text>
+<ellipse cx="655" cy="340" rx="67" ry="70" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<line x1="655.000" y1="278.000" x2="655.000" y2="402.000" stroke="#64748b" stroke-width="1.5" opacity="1" stroke-dasharray="5 5"/>
+<line x1="596.000" y1="340.000" x2="714.000" y2="340.000" stroke="#64748b" stroke-width="1.5" opacity="1" stroke-dasharray="5 5"/>
+<line x1="637.000" y1="288.000" x2="673.000" y2="392.000" stroke="#15803d" stroke-width="6" opacity="1"/>
+<text x="655" y="450" font-size="21" fill="#17212b" text-anchor="middle" font-weight="normal">−级</text>
+<ellipse cx="800" cy="340" rx="67" ry="70" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<line x1="800.000" y1="278.000" x2="800.000" y2="402.000" stroke="#64748b" stroke-width="1.5" opacity="1" stroke-dasharray="5 5"/>
+<line x1="741.000" y1="340.000" x2="859.000" y2="340.000" stroke="#64748b" stroke-width="1.5" opacity="1" stroke-dasharray="5 5"/>
+<line x1="782.000" y1="288.000" x2="818.000" y2="392.000" stroke="#15803d" stroke-width="6" opacity="1"/>
+<text x="800" y="450" font-size="21" fill="#17212b" text-anchor="middle" font-weight="normal">零级</text>
+<ellipse cx="945" cy="340" rx="67" ry="70" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<line x1="945.000" y1="278.000" x2="945.000" y2="402.000" stroke="#64748b" stroke-width="1.5" opacity="1" stroke-dasharray="5 5"/>
+<line x1="886.000" y1="340.000" x2="1004.000" y2="340.000" stroke="#64748b" stroke-width="1.5" opacity="1" stroke-dasharray="5 5"/>
+<line x1="927.000" y1="288.000" x2="963.000" y2="392.000" stroke="#15803d" stroke-width="6" opacity="1"/>
+<text x="945" y="450" font-size="21" fill="#17212b" text-anchor="middle" font-weight="normal">+级</text>
+<text x="800" y="168" font-size="27" fill="#17212b" text-anchor="middle" font-weight="bold">零级也斜</text>
+<text x="800" y="548" font-size="24" fill="#17212b" text-anchor="middle" font-weight="normal">先转动狭缝，调正狭缝像</text>
+<ellipse cx="1165" cy="340" rx="67" ry="70" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<line x1="1165.000" y1="278.000" x2="1165.000" y2="402.000" stroke="#64748b" stroke-width="1.5" opacity="1" stroke-dasharray="5 5"/>
+<line x1="1106.000" y1="340.000" x2="1224.000" y2="340.000" stroke="#64748b" stroke-width="1.5" opacity="1" stroke-dasharray="5 5"/>
+<line x1="1147.000" y1="288.000" x2="1183.000" y2="392.000" stroke="#15803d" stroke-width="6" opacity="1"/>
+<text x="1165" y="450" font-size="21" fill="#17212b" text-anchor="middle" font-weight="normal">−级</text>
+<ellipse cx="1310" cy="340" rx="67" ry="70" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<line x1="1310.000" y1="278.000" x2="1310.000" y2="402.000" stroke="#64748b" stroke-width="1.5" opacity="1" stroke-dasharray="5 5"/>
+<line x1="1251.000" y1="340.000" x2="1369.000" y2="340.000" stroke="#64748b" stroke-width="1.5" opacity="1" stroke-dasharray="5 5"/>
+<line x1="1310.000" y1="288.000" x2="1310.000" y2="392.000" stroke="#15803d" stroke-width="6" opacity="1"/>
+<text x="1310" y="450" font-size="21" fill="#17212b" text-anchor="middle" font-weight="normal">零级</text>
+<ellipse cx="1455" cy="340" rx="67" ry="70" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<line x1="1455.000" y1="278.000" x2="1455.000" y2="402.000" stroke="#64748b" stroke-width="1.5" opacity="1" stroke-dasharray="5 5"/>
+<line x1="1396.000" y1="340.000" x2="1514.000" y2="340.000" stroke="#64748b" stroke-width="1.5" opacity="1" stroke-dasharray="5 5"/>
+<line x1="1437.000" y1="288.000" x2="1473.000" y2="392.000" stroke="#15803d" stroke-width="6" opacity="1"/>
+<text x="1455" y="450" font-size="21" fill="#17212b" text-anchor="middle" font-weight="normal">+级</text>
+<text x="1310" y="168" font-size="27" fill="#17212b" text-anchor="middle" font-weight="bold">零级竖直、两侧倾斜</text>
+<text x="1310" y="548" font-size="24" fill="#17212b" text-anchor="middle" font-weight="normal">再检查刻线方向、载物台姿态</text>
+<text x="55" y="610" font-size="23" fill="#17212b" text-anchor="start" font-weight="normal">仪器主轴、狭缝及光栅刻线应按实验要求调至竖直；实际倾斜形态也会受具体失调方式影响。</text>
+</g>
+</svg>

@@ -1,0 +1,504 @@
+% !TeX program = xelatex
+\documentclass[12pt, a4paper]{ctexart}
+
+% ================= 宏包引入 =================
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xeCJK}
+\usepackage{setspace}
+\usepackage{calc}
+\usepackage{enumitem}
+\usepackage{indentfirst}
+\usepackage{fontspec}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+
+% 光栅计算数值由 scripts/lab1_grating.py 生成
+\input{grating_values.tex}
+
+% ================= 页面设置 =================
+\geometry{
+  a4paper,
+  left=2cm,
+  right=2cm,
+  top=2.5cm,
+  bottom=2cm
+}
+
+% ================= 字体设置 =================
+\setCJKmainfont{SimSun}[BoldFont=SimHei]
+\setCJKsansfont{SimHei}
+\setmainfont{Times New Roman}
+
+% ================= 自定义下划线命令 =================
+% \coverline{宽度}：用于需要手写的空白项
+% \coverval{值}：用于已填好的项，下划线长度随内容自适应
+\newcommand{\coverline}[1]{\underline{\makebox[#1]{}}}
+\newcommand{\coverval}[1]{\underline{\makebox[6.5cm][l]{#1}}}
+\newcommand{\coverdate}[1]{\underline{\makebox[1.2cm][c]{#1}}}
+
+% ================= 封面信息（在这里修改） =================
+\newcommand{\theTitle}{物理实验报告}
+\newcommand{\expName}{分光计的调整和使用+光栅衍射}
+\newcommand{\tableNo}{}      % 实验桌号
+\newcommand{\teacher}{}
+\newcommand{\className}{}
+\newcommand{\studentName}{}
+\newcommand{\studentID}{}
+\newcommand{\expYear}{2026}
+\newcommand{\expMonth}{09}
+\newcommand{\expDay}{24}
+\newcommand{\expWeekday}{四}
+\newcommand{\expTime}{上午}
+
+% ================= 图片容错处理 =================
+\newcommand{\SchoolLogo}{%
+  \IfFileExists{ZJU-name.png}{%
+    \includegraphics[width=0.45\textwidth]{ZJU-name.png}%
+  }{%
+    \fbox{\parbox[c][2cm][c]{0.45\textwidth}{\centering
+    校名艺术字\\(请放置 ZJU-name.png)}}%
+  }%
+}
+
+\begin{document}
+
+% ================= 封面开始 =================
+\begin{titlepage}
+  \centering
+
+  % 1. 校名艺术字
+  \vspace*{1cm}
+  \SchoolLogo
+
+  \vspace{1.5cm}
+
+  % 2. 主标题
+  {\heiti\fontsize{32pt}{40pt}\selectfont
+  \textbf{\theTitle}}
+
+  \vspace{2.5cm}
+
+  % 3. 个人信息区（比预习报告多了一行实验桌号）
+  {\fontsize{14pt}{22pt}\selectfont
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{r l}
+      \textbf{实验名称：} & \coverval{\expName} \\[0.1cm]
+      \textbf{实验桌号：} & \coverval{\tableNo} \\[0.1cm]
+      \textbf{指导教师：} & \coverval{\teacher} \\[0.5cm]
+      \textbf{班级：}     & \coverval{\className} \\[0.1cm]
+      \textbf{姓名：}     & \coverval{\studentName} \\[0.1cm]
+      \textbf{学号：}     & \coverval{\studentID} \\
+    \end{tabular}
+  }
+
+  \vspace{2.5cm}
+
+  % 4. 日期区
+  {\fontsize{14pt}{20pt}\selectfont
+    \textbf{实验日期：}
+    \coverdate{\expYear} 年
+    \coverdate{\expMonth} 月
+    \coverdate{\expDay} 日 \hspace{1cm}
+    星期 \coverdate{\expWeekday} \hspace{0.5cm}
+    \underline{\makebox[1.6cm][c]{\expTime}}
+  }
+
+  \vfill
+
+  % 5. 教学中心
+  {\fontsize{14pt}{20pt}\selectfont 浙江大学物理实验教学中心}
+
+  \vspace*{1.5cm}
+\end{titlepage}
+% ================= 封面结束 =================
+
+% ================= 正文开始 =================
+\setstretch{1.5} % 1.5倍行距
+
+\section{预习报告}
+
+\subsection*{1. 实验综述}
+
+\textbf{目的：}了解分光计结构，掌握其调整与使用方法，并用以测量三棱镜顶角、折射率以及光栅常数和汞灯谱线波长。
+
+\textbf{原理与方法：}分光计是精密测角仪，调整须达到“等高共轴、两个焦距、三个垂直”——平行光管发出平行光、望远镜调焦至无穷远，且望远镜光轴、平行光管光轴、载物台平面均垂直于仪器主轴，调节按光路逆行顺序进行。测量时用棱脊分束法或自准直法测顶角；用掠入射法、最小偏向角法测折射率；将光栅面调至垂直平行光管，由光栅方程
+$d\sin\theta=k\lambda$ 以汞灯绿线（546.07\,nm）一级衍射角求光栅常数 $d$
+与角色散率
+$\mathrm{d}\theta/\mathrm{d}\lambda=k/(d\cos\theta)$，再反求紫、蓝、黄谱线波长。两游标窗均需读数取平均以消除偏心差。
+
+测量绿光二级衍射角，以$k=2$再次求光栅常数和角色散率，并与一级结果比较。
+在二级光谱中分辨黄色双线，求$\Delta\theta$、$\Delta\lambda$，
+分别用$D_\Delta=\Delta\theta/\Delta\lambda$和$D_0=2/(d\cos\theta_m)$计算角色散率，
+其中$\theta_m$为双线衍射角的平均值。
+
+\subsection*{2. 实验重点}
+
+分光计的结构与自准直调焦原理；“等高共轴、两个焦距、三个垂直”的调整标准与顺序；逐次减半法；双游标读数消除偏心差；棱脊分束法测顶角；光栅方程与角色散率，由已知波长定标
+$d$ 后再测未知波长。
+
+光栅面与入射光垂直；谱线与叉丝竖线准确重合；区分衍射级次、读数窗及双黄线标记。
+一级绿光重复六次，以平均衍射角定标；角色散率计算须使用弧度。
+
+\subsection*{3. 实验难点}
+
+望远镜与平行光管调焦须同时做到清晰且无视差；逐次减半法需在两反射面间反复交替调节，调好后望远镜与载物台的倾角螺钉不能再动；双游标读数须规范并修正过
+$0^\circ/360^\circ$；衍射谱线弱，需仔细对准叉丝竖线。
+
+二级谱线较弱，须兼顾亮度与狭缝宽度；双黄线角间隔较小，应保持两条谱线均可分辨。
+
+\subsection*{4. 光栅衍射实验步骤}
+
+完成分光计调整后，将光栅放在载物台上，调整光栅面垂直于平行光管光轴，
+使狭缝竖直且与光栅刻痕平行。转动望远镜，使叉丝竖线与谱线重合；
+每次记录正、负级次的两个读数窗，测一级绿光六次，再测紫、蓝、黄光各一次。
+按两侧夹角的一半求衍射角，以绿光已知波长求$d$与$D$，再计算其他谱线波长。
+
+继续记录绿光的$\pm2$级光谱，求$d_2,D_2$并比较一级结果。
+在$\pm2$级光谱中分辨黄双线，分别标记a、b，记录两窗读数，
+求两线衍射角、波长和间隔，再比较差商法与公式法的角色散率。
+
+\section{原始数据}
+
+\subsection{分光计与三棱镜顶角}
+
+\begin{center}
+  \fbox{\parbox[c][3cm][c]{0.85\linewidth}{\centering 原始数据照片\\（公开版省略）}}
+\end{center}
+
+\vspace{0.3cm}
+
+
+
+\clearpage
+\subsection{一级光栅光谱}
+
+\begin{center}
+  \fbox{\parbox[c][3cm][c]{0.85\linewidth}{\centering 原始数据照片\\（公开版省略）}}
+\end{center}
+
+{\small 紫、蓝、黄光各一组，绿光六组；原始读数已经核对。}
+
+\clearpage
+\subsection{二级绿光与二级双黄线}
+
+\begin{center}
+  \fbox{\parbox[c][3cm][c]{0.85\linewidth}{\centering 原始数据照片\\（公开版省略）}}
+\end{center}
+
+{\small 下标1、2为读数窗，a、b为同侧双黄线；左侧为正级次，带撇号为负级次。}
+
+\clearpage
+\section{结果与分析}
+
+\subsection{棱脊分束法测三棱镜顶角数据处理与结果}
+
+\subsubsection*{1. 测量原理与计算公式}
+
+用一束平行光入射三棱镜的棱脊，光线分别经 $AB$、$AC$ 两光学面反射，两反射光线的夹角与棱镜顶角 $\angle A$ 满足
+
+\begin{equation}
+  \angle
+  A=\frac{\left|\theta_{R1}-\theta_{L1}\right|+\left|\theta_{R2}-\theta_{L2}\right|}{4},
+  \label{eq:apex}
+\end{equation}
+
+其中 $\theta_{L1}$、$\theta_{L2}$ 为望远镜位于左方位时游标 I、II
+窗的读数，$\theta_{R1}$、$\theta_{R2}$ 为右方位时的读数。式中的 $1/4$
+来自两次平均：一是对两个游标窗取平均以消除刻度盘偏心差，二是对两方位的转角取平均。由于左方位读数
+$\theta_{L1}$ 小于右方位读数 $\theta_{R1}$，差值须作周角补偿，即按
+$\theta_{L1}+360^\circ$ 参与运算。
+
+\subsubsection*{2. 数据记录与逐组计算}
+
+六组原始数据及逐组计算结果见表~\ref{tab:apex}。表中
+$\left|\theta_{R1}-\theta_{L1}\right|$ 一列已计入 $\theta_{L1}$ 的周角补偿。
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{棱脊分束法测三棱镜顶角数据表}
+  \label{tab:apex}
+  \begin{tabular}{cccccccc}
+    \toprule
+    序号 & $\theta_{L1}$ & $\theta_{R1}$ &
+    $\left|\theta_{R1}-\theta_{L1}\right|$
+    & $\theta_{R2}$ &
+    $\left|\theta_{R2}-\theta_{L2}\right|$ & $\angle A$ & 进位到分 \\
+    \midrule
+    1 & $81^\circ17'$ & $322^\circ14'$ & $119^\circ03'$ &
+    $142^\circ09'$ & $119^\circ15'$ & $59^\circ34'30''$ &
+    $59^\circ35'$ \\
+    2 & $81^\circ02'$ & $321^\circ28'$ & $119^\circ34'$ &
+    $141^\circ28'$ & $119^\circ41'$ & $59^\circ48'45''$ &
+    $59^\circ49'$ \\
+    3 & $81^\circ24'$ & $322^\circ03'$ & $119^\circ21'$ &
+    $142^\circ01'$ & $119^\circ28'$ & $59^\circ42'15''$ &
+    $59^\circ42'$ \\
+    4 & $82^\circ02'$ & $322^\circ02'$ & $120^\circ00'$ &
+    $141^\circ29'$ & $120^\circ35'$ & $60^\circ08'45''$ &
+    $60^\circ09'$ \\
+    5 & $81^\circ18'$ & $322^\circ17'$ & $119^\circ01'$ &
+    $142^\circ15'$ & $119^\circ08'$ & $59^\circ32'15''$ &
+    $59^\circ32'$ \\
+    6 & $81^\circ19'$ & $322^\circ01'$ & $119^\circ18'$ &
+    $141^\circ29'$ & $119^\circ53'$ & $59^\circ47'45''$ &
+    $59^\circ48'$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+以第 1 组为例：$\theta_{L1}+360^\circ=81^\circ17'+360^\circ=441^\circ17'$，故
+
+\begin{equation*}
+  \angle
+  A_1=\frac{\left|322^\circ14'-441^\circ17'\right|+\left|142^\circ09'-261^\circ24'\right|}{4}
+  =\frac{119^\circ03'+119^\circ15'}{4}=59^\circ34'30''.
+\end{equation*}
+
+\clearpage
+\subsection{光栅衍射的数据处理与结果}
+
+衍射角按
+\begin{equation}
+  \theta=\frac{|\varphi_1-\varphi_1'|+|\varphi_2-\varphi_2'|}{4}
+  \label{eq:grating-angle}
+\end{equation}
+计算。本组读数的$\varphi_1'$先加$360^\circ$作周角补偿。
+原始读数及计算结果见表~\ref{tab:grating-first}至表~\ref{tab:grating-doublet}。
+
+\input{grating_tables.tex}
+
+\subsubsection*{1. 绿光一级光谱测光栅常数和角色散率}
+
+已知$\lambda_g=\GratingGreenWavelength\,\mathrm{nm}$，六次衍射角的平均值为
+\[
+  \overline{\theta}_g=\frac{1}{6}\sum_{i=1}^{6}\theta_i=\GratingGreenMean.
+\]
+由$d\sin\theta=k\lambda$和$D=k/(d\cos\theta)$，取$k=1$，
+\[
+  d_1=\frac{\lambda_g}{\sin\overline{\theta}_g}
+  =\GratingSpacingOne\,\mathrm{nm},\qquad
+  D_1=\frac{1}{d_1\cos\overline{\theta}_g}
+  =\GratingDispersionOne\,\mathrm{rad/nm}.
+\]
+
+\subsubsection*{2. 紫、蓝、黄谱线的波长}
+
+取$k=1$，按
+\[
+  \lambda=\frac{d_1\sin\theta}{k}=d_1\sin\theta
+\]
+计算，结果见表~\ref{tab:grating-first}。
+
+\subsubsection*{3. 绿光二级光谱}
+
+二级衍射角为$\theta_2=\GratingSecondAngle$，取$k=2$，
+\[
+  d_2=\frac{2\lambda_g}{\sin\theta_2}
+  =\GratingSpacingTwo\,\mathrm{nm},\qquad
+  D_2=\frac{2}{d_2\cos\theta_2}
+  =\GratingDispersionTwo\,\mathrm{rad/nm}.
+\]
+与一级结果比较：$(d_2-d_1)/d_1=\GratingSpacingDifference\%$，
+$D_2/D_1=\GratingDispersionRatio$。
+
+\subsubsection*{4. 二级双黄线}
+
+由$\lambda_a=d_1\sin\theta_a/2$、$\lambda_b=d_1\sin\theta_b/2$求波长，结果见表~\ref{tab:grating-doublet}。
+\[
+  \Delta\theta=\theta_b-\theta_a=\GratingGapAngle
+  =\GratingGapAngleRadians\,\mathrm{rad},\qquad
+  \Delta\lambda=\lambda_b-\lambda_a=\GratingGapLambda\,\mathrm{nm}.
+\]
+取$\theta=(\theta_a+\theta_b)/2=\GratingDoubleMean$，分别计算
+\[
+  D_\Delta=\frac{\Delta\theta}{\Delta\lambda}
+  =\GratingDispersionSecant\,\mathrm{rad/nm},\qquad
+  D=\frac{2}{d_1\cos\theta}
+  =\GratingDispersionTheory\,\mathrm{rad/nm}.
+\]
+公式法不涉及双线小角间隔的差值运算，较可靠。
+
+\vspace{0.5cm}
+
+\clearpage
+\section{误差分析与实验探讨}
+
+\subsection{误差分析}
+
+\subsubsection*{1. 棱脊分束法测三棱镜顶角平均值与不确定度}
+
+六组顶角的平均值
+
+\begin{equation*}
+  \overline{\angle A}=\frac{1}{6}\sum_{i=1}^{6}\angle
+  A_i=59^\circ45'42''=59.7618^\circ .
+\end{equation*}
+
+\textbf{单次测量的实验标准差}：按贝塞尔公式
+
+\begin{equation*}
+  s=\sqrt{\frac{\sum_{i=1}^{n}(\angle A_i-\overline{\angle
+  A})^{2}}{n-1}},
+  \qquad n=6,
+\end{equation*}
+
+先求各次测量值对平均值的偏差及其平方，列于表~\ref{tab:sd}。
+
+\begin{table}[!ht]
+  \centering
+  \small
+  \caption{单次测量标准差的中间量计算}
+  \label{tab:sd}
+  \begin{tabular}{crrr}
+    \toprule
+    序号 & $\angle A_i\ ('')\rule{0pt}{2.6ex}$ & $\angle
+    A_i-\overline{\angle A}\ ('')$ & $(\angle
+    A_i-\overline{\angle A})^{2}\ (''^{2})$ \\
+    \midrule
+    1 & 214470.00 & $-672.50$ & 452256.25 \\
+    2 & 215325.00 & $+182.50$ & 33306.25 \\
+    3 & 214935.00 & $-207.50$ & 43056.25 \\
+    4 & 216525.00 & $+1382.50$ & 1911306.25 \\
+    5 & 214335.00 & $-807.50$ & 652056.25 \\
+    6 & 215265.00 & $+122.50$ & 15006.25 \\
+    \midrule
+    合计 & $\sum\angle A_i=1290855.00$ & $\sum(\angle
+    A_i-\overline{\angle A})=0$ & $3106987.50$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+代入贝塞尔公式
+
+\begin{equation*}
+  s=\sqrt{\frac{3106987.50''^{2}}{6-1}}=\sqrt{621397.50''^{2}}=788.29''
+  .
+\end{equation*}
+
+\textbf{A 类不确定度}（由测量列的分散性估计，$n=6$）：由单次测量的标准差 $s=788.29''$，得平均值的标准误差
+
+\begin{equation*}
+  u_A=\frac{s}{\sqrt{n}}=\frac{788.29''}{\sqrt{6}}=321.82'' .
+\end{equation*}
+
+\textbf{B 类不确定度}（由仪器允差估计）：分光计角游标最小分度为 $1'$，取仪器允差
+$\Delta=1'$，按均匀分布 $u=\Delta/\sqrt{3}$。由式~\eqref{eq:apex}
+对四个方位读数求偏导，偏导绝对值均为 $1/4$，故单组
+
+\begin{equation*}
+  u_B=\sqrt{4}\times\frac{1}{4}\times\frac{\Delta}{\sqrt{3}}=\frac{\Delta}{2\sqrt{3}}
+  =\frac{1'}{2\sqrt{3}}=17.32'' .
+\end{equation*}
+
+\textbf{合成不确定度}：两分量相互独立，
+
+\begin{equation*}
+  u_C=\sqrt{u_A^2+u_B^2}=\sqrt{321.82^2+17.32^2}\,''=321.89''\approx
+  5.4' .
+\end{equation*}
+
+不确定度进位保留至分，测量值末位与之对齐，最终测得三棱镜顶角
+
+\begin{equation*}
+  \boxed{\angle A=59^\circ46'\pm 5'}
+\end{equation*}
+
+即 $\angle A=59.76^\circ\pm0.09^\circ$，比标称$60^\circ$小约$0.24^\circ$，
+相对偏差约$0.40\%$。
+
+\vspace{0.5cm}
+
+\subsubsection*{2. 光栅常数和角色散率的不确定度}
+
+一级绿光六次测量的A类不确定度为
+\[
+  u_A(\overline{\theta}_g)=
+  \sqrt{\frac{\sum_{i=1}^{6}(\theta_i-\overline{\theta}_g)^2}{6(6-1)}}
+  =\GratingUA''.
+\]
+分光计允差取$\Delta=\GratingTolerance'$，单读数$u_\varphi=\Delta/\sqrt3$。
+由式~\eqref{eq:grating-angle}，B类及合成不确定度为
+\[
+  u_B(\theta)=\frac{\Delta}{2\sqrt3}=\GratingUB'',\qquad
+  u(\overline{\theta}_g)=\sqrt{u_A^2+u_B^2}
+  =\GratingUC''=\GratingUCInRadians\,\mathrm{rad}.
+\]
+以绿光已知波长定标，传播得到
+\[
+  u(d_1)=d_1\cot\overline{\theta}_g\,u(\overline{\theta}_g)
+  =\GratingUSpacingOne\,\mathrm{nm},
+\]
+\[
+  u(D_1)=\frac{D_1}{\sin\overline{\theta}_g\cos\overline{\theta}_g}
+  u(\overline{\theta}_g)
+  =\GratingUDispersionOne\,\mathrm{rad/nm}.
+\]
+最终结果为
+\[
+  \boxed{d_1=(\GratingSpacingOneReport\pm\GratingUSpacingOneReport)\,\mathrm{nm}},
+  \qquad
+  \boxed{D_1=\GratingDispersionOneReport\,\mathrm{rad/nm}}.
+\]
+
+\subsection{实验探讨}
+三棱镜顶角的平均值为$59.7618^\circ$，比标称$60^\circ$小$0.2382^\circ$，
+相对偏差为$0.397\%$。测量结果接近标称顶角，仍存在一定的测量偏差。
+
+两级光栅常数的相对差为$\GratingSpacingDifference\%$，二级角色散率为一级的
+$\GratingDispersionRatio$倍，双黄线波长间隔为$\GratingGapLambda\,\mathrm{nm}$。
+两级测得的光栅常数基本一致，提高衍射级次有利于分辨相邻谱线。
+
+\vspace{0.5cm}
+
+\section{思考题}
+
+\subsection{三棱镜顶角测量}
+\textbf{汞灯损坏时，如何利用分光计测量顶角？}
+
+可用自准直法：利用望远镜内置光源，分别对准两光学面，使反射叉丝像与叉丝重合。
+
+\begin{center}
+  \includegraphics[width=0.74\linewidth]{figures/qa_prism_autocollimation.png}
+\end{center}
+
+\subsection{光栅衍射}
+\begin{enumerate}[label=\arabic*., leftmargin=2em]
+  \item \textbf{谱线倾斜的原因及调整方法。}
+
+    狭缝不竖直或光栅刻痕未与仪器主轴平行。转动狭缝并微调载物台调平螺钉，
+    使狭缝、刻痕均平行仪器主轴，谱线与竖直叉丝平行。
+
+  \item \textbf{狭缝太宽或太窄时的现象及原因。}
+
+    太宽时，不同狭缝位置的像相互叠加，谱线变宽，邻近双线易重叠；
+    太窄时，线变暗，难以观察。
+
+    \newpage
+
+    \begin{samepage}
+    \item \textbf{斜入射光栅方程及旋转光栅时的现象。}
+
+      以光栅法线为基准，入射角$i$和衍射角$\theta$按同一方向取正。
+      相邻缝的光程差为$\delta=d(\sin\theta-\sin i)$，由明纹条件$\delta=k\lambda$得
+      \[
+        d(\sin\theta-\sin i)=k\lambda,\qquad
+        \sin\theta_{\pm k}=\sin i\pm\frac{k\lambda}{d}.
+      \]
+      垂直入射时两侧同级谱线对称；旋转光栅使$i\ne0$后，两侧同级衍射角的大小一般不同，
+      相对零级谱线的角距也不再相等。
+
+      \begin{center}
+        \includegraphics[width=0.74\linewidth]{figures/qa_grating_oblique.png}
+      \end{center}
+    \end{samepage}
+
+  \item \textbf{能否分辨钠灯黄色双线及方案。}
+
+    理论上可以。双线所需分辨本领为$R=589.3/0.6\approx982$，由$R=kN$，
+    采用二级光谱时需照明刻线数$N\ge492$，即有效照明宽度至少约$1.64\,\mathrm{mm}$。
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,247 @@
+{
+  "pairs": [
+    {
+      "trial": 1,
+      "pair": 1,
+      "peak_low": 1,
+      "peak_high": 5,
+      "voltage_low_V": 18.7,
+      "voltage_high_V": 64.3,
+      "voltage_difference_V": 45.6,
+      "intervals": 4,
+      "excitation_potential_V": 11.4,
+      "excitation_energy_eV": 11.4
+    },
+    {
+      "trial": 1,
+      "pair": 2,
+      "peak_low": 2,
+      "peak_high": 6,
+      "voltage_low_V": 29.8,
+      "voltage_high_V": 76.6,
+      "voltage_difference_V": 46.8,
+      "intervals": 4,
+      "excitation_potential_V": 11.7,
+      "excitation_energy_eV": 11.7
+    },
+    {
+      "trial": 1,
+      "pair": 3,
+      "peak_low": 3,
+      "peak_high": 7,
+      "voltage_low_V": 41.2,
+      "voltage_high_V": 89.3,
+      "voltage_difference_V": 48.1,
+      "intervals": 4,
+      "excitation_potential_V": 12.025,
+      "excitation_energy_eV": 12.025
+    },
+    {
+      "trial": 2,
+      "pair": 1,
+      "peak_low": 1,
+      "peak_high": 5,
+      "voltage_low_V": 19.2,
+      "voltage_high_V": 64.3,
+      "voltage_difference_V": 45.1,
+      "intervals": 4,
+      "excitation_potential_V": 11.275,
+      "excitation_energy_eV": 11.275
+    },
+    {
+      "trial": 2,
+      "pair": 2,
+      "peak_low": 2,
+      "peak_high": 6,
+      "voltage_low_V": 29.8,
+      "voltage_high_V": 76.8,
+      "voltage_difference_V": 47.0,
+      "intervals": 4,
+      "excitation_potential_V": 11.75,
+      "excitation_energy_eV": 11.75
+    },
+    {
+      "trial": 2,
+      "pair": 3,
+      "peak_low": 3,
+      "peak_high": 7,
+      "voltage_low_V": 40.8,
+      "voltage_high_V": 89.5,
+      "voltage_difference_V": 48.7,
+      "intervals": 4,
+      "excitation_potential_V": 12.175,
+      "excitation_energy_eV": 12.175
+    },
+    {
+      "trial": 3,
+      "pair": 1,
+      "peak_low": 1,
+      "peak_high": 5,
+      "voltage_low_V": 18.8,
+      "voltage_high_V": 64.7,
+      "voltage_difference_V": 45.9,
+      "intervals": 4,
+      "excitation_potential_V": 11.475,
+      "excitation_energy_eV": 11.475
+    },
+    {
+      "trial": 3,
+      "pair": 2,
+      "peak_low": 2,
+      "peak_high": 6,
+      "voltage_low_V": 29.8,
+      "voltage_high_V": 76.8,
+      "voltage_difference_V": 47.0,
+      "intervals": 4,
+      "excitation_potential_V": 11.75,
+      "excitation_energy_eV": 11.75
+    },
+    {
+      "trial": 3,
+      "pair": 3,
+      "peak_low": 3,
+      "peak_high": 7,
+      "voltage_low_V": 41.2,
+      "voltage_high_V": 89.1,
+      "voltage_difference_V": 47.9,
+      "intervals": 4,
+      "excitation_potential_V": 11.975,
+      "excitation_energy_eV": 11.975
+    },
+    {
+      "trial": 4,
+      "pair": 1,
+      "peak_low": 1,
+      "peak_high": 5,
+      "voltage_low_V": 19.0,
+      "voltage_high_V": 64.3,
+      "voltage_difference_V": 45.3,
+      "intervals": 4,
+      "excitation_potential_V": 11.325,
+      "excitation_energy_eV": 11.325
+    },
+    {
+      "trial": 4,
+      "pair": 2,
+      "peak_low": 2,
+      "peak_high": 6,
+      "voltage_low_V": 29.8,
+      "voltage_high_V": 76.6,
+      "voltage_difference_V": 46.8,
+      "intervals": 4,
+      "excitation_potential_V": 11.7,
+      "excitation_energy_eV": 11.7
+    },
+    {
+      "trial": 4,
+      "pair": 3,
+      "peak_low": 3,
+      "peak_high": 7,
+      "voltage_low_V": 41.2,
+      "voltage_high_V": 89.3,
+      "voltage_difference_V": 48.1,
+      "intervals": 4,
+      "excitation_potential_V": 12.025,
+      "excitation_energy_eV": 12.025
+    },
+    {
+      "trial": 5,
+      "pair": 1,
+      "peak_low": 1,
+      "peak_high": 5,
+      "voltage_low_V": 18.8,
+      "voltage_high_V": 64.3,
+      "voltage_difference_V": 45.5,
+      "intervals": 4,
+      "excitation_potential_V": 11.375,
+      "excitation_energy_eV": 11.375
+    },
+    {
+      "trial": 5,
+      "pair": 2,
+      "peak_low": 2,
+      "peak_high": 6,
+      "voltage_low_V": 29.8,
+      "voltage_high_V": 76.6,
+      "voltage_difference_V": 46.8,
+      "intervals": 4,
+      "excitation_potential_V": 11.7,
+      "excitation_energy_eV": 11.7
+    },
+    {
+      "trial": 5,
+      "pair": 3,
+      "peak_low": 3,
+      "peak_high": 7,
+      "voltage_low_V": 41.2,
+      "voltage_high_V": 89.1,
+      "voltage_difference_V": 47.9,
+      "intervals": 4,
+      "excitation_potential_V": 11.975,
+      "excitation_energy_eV": 11.975
+    }
+  ],
+  "repeats": [
+    {
+      "trial": 1,
+      "estimates_V": [
+        11.4,
+        11.7,
+        12.025
+      ],
+      "excitation_potential_V": 11.708333333333334,
+      "excitation_energy_eV": 11.708333333333334
+    },
+    {
+      "trial": 2,
+      "estimates_V": [
+        11.275,
+        11.75,
+        12.175
+      ],
+      "excitation_potential_V": 11.733333333333333,
+      "excitation_energy_eV": 11.733333333333333
+    },
+    {
+      "trial": 3,
+      "estimates_V": [
+        11.475,
+        11.75,
+        11.975
+      ],
+      "excitation_potential_V": 11.733333333333333,
+      "excitation_energy_eV": 11.733333333333333
+    },
+    {
+      "trial": 4,
+      "estimates_V": [
+        11.325,
+        11.7,
+        12.025
+      ],
+      "excitation_potential_V": 11.683333333333334,
+      "excitation_energy_eV": 11.683333333333334
+    },
+    {
+      "trial": 5,
+      "estimates_V": [
+        11.375,
+        11.7,
+        11.975
+      ],
+      "excitation_potential_V": 11.683333333333334,
+      "excitation_energy_eV": 11.683333333333334
+    }
+  ],
+  "trial_count": 5,
+  "mean_potential_V": 11.708333333333334,
+  "mean_energy_eV": 11.708333333333334,
+  "standard_deviation_eV": 0.025,
+  "u_A_energy_eV": 0.011180339887498949,
+  "u_B_energy_eV": 0.06759809401761868,
+  "u_energy_eV": 0.06851643828173509,
+  "reference_energy_eV": 11.64,
+  "relative_voltage_tolerance": 0.01,
+  "energy_difference_eV": 0.06833333333333333,
+  "relative_error_percent": 0.5870561282932417
+}

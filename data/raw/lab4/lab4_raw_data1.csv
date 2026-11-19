@@ -1,0 +1,9 @@
+﻿experiment,trial,fy_fx_ratio,n_y,n_x,fx_Hz,u1_pp_V,u2_peak_V,delta_t_us,T_us,measurement_method
+a,1,1:1,2,2,50.204,,,,,xy
+a,2,1:2,4,2,100.406,,,,,xy
+a,3,1:3,6,2,150.612,,,,,xy
+a,4,2:1,2,4,25.102,,,,,xy
+a,5,2:3,6,4,75.305,,,,,xy
+a,6,3:1,2,6,16.735,,,,,xy
+b,1,,,,,4.921,1.765,,,cursor
+c,1,,,,,,,184.0,998.0,cursor

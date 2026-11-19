@@ -1,0 +1,4 @@
+interface:
+  display_name: "大物预习报告"
+  short_description: "结合指定讲义和预习心得，按现有 TeX 模板撰写三部分预习报告"
+  default_prompt: "使用 $physics-lab-prelab 根据我给出的主题、资料和预习心得，按本项目模板完成预习报告。"

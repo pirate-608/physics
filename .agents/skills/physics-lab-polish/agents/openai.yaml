@@ -1,0 +1,4 @@
+interface:
+  display_name: "大物报告润色"
+  short_description: "按本项目学生报告口吻润色正文，整理结构并去掉冗余免责声明"
+  default_prompt: "使用 $physics-lab-polish 润色本项目报告，去掉冗余分析和免责声明，保留数据、公式和必要的严谨性。"

@@ -1,0 +1,16 @@
+{
+  "files": [
+    "01_autocollimation.svg",
+    "02_line_alignment.svg",
+    "03_slit_width.svg",
+    "04_oblique_grating.svg",
+    "05_resolving_power.svg"
+  ],
+  "apex_deg": 60,
+  "outward_normals_deg": 120,
+  "green_oblique_incidence_deg": 10,
+  "green_plus_two_deg": 30.08795462155709,
+  "green_minus_two_deg": -8.860688088587628,
+  "sodium_two_order_gap_arcmin": 1.3232308087056879,
+  "checks": "Equal-scale geometry; wavefront endpoints and grating equation verified."
+}

@@ -1,0 +1,348 @@
+% !TeX program = xelatex
+% 依据 docs/templates/experiment_report.pdf 的结构编写；思考题依据实验讲义。
+% 重算数值及图片：
+% .venv/Scripts/python scripts/lab2_photoelectric.py --exclude 365
+%   --report-dir docs/2026-10-15_光电效应测定普朗克常数
+\documentclass[12pt,a4paper]{ctexart}
+\usepackage[left=2cm,right=2cm,top=2.5cm,bottom=2cm]{geometry}
+\usepackage{graphicx,xeCJK,setspace,calc,enumitem,indentfirst,fontspec}
+\usepackage{amsmath,amssymb,booktabs,float,caption}
+\setCJKmainfont{SimSun}[BoldFont=SimHei]
+\setCJKsansfont{SimHei}
+\setmainfont{Times New Roman}
+\captionsetup{font=small,labelsep=quad,skip=4pt}
+\setlength{\textfloatsep}{10pt}
+\setlength{\intextsep}{6pt}
+\newcommand{\coverline}[1]{\underline{\makebox[#1]{}}}
+\newcommand{\coverval}[2]{\underline{\makebox[#1][l]{#2}}}
+\newcommand{\coverdate}[2]{\underline{\makebox[#1][c]{#2}}}
+\newcommand{\formulanotes}[1]{%
+  \par\begingroup\small\setstretch{1}%
+  \noindent\begin{tabular}{@{}p{0.49\linewidth}@{\hspace{0.02\linewidth}}p{0.49\linewidth}@{}}%
+    #1%
+  \end{tabular}\par\endgroup\vspace{3pt}%
+}
+\newcommand{\theTitle}{物理实验报告}
+\newcommand{\expName}{光电效应测定普朗克常数}
+\newcommand{\tableID}{}
+\newcommand{\teacher}{}
+\newcommand{\className}{}
+\newcommand{\studentName}{}
+\newcommand{\studentID}{}
+\newcommand{\expYear}{2026}
+\newcommand{\expMonth}{10}
+\newcommand{\expDay}{15}
+\newcommand{\expWeekday}{四}
+\newcommand{\expTime}{上午}
+\input{photoelectric_values.tex}
+
+\begin{document}
+\begin{titlepage}
+  \centering
+  \vspace*{1cm}
+  \includegraphics[width=0.45\textwidth]{ZJU-name.png}
+  \vspace{1.5cm}
+
+  {\heiti\fontsize{32pt}{40pt}\selectfont\theTitle}
+  \vspace{2.5cm}
+
+  {\fontsize{14pt}{22pt}\selectfont
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{r l}
+      \textbf{实验名称：} & \coverval{8cm}{\expName} \\[0.1cm]
+      \textbf{实验桌号：} & \coverval{8cm}{\tableID} \\[0.1cm]
+      \textbf{指导教师：} & \coverval{8cm}{\teacher} \\[0.5cm]
+      \textbf{班级：} & \coverval{8cm}{\className} \\[0.1cm]
+      \textbf{姓名：} & \coverval{8cm}{\studentName} \\[0.1cm]
+      \textbf{学号：} & \coverval{8cm}{\studentID} \\
+    \end{tabular}
+  }
+  \vspace{2.5cm}
+
+  {\fontsize{14pt}{20pt}\selectfont
+    \textbf{实验日期：}
+    \coverdate{1.2cm}{\expYear} 年
+    \coverdate{1cm}{\expMonth} 月
+    \coverdate{1cm}{\expDay} 日 \hspace{1cm}
+    星期 \coverdate{1cm}{\expWeekday} \expTime
+  }
+  \vfill
+  {\fontsize{14pt}{20pt}\selectfont 浙江大学物理实验教学中心}
+  \vspace*{1.5cm}
+\end{titlepage}
+
+\setstretch{1.5}
+\section{预习报告}
+\input{prelab_content.tex}
+
+\clearpage
+\section{原始数据}
+
+电流表量程为$10^{-13}\,\mathrm A$，暗电流读数为$-0.02$，即
+$I_{\mathrm{dark}}=-2.0\times10^{-15}\,\mathrm A$。
+由负电流逐步调至零，记录对应工作电压。
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox[c][3cm][c]{0.85\linewidth}{\centering 原始数据照片\\（公开版省略）}}
+  \caption{原始实验数据记录}
+\end{figure}
+
+\clearpage
+\section{结果与分析}
+\raggedbottom
+\setstretch{1.2}
+\setlength{\intextsep}{2pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\subsection{数据处理与结果}
+
+取工作电压的绝对值，按波长求五次测量的均值；频率采用讲义给定值。
+
+\begin{table}[H]
+  \centering
+  \small
+  \singlespacing
+  \caption{遏止电压测量值与平均值}
+  \renewcommand{\arraystretch}{1.0}
+  \setlength{\tabcolsep}{13pt}
+  \input{photoelectric_data_table.tex}
+\end{table}
+
+最小化$\sum_{i=1}^{4}[\bar U_i-(K\nu_i+b)]^2$，得到：
+\[
+  U_a=(\MainK\times10^{-15}\,\mathrm{V\,s})\,\nu\MainB\,\mathrm V .
+\]
+\formulanotes{
+  $U_a$：遏止电压 & $\bar U_i$：第$i$个波长的电压均值 \\
+  $\nu$（$\nu_i$）：光频率 & $i$：波长编号，依次对应表1四列 \\
+  $K$：拟合斜率（$\mathrm{V\,s}$） & $b$：拟合截距（$\mathrm V$）
+}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.90\textwidth]{figures/photoelectric_fit_zh.png}
+  \caption{最小二乘拟合与残差，误差棒为电压均值的A类标准不确定度}
+  \vspace{2pt}
+  {\footnotesize 注：拟合未采用365\,nm紫光数据。}
+\end{figure}
+
+\[
+  h=eK,\qquad W=-eb,\qquad\nu_0=-\frac bK.
+\]
+\formulanotes{
+  $h$：普朗克常数 & $e$：元电荷 \\
+  $W$：阴极材料逸出功（由J换算为eV） & $\nu_0$：红限频率
+}
+表\ref{tab:main-results}中$\pm$后的数值为合成标准不确定度。
+
+\begin{table}[H]
+  \centering
+  \small
+  \singlespacing
+  \caption{最小二乘法的正式结果}
+  \label{tab:main-results}
+  \renewcommand{\arraystretch}{1.15}
+  \setlength{\tabcolsep}{14pt}
+  \begin{tabular}{ccc}
+    \toprule
+    普朗克常数$h$ & 逸出功$W$ & 红限频率$\nu_0$ \\
+    $10^{-34}\,\mathrm{J\,s}$ & $\mathrm{eV}$ & $10^{14}\,\mathrm{Hz}$ \\
+    \midrule
+    $\ReportedHScaled$ & $\ReportedWScaled$ & $\ReportedNuScaled$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\clearpage
+\subsection{误差分析}
+
+\noindent\textbf{（1）最小二乘拟合的A类标准不确定度}
+
+频率视为给定量。
+\[
+  r_i=\bar U_i-(K\nu_i+b),\qquad D=\sum_i(\nu_i-\bar\nu)^2.
+\]
+\formulanotes{
+  $r_i$：第$i$点的电压残差 & $D$：频率离差平方和 \\
+  $\bar\nu$：四个光频率的均值 &
+}
+\[
+  \begin{gathered}
+    s_U=\sqrt{\frac{\sum_i r_i^2}{n-2}}
+      =\MainSy\times10^{-3}\,\mathrm V,\\
+    u_A(K)=\frac{s_U}{\sqrt D}=\MainUaK\times10^{-17}\,\mathrm{V\,s},\qquad
+    u_A(b)=s_U\sqrt{\frac1n+\frac{\bar\nu^2}{D}}=\MainUaB\,\mathrm V.
+  \end{gathered}
+\]
+\formulanotes{
+  $s_U$：残差标准偏差 & $n=4$：参与拟合的波长数 \\
+  $u_A(K)$：斜率的A类不确定度 & $u_A(b)$：截距的A类不确定度 \\
+  $n-2=2$：残差自由度 &
+}
+\[
+  \begin{gathered}
+    u_A(h)=e\,u_A(K),\qquad u_A(W)=e\,u_A(b),\qquad
+    \operatorname{cov}_A(K,b)=-\frac{\bar\nu s_U^2}{D},\\
+    u_A^2(\nu_0)=\frac{b^2}{K^4}u_A^2(K)+\frac1{K^2}u_A^2(b)
+      -\frac{2b}{K^3}\operatorname{cov}_A(K,b).
+  \end{gathered}
+\]
+\formulanotes{
+  $u_A(h)$：普朗克常数的A类不确定度 & $u_A(W)$：逸出功的A类不确定度（J） \\
+  $u_A(\nu_0)$：红限频率的A类不确定度 & $\operatorname{cov}_A(K,b)$：斜率、截距的A类协方差
+}
+
+\smallskip
+\noindent\textbf{（2）平均斜率法的A类标准不确定度与对照}
+
+每轮的四个点分别拟合，共得五个斜率。
+\[
+  \begin{gathered}
+    \bar K=\RepeatK\times10^{-15}\,\mathrm{V\,s},\qquad
+    s_K=\RepeatSK\times10^{-18}\,\mathrm{V\,s},\\
+    u_A(\bar K)=\sqrt{\frac{\sum_{j=1}^{5}(K_j-\bar K)^2}{5(5-1)}}
+      =\frac{s_K}{\sqrt5}=\RepeatUaK\times10^{-18}\,\mathrm{V\,s},\qquad
+    u_A(h)=e\,u_A(\bar K).
+  \end{gathered}
+\]
+\formulanotes{
+  $K_j$：第$j$轮拟合的斜率 & $j$：测量轮次（1至5） \\
+  $\bar K$：五个斜率的平均值 & $s_K$：五个斜率的样本标准偏差 \\
+  $u_A(\bar K)$：平均斜率的A类不确定度 &
+}
+\begin{table}[H]
+  \centering
+  \small
+  \singlespacing
+  \caption{两种A类评定结果的比较}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{lrrr}
+    \toprule
+    方法 & 普朗克常数$h$ & A类不确定度$u_A(h)$ & 相对A类不确定度 \\
+     & $10^{-34}\,\mathrm{J\,s}$ & $10^{-34}\,\mathrm{J\,s}$ & $u_A(h)/h$ \\
+    \midrule
+    最小二乘法（正式） & \MainH & \MainUaH & \MainRelative\% \\
+    平均斜率法（对照） & \RepeatH & \RepeatUaH & \RepeatRelative\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+正式结果采用最小二乘法，平均斜率法仅作对照。
+
+\clearpage
+\noindent\textbf{（3）B类标准不确定度与合成}
+
+仪器相对允差按均匀分布处理：
+\[
+  u_B(\bar U_i)=
+  \frac{\VoltageTolerance|\bar U_i|}{\sqrt3}.
+\]
+\formulanotes{
+  $u_B(\bar U_i)$：第$i$个电压均值的B类不确定度 & $\VoltageTolerance$：电压相对允差（$\VoltageTolerancePercent\%$）
+}
+同一波长的B类分量不随重复次数减少；不同波长按不相关处理。
+\[
+  c_i=\frac{\nu_i-\bar\nu}{D},\qquad
+  d_i=\frac1n-\bar\nu c_i ,
+\]
+\formulanotes{
+  $c_i$：电压均值对斜率的传播系数 & $d_i$：电压均值对截距的传播系数
+}
+\[
+  \begin{aligned}
+    u_B^2(K)&=\sum_i c_i^2[u_B(\bar U_i)]^2, &
+    u_B^2(b)&=\sum_i d_i^2[u_B(\bar U_i)]^2,\\
+    \operatorname{cov}_B(K,b)&=\sum_i c_i d_i[u_B(\bar U_i)]^2.
+  \end{aligned}
+\]
+\formulanotes{
+  $u_B(K)$：斜率的B类不确定度 & $u_B(b)$：截距的B类不确定度 \\
+  $\operatorname{cov}_B(K,b)$：斜率、截距的B类协方差 &
+}
+按（1）的公式传播至$h$、$W$、$\nu_0$，再将A、B类分量按不相关合成：
+\[
+  u_c(h)=\sqrt{u_A^2(h)+u_B^2(h)}.
+\]
+\formulanotes{
+  $u_c(h)$：普朗克常数的合成标准不确定度 & $u_B(h)$：普朗克常数的B类不确定度
+}
+逸出功和红限频率同样合成，结果见表\ref{tab:uncertainties}。
+
+\begin{table}[H]
+  \centering
+  \small
+  \singlespacing
+  \caption{最小二乘法结果的标准不确定度（均按首列单位表示）}
+  \label{tab:uncertainties}
+  \renewcommand{\arraystretch}{1.2}
+  \input{photoelectric_uncertainty_table.tex}
+\end{table}
+
+最终普朗克常数为
+\[
+  \boxed{h=\ReportedH},
+  \qquad \frac{u_c(h)}{h}=\MainUcRelative\%.
+\]
+\formulanotes{
+  $u_c(h)/h$：相对合成标准不确定度 &
+}
+表\ref{tab:main-results}采用合成标准不确定度，未乘扩展因子。
+
+\smallskip
+\noindent\textbf{（4）与公认值比较及计算复核}
+
+\[
+  h_0=6.62607015\times10^{-34}\,\mathrm{J\,s},\qquad
+  E=\frac{h-h_0}{h_0}=\MainDeviation\%.
+\]
+\formulanotes{
+  $E$：测量结果的相对偏差 & $h_0$：普朗克常数公认值
+}
+复核无计算或单位换算错误；实测电压差小于理论值，现有数据不足以确定偏差来源。
+
+\clearpage
+\subsection{实验探讨}
+
+最小二乘法测得$h=\ReportedH$，相对偏差为$\MainDeviation\%$。
+决定系数$R^2=\MainRsquared$表明遏止电压与频率具有良好的线性关系，
+与爱因斯坦光电效应方程的线性形式一致；但良好线性不能排除斜率的系统偏差。
+
+复测时应充分预热、检查暗电流噪声并固定光电管位置，
+以同一波长的前后复测检验测量条件的一致性。现有数据尚不足以确定结果偏低的主因。
+
+\section{思考题}
+
+\noindent\textbf{1. 测定普朗克常数的关键是什么？怎样根据光电管的特性曲线选择适宜的测定遏止电压的方法？}
+
+关键是准确测定各频率的遏止电压，再由电压与频率拟合直线的斜率求普朗克常数。
+正向电流上升快、反向电流很小时，采用光照与暗电流伏安曲线的交点法；
+暗电流和本底电流可忽略时，可简化为零电流法。
+反向电流较大但迅速饱和时，采用反向电流开始饱和处的拐点法。
+
+\smallskip
+\noindent\textbf{2. 从遏止电压与入射光频率的关系曲线中，能确定阴极材料的逸出功吗？}
+
+可以。令拟合直线外在频率为0处，由纵截距绝对值乘元电荷e计算：
+\[
+  W=-eb=\ReportedW.
+\]
+\formulanotes{
+  $W$：阴极材料逸出功 & $b$：电压与频率拟合直线的纵截距 \\
+  $e$：元电荷 &
+}
+
+\smallskip
+\noindent\textbf{3. 本实验存在哪些误差来源？实验中如何解决这些问题？}
+
+\begin{enumerate}[label={（\arabic*）},leftmargin=2.6em,itemsep=2pt,topsep=2pt,parsep=0pt]
+  \item \textbf{仪表示值与读数误差：}核查电压示值，使用细调，待读数稳定后记录并重复测量。
+  \item \textbf{滤光片与杂散光：}滤片透射谱不理想或漏光会影响测量；核查滤片及定位，做好遮光，保持光阑和距离固定。
+  \item \textbf{温度漂移：}温漂未收敛时，读数可能持续震荡；充分预热约20分钟，保持环境温度稳定，待读数稳定后测量。
+  \item \textbf{暗电流噪声：}暗电流过大时，其噪声可能淹没微弱光电流信号；遮光测量暗电流，排查漏光、接线及绝缘问题，必要时检修仪器。
+  \item \textbf{光电管晃动：}换滤片时晃动可能改变受光位置或接触状态，使前后数据不一致；固定暗箱，轻转滤片，并复测同一波长核查。
+\end{enumerate}
+
+\end{document}

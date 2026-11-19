@@ -1,0 +1,1512 @@
+{
+  "version": 1,
+  "layout": "public",
+  "public_gitignore": "# Python 环境、缓存和测试产物\n__pycache__/\n*.py[cod]\n.venv/\nvenv/\nenv/\n.pytest_cache/\n.mypy_cache/\n.ruff_cache/\n.coverage\nhtmlcov/\n.ipynb_checkpoints/\n\n# 本地环境变量（示例配置可提交）\n.env\n.env.*\n!.env.example\n!.env.template\n\n# LaTeX 编译中间产物；正式 PDF、TeX 和图表保留\n*.aux\n*.log\n*.out\n*.toc\n*.lof\n*.lot\n*.fls\n*.fdb_latexmk\n*.synctex.gz\n*.synctex(busy)\n*.xdv\n*.dvi\n*.nav\n*.snm\n*.vrb\n*.bcf\n*.blg\n*.run.xml\n\n# 编辑器、笔记软件工作区和系统文件\n.vscode/\n.idea/\n.obsidian/\n.DS_Store\nThumbs.db\nDesktop.ini\n*.swp\n*.swo\n*~\n\n# Office 锁文件、自动保存和临时文件\n~$*\n.~lock.*#\n*.tmp\n*.temp\n.tmp/\ntmp/\ntemp/\n\n# 工作区内的个人文件和误放入实验目录的其他课程文稿\n/profile.*\n/data/raw/lab4/第二部分_理论视角与案例背景_重回汉唐.docx\n/data/raw/lab4/第四部分：重回汉唐的平衡机制.docx\n\n# 含视频的超大课件（约285 MiB），仅在本地保留\n/docs/2026-10-29_示波器的使用+声速测定/materials/声速的测定2025.pptx\n\n# Private original photos and signatures\n/data/raw/lab1/lab1_raw_data.jpg\n/data/raw/lab1/lab1_raw_data1.jpg\n/data/raw/lab1/lab1_raw_data2.jpg\n/data/raw/lab2/lab2_raw_data​.jpg\n/data/raw/lab3/lab3_raw_data.jpg\n/data/raw/lab4/lab​4_v​_​sound​_raw_data.jpg\n/data/raw/lab4/raw​_data1​.jpg\n/data/raw/lab5/raw​_data​.jpg\n/data/raw/lab6/raw​.jpg\n/docs/2026-09-24_分光计的调整和使用+光栅衍射/lab1_raw_data.jpg\n/docs/2026-10-15_光电效应测定普朗克常数/assets/images/raw​.jpg\n/docs/2026-10-15_光电效应测定普朗克常数/figures/raw_data.jpg\n/docs/2026-10-22_碰撞实验/figures/raw_data.jpg\n/docs/2026-10-29_示波器的使用+声速测定/figures/raw_data1.jpg\n/docs/2026-10-29_示波器的使用+声速测定/figures/sound_raw_data.jpg\n/docs/2026-11-12_弗兰克赫兹实验/figures/franck_hertz_raw_data.jpg\n/docs/2026-11-19_动态法测量材料杨氏模量/figures/young_raw_data.jpg\n/docs/templates/lab1_raw_data.jpg\n/docs/templates/signature.png\n/data/raw/**/*.jpg\n/data/raw/**/*.jpeg\n/data/raw/**/*.png\n",
+  "files": [
+    {
+      "path": ".agents/skills/physics-lab-data-analysis/SKILL.md",
+      "source": ".agents/skills/physics-lab-data-analysis/SKILL.md",
+      "action": "example",
+      "category": "portable_text"
+    },
+    {
+      "path": ".agents/skills/physics-lab-data-analysis/agents/openai.yaml",
+      "source": ".agents/skills/physics-lab-data-analysis/agents/openai.yaml",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": ".agents/skills/physics-lab-data-analysis/references/scripts-and-conventions.md",
+      "source": ".agents/skills/physics-lab-data-analysis/references/scripts-and-conventions.md",
+      "action": "example",
+      "category": "portable_text"
+    },
+    {
+      "path": ".agents/skills/physics-lab-data-intake/SKILL.md",
+      "source": ".agents/skills/physics-lab-data-intake/SKILL.md",
+      "action": "example",
+      "category": "portable_text"
+    },
+    {
+      "path": ".agents/skills/physics-lab-data-intake/agents/openai.yaml",
+      "source": ".agents/skills/physics-lab-data-intake/agents/openai.yaml",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": ".agents/skills/physics-lab-polish/SKILL.md",
+      "source": ".agents/skills/physics-lab-polish/SKILL.md",
+      "action": "example",
+      "category": "portable_text"
+    },
+    {
+      "path": ".agents/skills/physics-lab-polish/agents/openai.yaml",
+      "source": ".agents/skills/physics-lab-polish/agents/openai.yaml",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": ".agents/skills/physics-lab-prelab/SKILL.md",
+      "source": ".agents/skills/physics-lab-prelab/SKILL.md",
+      "action": "example",
+      "category": "portable_text"
+    },
+    {
+      "path": ".agents/skills/physics-lab-prelab/agents/openai.yaml",
+      "source": ".agents/skills/physics-lab-prelab/agents/openai.yaml",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": ".agents/skills/physics-lab-report/SKILL.md",
+      "source": ".agents/skills/physics-lab-report/SKILL.md",
+      "action": "example",
+      "category": "portable_text"
+    },
+    {
+      "path": ".agents/skills/physics-lab-report/agents/openai.yaml",
+      "source": ".agents/skills/physics-lab-report/agents/openai.yaml",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": ".gitignore",
+      "source": ".gitignore",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "AGENTS.md",
+      "source": "AGENTS.md",
+      "action": "example",
+      "category": "portable_text"
+    },
+    {
+      "path": "data/processed/lab2/all/data_summary.csv",
+      "source": "data/processed/lab2/all/data_summary.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab2/all/fit_main_zh.png",
+      "source": "data/processed/lab2/all/fit_main_zh.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab2/all/fit_main_zh.svg",
+      "source": "data/processed/lab2/all/fit_main_zh.svg",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab2/all/fits.png",
+      "source": "data/processed/lab2/all/fits.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab2/all/fits.svg",
+      "source": "data/processed/lab2/all/fits.svg",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab2/all/leave_one_out.csv",
+      "source": "data/processed/lab2/all/leave_one_out.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab2/all/results.md",
+      "source": "data/processed/lab2/all/results.md",
+      "action": "example",
+      "category": "portable_text"
+    },
+    {
+      "path": "data/processed/lab2/all/summary.csv",
+      "source": "data/processed/lab2/all/summary.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab2/all/trial_fits.csv",
+      "source": "data/processed/lab2/all/trial_fits.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab2/without_365nm/data_summary.csv",
+      "source": "data/processed/lab2/without_365nm/data_summary.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab2/without_365nm/fit_main_zh.png",
+      "source": "data/processed/lab2/without_365nm/fit_main_zh.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab2/without_365nm/fit_main_zh.svg",
+      "source": "data/processed/lab2/without_365nm/fit_main_zh.svg",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab2/without_365nm/fits.png",
+      "source": "data/processed/lab2/without_365nm/fits.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab2/without_365nm/fits.svg",
+      "source": "data/processed/lab2/without_365nm/fits.svg",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab2/without_365nm/leave_one_out.csv",
+      "source": "data/processed/lab2/without_365nm/leave_one_out.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab2/without_365nm/results.md",
+      "source": "data/processed/lab2/without_365nm/results.md",
+      "action": "example",
+      "category": "portable_text"
+    },
+    {
+      "path": "data/processed/lab2/without_365nm/summary.csv",
+      "source": "data/processed/lab2/without_365nm/summary.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab2/without_365nm/trial_fits.csv",
+      "source": "data/processed/lab2/without_365nm/trial_fits.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab3/air_resistance_fit_zh.png",
+      "source": "data/processed/lab3/air_resistance_fit_zh.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab3/air_results.csv",
+      "source": "data/processed/lab3/air_results.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab3/collision_a_results.csv",
+      "source": "data/processed/lab3/collision_a_results.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab3/collision_b_results.csv",
+      "source": "data/processed/lab3/collision_b_results.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab3/lab3_results.md",
+      "source": "data/processed/lab3/lab3_results.md",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab4/diode_results.csv",
+      "source": "data/processed/lab4/diode_results.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab4/lissajous_results.csv",
+      "source": "data/processed/lab4/lissajous_results.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab4/oscilloscope_results.json",
+      "source": "data/processed/lab4/oscilloscope_results.json",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab4/oscilloscope_results.md",
+      "source": "data/processed/lab4/oscilloscope_results.md",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab4/rc_phase_results.csv",
+      "source": "data/processed/lab4/rc_phase_results.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab4/sound_linear_fit.csv",
+      "source": "data/processed/lab4/sound_linear_fit.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab4/sound_linear_fit_zh.png",
+      "source": "data/processed/lab4/sound_linear_fit_zh.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab4/sound_results.json",
+      "source": "data/processed/lab4/sound_results.json",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab4/sound_results.md",
+      "source": "data/processed/lab4/sound_results.md",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab4/sound_successive_differences.csv",
+      "source": "data/processed/lab4/sound_successive_differences.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab4/sound_summary.csv",
+      "source": "data/processed/lab4/sound_summary.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab5/franck_hertz_differences.csv",
+      "source": "data/processed/lab5/franck_hertz_differences.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab5/franck_hertz_results.json",
+      "source": "data/processed/lab5/franck_hertz_results.json",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab5/franck_hertz_results.md",
+      "source": "data/processed/lab5/franck_hertz_results.md",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab5/franck_hertz_summary.csv",
+      "source": "data/processed/lab5/franck_hertz_summary.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab6/young_fit_parameters.csv",
+      "source": "data/processed/lab6/young_fit_parameters.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab6/young_parameters.csv",
+      "source": "data/processed/lab6/young_parameters.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab6/young_resonance_fit.csv",
+      "source": "data/processed/lab6/young_resonance_fit.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab6/young_resonance_fit.png",
+      "source": "data/processed/lab6/young_resonance_fit.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab6/young_results.json",
+      "source": "data/processed/lab6/young_results.json",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab6/young_results.md",
+      "source": "data/processed/lab6/young_results.md",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab6/young_uncertainties.csv",
+      "source": "data/processed/lab6/young_uncertainties.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/raw/lab1/README.md",
+      "source": "data/raw/lab1/README.md",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/raw/lab1/lab1_apex_angle.csv",
+      "source": "data/raw/lab1/lab1_apex_angle.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/raw/lab1/lab1_grating_data.csv",
+      "source": "data/raw/lab1/lab1_grating_data.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/raw/lab1/lab1_grating_data.md",
+      "source": "data/raw/lab1/lab1_grating_data.md",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/raw/lab1/lab1_grating_first_order.csv",
+      "source": "data/raw/lab1/lab1_grating_first_order.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/raw/lab1/lab1_grating_green_second_order.csv",
+      "source": "data/raw/lab1/lab1_grating_green_second_order.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/raw/lab1/lab1_grating_yellow_doublet.csv",
+      "source": "data/raw/lab1/lab1_grating_yellow_doublet.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/raw/lab1/lab1_raw_data.jpg",
+      "action": "omit",
+      "category": "private_photo"
+    },
+    {
+      "path": "data/raw/lab1/lab1_raw_data1.jpg",
+      "action": "omit",
+      "category": "private_photo"
+    },
+    {
+      "path": "data/raw/lab1/lab1_raw_data2.jpg",
+      "action": "omit",
+      "category": "private_photo"
+    },
+    {
+      "path": "data/raw/lab2/lab2_raw_data.md",
+      "source": "data/raw/lab2/lab2_raw_data.md",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/raw/lab2/lab2_raw_data​.jpg",
+      "action": "omit",
+      "category": "private_photo"
+    },
+    {
+      "path": "data/raw/lab3/lab3_raw_data.csv",
+      "source": "data/raw/lab3/lab3_raw_data.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/raw/lab3/lab3_raw_data.jpg",
+      "action": "omit",
+      "category": "private_photo"
+    },
+    {
+      "path": "data/raw/lab3/lab3_raw_data.md",
+      "source": "data/raw/lab3/lab3_raw_data.md",
+      "action": "example",
+      "category": "portable_text"
+    },
+    {
+      "path": "data/raw/lab4/lab4_raw_data1.csv",
+      "source": "data/raw/lab4/lab4_raw_data1.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/raw/lab4/lab4_raw_data1.md",
+      "source": "data/raw/lab4/lab4_raw_data1.md",
+      "action": "example",
+      "category": "portable_text"
+    },
+    {
+      "path": "data/raw/lab4/lab4_sound_raw_data.csv",
+      "source": "data/raw/lab4/lab4_sound_raw_data.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/raw/lab4/lab4_sound_raw_data.md",
+      "source": "data/raw/lab4/lab4_sound_raw_data.md",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/raw/lab4/lab​4_v​_​sound​_raw_data.jpg",
+      "action": "omit",
+      "category": "private_photo"
+    },
+    {
+      "path": "data/raw/lab4/raw​_data1​.jpg",
+      "action": "omit",
+      "category": "private_photo"
+    },
+    {
+      "path": "data/raw/lab5/lab5_raw_data.csv",
+      "source": "data/raw/lab5/lab5_raw_data.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/raw/lab5/lab5_raw_data.md",
+      "source": "data/raw/lab5/lab5_raw_data.md",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/raw/lab5/raw​_data​.jpg",
+      "action": "omit",
+      "category": "private_photo"
+    },
+    {
+      "path": "data/raw/lab6/lab6_raw_data.csv",
+      "source": "data/raw/lab6/lab6_raw_data.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/raw/lab6/lab6_raw_data.md",
+      "source": "data/raw/lab6/lab6_raw_data.md",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/raw/lab6/raw​.jpg",
+      "action": "omit",
+      "category": "private_photo"
+    },
+    {
+      "path": "docs/2026-09-24_分光计的调整和使用+光栅衍射/ZJU-name.png",
+      "source": "docs/2026-09-24_分光计的调整和使用+光栅衍射/ZJU-name.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-09-24_分光计的调整和使用+光栅衍射/experiment_report.pdf",
+      "source": "docs/2026-09-24_分光计的调整和使用+光栅衍射/experiment_report.pdf",
+      "action": "example",
+      "category": "report"
+    },
+    {
+      "path": "docs/2026-09-24_分光计的调整和使用+光栅衍射/experiment_report.tex",
+      "source": "docs/2026-09-24_分光计的调整和使用+光栅衍射/experiment_report.tex",
+      "action": "example",
+      "category": "report"
+    },
+    {
+      "path": "docs/2026-09-24_分光计的调整和使用+光栅衍射/figures/draw_qa_ray_diagrams.py",
+      "source": "docs/2026-09-24_分光计的调整和使用+光栅衍射/figures/draw_qa_ray_diagrams.py",
+      "action": "example",
+      "category": "portable_text"
+    },
+    {
+      "path": "docs/2026-09-24_分光计的调整和使用+光栅衍射/figures/qa_grating_oblique.png",
+      "source": "docs/2026-09-24_分光计的调整和使用+光栅衍射/figures/qa_grating_oblique.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-09-24_分光计的调整和使用+光栅衍射/figures/qa_grating_oblique.svg",
+      "source": "docs/2026-09-24_分光计的调整和使用+光栅衍射/figures/qa_grating_oblique.svg",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-09-24_分光计的调整和使用+光栅衍射/figures/qa_prism_autocollimation.png",
+      "source": "docs/2026-09-24_分光计的调整和使用+光栅衍射/figures/qa_prism_autocollimation.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-09-24_分光计的调整和使用+光栅衍射/figures/qa_prism_autocollimation.svg",
+      "source": "docs/2026-09-24_分光计的调整和使用+光栅衍射/figures/qa_prism_autocollimation.svg",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-09-24_分光计的调整和使用+光栅衍射/grating_tables.tex",
+      "source": "docs/2026-09-24_分光计的调整和使用+光栅衍射/grating_tables.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-09-24_分光计的调整和使用+光栅衍射/grating_values.tex",
+      "source": "docs/2026-09-24_分光计的调整和使用+光栅衍射/grating_values.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-09-24_分光计的调整和使用+光栅衍射/lab1_raw_data.jpg",
+      "action": "omit",
+      "category": "private_photo"
+    },
+    {
+      "path": "docs/2026-09-24_分光计的调整和使用+光栅衍射/materials/102分光计的调整和使用讲义.pdf",
+      "source": "docs/2026-09-24_分光计的调整和使用+光栅衍射/materials/102分光计的调整和使用讲义.pdf",
+      "action": "keep",
+      "category": "teaching_material"
+    },
+    {
+      "path": "docs/2026-09-24_分光计的调整和使用+光栅衍射/materials/光栅衍射实验讲义2025.docx",
+      "source": "docs/2026-09-24_分光计的调整和使用+光栅衍射/materials/光栅衍射实验讲义2025.docx",
+      "action": "keep",
+      "category": "teaching_material"
+    },
+    {
+      "path": "docs/2026-09-24_分光计的调整和使用+光栅衍射/materials/光栅衍射测定光波波长2025.pptx",
+      "source": "docs/2026-09-24_分光计的调整和使用+光栅衍射/materials/光栅衍射测定光波波长2025.pptx",
+      "action": "keep",
+      "category": "teaching_material"
+    },
+    {
+      "path": "docs/2026-09-24_分光计的调整和使用+光栅衍射/materials/分光计的调整与使用2025.pptx",
+      "source": "docs/2026-09-24_分光计的调整和使用+光栅衍射/materials/分光计的调整与使用2025.pptx",
+      "action": "keep",
+      "category": "teaching_material"
+    },
+    {
+      "path": "docs/2026-09-24_分光计的调整和使用+光栅衍射/materials/预习报告.pdf",
+      "source": "docs/2026-09-24_分光计的调整和使用+光栅衍射/materials/预习报告.pdf",
+      "action": "example",
+      "category": "report"
+    },
+    {
+      "path": "docs/2026-09-24_分光计的调整和使用+光栅衍射/materials/预习报告.tex",
+      "source": "docs/2026-09-24_分光计的调整和使用+光栅衍射/materials/预习报告.tex",
+      "action": "example",
+      "category": "report"
+    },
+    {
+      "path": "docs/2026-09-24_分光计的调整和使用+光栅衍射/steps/1.png",
+      "source": "docs/2026-09-24_分光计的调整和使用+光栅衍射/steps/1.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-09-24_分光计的调整和使用+光栅衍射/steps/2.png",
+      "source": "docs/2026-09-24_分光计的调整和使用+光栅衍射/steps/2.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-09-24_分光计的调整和使用+光栅衍射/steps/3.png",
+      "source": "docs/2026-09-24_分光计的调整和使用+光栅衍射/steps/3.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-09-24_分光计的调整和使用+光栅衍射/steps/4.png",
+      "source": "docs/2026-09-24_分光计的调整和使用+光栅衍射/steps/4.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-09-24_分光计的调整和使用+光栅衍射/steps/qa1.png",
+      "source": "docs/2026-09-24_分光计的调整和使用+光栅衍射/steps/qa1.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-09-24_分光计的调整和使用+光栅衍射/steps/qa2.png",
+      "source": "docs/2026-09-24_分光计的调整和使用+光栅衍射/steps/qa2.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-15_光电效应测定普朗克常数/ZJU-name.png",
+      "source": "docs/2026-10-15_光电效应测定普朗克常数/ZJU-name.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-15_光电效应测定普朗克常数/assets/images/raw​.jpg",
+      "action": "omit",
+      "category": "private_photo"
+    },
+    {
+      "path": "docs/2026-10-15_光电效应测定普朗克常数/experiment_report.pdf",
+      "source": "docs/2026-10-15_光电效应测定普朗克常数/experiment_report.pdf",
+      "action": "example",
+      "category": "report"
+    },
+    {
+      "path": "docs/2026-10-15_光电效应测定普朗克常数/experiment_report.tex",
+      "source": "docs/2026-10-15_光电效应测定普朗克常数/experiment_report.tex",
+      "action": "example",
+      "category": "report"
+    },
+    {
+      "path": "docs/2026-10-15_光电效应测定普朗克常数/figures/photoelectric_fit_zh.png",
+      "source": "docs/2026-10-15_光电效应测定普朗克常数/figures/photoelectric_fit_zh.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-15_光电效应测定普朗克常数/figures/photoelectric_fit_zh.svg",
+      "source": "docs/2026-10-15_光电效应测定普朗克常数/figures/photoelectric_fit_zh.svg",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-15_光电效应测定普朗克常数/figures/raw_data.jpg",
+      "action": "omit",
+      "category": "private_photo"
+    },
+    {
+      "path": "docs/2026-10-15_光电效应测定普朗克常数/materials/104光电效应测定普朗克常数讲义.pdf",
+      "source": "docs/2026-10-15_光电效应测定普朗克常数/materials/104光电效应测定普朗克常数讲义.pdf",
+      "action": "keep",
+      "category": "teaching_material"
+    },
+    {
+      "path": "docs/2026-10-15_光电效应测定普朗克常数/materials/光电效应测定普朗克常数2025.pptx",
+      "source": "docs/2026-10-15_光电效应测定普朗克常数/materials/光电效应测定普朗克常数2025.pptx",
+      "action": "keep",
+      "category": "teaching_material"
+    },
+    {
+      "path": "docs/2026-10-15_光电效应测定普朗克常数/photoelectric_data_table.tex",
+      "source": "docs/2026-10-15_光电效应测定普朗克常数/photoelectric_data_table.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-15_光电效应测定普朗克常数/photoelectric_repeat_table.tex",
+      "source": "docs/2026-10-15_光电效应测定普朗克常数/photoelectric_repeat_table.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-15_光电效应测定普朗克常数/photoelectric_uncertainty_table.tex",
+      "source": "docs/2026-10-15_光电效应测定普朗克常数/photoelectric_uncertainty_table.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-15_光电效应测定普朗克常数/photoelectric_values.tex",
+      "source": "docs/2026-10-15_光电效应测定普朗克常数/photoelectric_values.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-15_光电效应测定普朗克常数/prelab_content.tex",
+      "source": "docs/2026-10-15_光电效应测定普朗克常数/prelab_content.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-15_光电效应测定普朗克常数/prelab_report.pdf",
+      "source": "docs/2026-10-15_光电效应测定普朗克常数/prelab_report.pdf",
+      "action": "example",
+      "category": "report"
+    },
+    {
+      "path": "docs/2026-10-15_光电效应测定普朗克常数/prelab_report.tex",
+      "source": "docs/2026-10-15_光电效应测定普朗克常数/prelab_report.tex",
+      "action": "example",
+      "category": "report"
+    },
+    {
+      "path": "docs/2026-10-22_碰撞实验/ZJU-name.png",
+      "source": "docs/2026-10-22_碰撞实验/ZJU-name.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-22_碰撞实验/air_table.tex",
+      "source": "docs/2026-10-22_碰撞实验/air_table.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-22_碰撞实验/collision_a_table.tex",
+      "source": "docs/2026-10-22_碰撞实验/collision_a_table.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-22_碰撞实验/collision_b_table.tex",
+      "source": "docs/2026-10-22_碰撞实验/collision_b_table.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-22_碰撞实验/collision_values.tex",
+      "source": "docs/2026-10-22_碰撞实验/collision_values.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-22_碰撞实验/experiment_report.pdf",
+      "source": "docs/2026-10-22_碰撞实验/experiment_report.pdf",
+      "action": "example",
+      "category": "report"
+    },
+    {
+      "path": "docs/2026-10-22_碰撞实验/experiment_report.tex",
+      "source": "docs/2026-10-22_碰撞实验/experiment_report.tex",
+      "action": "example",
+      "category": "report"
+    },
+    {
+      "path": "docs/2026-10-22_碰撞实验/figures/air_resistance_fit_zh.png",
+      "source": "docs/2026-10-22_碰撞实验/figures/air_resistance_fit_zh.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-22_碰撞实验/figures/raw_data.jpg",
+      "action": "omit",
+      "category": "private_photo"
+    },
+    {
+      "path": "docs/2026-10-22_碰撞实验/materials/碰撞实验2025.pptx",
+      "source": "docs/2026-10-22_碰撞实验/materials/碰撞实验2025.pptx",
+      "action": "keep",
+      "category": "teaching_material"
+    },
+    {
+      "path": "docs/2026-10-22_碰撞实验/prelab_content.tex",
+      "source": "docs/2026-10-22_碰撞实验/prelab_content.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-22_碰撞实验/prelab_report.pdf",
+      "source": "docs/2026-10-22_碰撞实验/prelab_report.pdf",
+      "action": "example",
+      "category": "report"
+    },
+    {
+      "path": "docs/2026-10-22_碰撞实验/prelab_report.tex",
+      "source": "docs/2026-10-22_碰撞实验/prelab_report.tex",
+      "action": "example",
+      "category": "report"
+    },
+    {
+      "path": "docs/2026-10-22_碰撞实验/steps/F_air.png",
+      "source": "docs/2026-10-22_碰撞实验/steps/F_air.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-22_碰撞实验/steps/col.png",
+      "source": "docs/2026-10-22_碰撞实验/steps/col.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-22_碰撞实验/steps/qa.png",
+      "source": "docs/2026-10-22_碰撞实验/steps/qa.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-29_示波器的使用+声速测定/ZJU-name.png",
+      "source": "docs/2026-10-29_示波器的使用+声速测定/ZJU-name.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-29_示波器的使用+声速测定/diode_table.tex",
+      "source": "docs/2026-10-29_示波器的使用+声速测定/diode_table.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-29_示波器的使用+声速测定/experiment_report.pdf",
+      "source": "docs/2026-10-29_示波器的使用+声速测定/experiment_report.pdf",
+      "action": "example",
+      "category": "report"
+    },
+    {
+      "path": "docs/2026-10-29_示波器的使用+声速测定/experiment_report.tex",
+      "source": "docs/2026-10-29_示波器的使用+声速测定/experiment_report.tex",
+      "action": "example",
+      "category": "report"
+    },
+    {
+      "path": "docs/2026-10-29_示波器的使用+声速测定/figures/raw_data1.jpg",
+      "action": "omit",
+      "category": "private_photo"
+    },
+    {
+      "path": "docs/2026-10-29_示波器的使用+声速测定/figures/sound_linear_fit_zh.png",
+      "source": "docs/2026-10-29_示波器的使用+声速测定/figures/sound_linear_fit_zh.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-29_示波器的使用+声速测定/figures/sound_raw_data.jpg",
+      "action": "omit",
+      "category": "private_photo"
+    },
+    {
+      "path": "docs/2026-10-29_示波器的使用+声速测定/lissajous_table.tex",
+      "source": "docs/2026-10-29_示波器的使用+声速测定/lissajous_table.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-29_示波器的使用+声速测定/materials/101数字示波器的原理及应用.pdf",
+      "source": "docs/2026-10-29_示波器的使用+声速测定/materials/101数字示波器的原理及应用.pdf",
+      "action": "keep",
+      "category": "teaching_material"
+    },
+    {
+      "path": "docs/2026-10-29_示波器的使用+声速测定/materials/101数字示波器的应用26-27秋冬_更新.pptx",
+      "source": "docs/2026-10-29_示波器的使用+声速测定/materials/101数字示波器的应用26-27秋冬_更新.pptx",
+      "action": "keep",
+      "category": "teaching_material"
+    },
+    {
+      "path": "docs/2026-10-29_示波器的使用+声速测定/oscilloscope_values.tex",
+      "source": "docs/2026-10-29_示波器的使用+声速测定/oscilloscope_values.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-29_示波器的使用+声速测定/prelab_content.tex",
+      "source": "docs/2026-10-29_示波器的使用+声速测定/prelab_content.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-29_示波器的使用+声速测定/prelab_report.pdf",
+      "source": "docs/2026-10-29_示波器的使用+声速测定/prelab_report.pdf",
+      "action": "example",
+      "category": "report"
+    },
+    {
+      "path": "docs/2026-10-29_示波器的使用+声速测定/prelab_report.tex",
+      "source": "docs/2026-10-29_示波器的使用+声速测定/prelab_report.tex",
+      "action": "example",
+      "category": "report"
+    },
+    {
+      "path": "docs/2026-10-29_示波器的使用+声速测定/rc_phase_table.tex",
+      "source": "docs/2026-10-29_示波器的使用+声速测定/rc_phase_table.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-29_示波器的使用+声速测定/sound_difference_table.tex",
+      "source": "docs/2026-10-29_示波器的使用+声速测定/sound_difference_table.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-29_示波器的使用+声速测定/sound_error.tex",
+      "source": "docs/2026-10-29_示波器的使用+声速测定/sound_error.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-29_示波器的使用+声速测定/sound_positions_table.tex",
+      "source": "docs/2026-10-29_示波器的使用+声速测定/sound_positions_table.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-29_示波器的使用+声速测定/sound_processing.tex",
+      "source": "docs/2026-10-29_示波器的使用+声速测定/sound_processing.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-29_示波器的使用+声速测定/sound_questions.tex",
+      "source": "docs/2026-10-29_示波器的使用+声速测定/sound_questions.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-29_示波器的使用+声速测定/sound_summary_table.tex",
+      "source": "docs/2026-10-29_示波器的使用+声速测定/sound_summary_table.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-29_示波器的使用+声速测定/sound_values.tex",
+      "source": "docs/2026-10-29_示波器的使用+声速测定/sound_values.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-29_示波器的使用+声速测定/steps/Lissajous1-1.png",
+      "source": "docs/2026-10-29_示波器的使用+声速测定/steps/Lissajous1-1.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-29_示波器的使用+声速测定/steps/Lissajous1-2.png",
+      "source": "docs/2026-10-29_示波器的使用+声速测定/steps/Lissajous1-2.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-29_示波器的使用+声速测定/steps/R-C1-1.png",
+      "source": "docs/2026-10-29_示波器的使用+声速测定/steps/R-C1-1.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-29_示波器的使用+声速测定/steps/R-C1-2.png",
+      "source": "docs/2026-10-29_示波器的使用+声速测定/steps/R-C1-2.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-29_示波器的使用+声速测定/steps/diode1-1.png",
+      "source": "docs/2026-10-29_示波器的使用+声速测定/steps/diode1-1.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-29_示波器的使用+声速测定/steps/diode1-2.png",
+      "source": "docs/2026-10-29_示波器的使用+声速测定/steps/diode1-2.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-29_示波器的使用+声速测定/steps/qa.png",
+      "source": "docs/2026-10-29_示波器的使用+声速测定/steps/qa.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-10-29_示波器的使用+声速测定/steps/v_ sound_data_solve.png",
+      "source": "docs/2026-10-29_示波器的使用+声速测定/steps/v_ sound_data_solve.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-11-12_弗兰克赫兹实验/experiment_report.pdf",
+      "source": "docs/2026-11-12_弗兰克赫兹实验/experiment_report.pdf",
+      "action": "example",
+      "category": "report"
+    },
+    {
+      "path": "docs/2026-11-12_弗兰克赫兹实验/experiment_report.tex",
+      "source": "docs/2026-11-12_弗兰克赫兹实验/experiment_report.tex",
+      "action": "example",
+      "category": "report"
+    },
+    {
+      "path": "docs/2026-11-12_弗兰克赫兹实验/figures/franck_hertz_raw_data.jpg",
+      "action": "omit",
+      "category": "private_photo"
+    },
+    {
+      "path": "docs/2026-11-12_弗兰克赫兹实验/franck_hertz_difference_table.tex",
+      "source": "docs/2026-11-12_弗兰克赫兹实验/franck_hertz_difference_table.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-11-12_弗兰克赫兹实验/franck_hertz_raw_table.tex",
+      "source": "docs/2026-11-12_弗兰克赫兹实验/franck_hertz_raw_table.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-11-12_弗兰克赫兹实验/franck_hertz_values.tex",
+      "source": "docs/2026-11-12_弗兰克赫兹实验/franck_hertz_values.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-11-12_弗兰克赫兹实验/materials/103弗兰克-赫兹_2025.pptx",
+      "source": "docs/2026-11-12_弗兰克赫兹实验/materials/103弗兰克-赫兹_2025.pptx",
+      "action": "keep",
+      "category": "teaching_material"
+    },
+    {
+      "path": "docs/2026-11-12_弗兰克赫兹实验/materials/103弗兰克-赫兹实验仪实验指导书.pdf",
+      "source": "docs/2026-11-12_弗兰克赫兹实验/materials/103弗兰克-赫兹实验仪实验指导书.pdf",
+      "action": "keep",
+      "category": "teaching_material"
+    },
+    {
+      "path": "docs/2026-11-12_弗兰克赫兹实验/prelab_content.tex",
+      "source": "docs/2026-11-12_弗兰克赫兹实验/prelab_content.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-11-12_弗兰克赫兹实验/prelab_report.pdf",
+      "source": "docs/2026-11-12_弗兰克赫兹实验/prelab_report.pdf",
+      "action": "example",
+      "category": "report"
+    },
+    {
+      "path": "docs/2026-11-12_弗兰克赫兹实验/prelab_report.tex",
+      "source": "docs/2026-11-12_弗兰克赫兹实验/prelab_report.tex",
+      "action": "example",
+      "category": "report"
+    },
+    {
+      "path": "docs/2026-11-19_动态法测量材料杨氏模量/README.md",
+      "source": "docs/2026-11-19_动态法测量材料杨氏模量/README.md",
+      "action": "example",
+      "category": "portable_text"
+    },
+    {
+      "path": "docs/2026-11-19_动态法测量材料杨氏模量/experiment_report.pdf",
+      "source": "docs/2026-11-19_动态法测量材料杨氏模量/experiment_report.pdf",
+      "action": "example",
+      "category": "report"
+    },
+    {
+      "path": "docs/2026-11-19_动态法测量材料杨氏模量/experiment_report.tex",
+      "source": "docs/2026-11-19_动态法测量材料杨氏模量/experiment_report.tex",
+      "action": "example",
+      "category": "report"
+    },
+    {
+      "path": "docs/2026-11-19_动态法测量材料杨氏模量/figures/young_raw_data.jpg",
+      "action": "omit",
+      "category": "private_photo"
+    },
+    {
+      "path": "docs/2026-11-19_动态法测量材料杨氏模量/figures/young_resonance_fit.png",
+      "source": "docs/2026-11-19_动态法测量材料杨氏模量/figures/young_resonance_fit.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-11-19_动态法测量材料杨氏模量/materials/instrument_tolerance.png",
+      "source": "docs/2026-11-19_动态法测量材料杨氏模量/materials/instrument_tolerance.png",
+      "action": "keep",
+      "category": "teaching_material"
+    },
+    {
+      "path": "docs/2026-11-19_动态法测量材料杨氏模量/materials/动态法测量材料杨氏模量2025.pptx",
+      "source": "docs/2026-11-19_动态法测量材料杨氏模量/materials/动态法测量材料杨氏模量2025.pptx",
+      "action": "keep",
+      "category": "teaching_material"
+    },
+    {
+      "path": "docs/2026-11-19_动态法测量材料杨氏模量/prelab_content.tex",
+      "source": "docs/2026-11-19_动态法测量材料杨氏模量/prelab_content.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-11-19_动态法测量材料杨氏模量/prelab_report.pdf",
+      "source": "docs/2026-11-19_动态法测量材料杨氏模量/prelab_report.pdf",
+      "action": "example",
+      "category": "report"
+    },
+    {
+      "path": "docs/2026-11-19_动态法测量材料杨氏模量/prelab_report.tex",
+      "source": "docs/2026-11-19_动态法测量材料杨氏模量/prelab_report.tex",
+      "action": "example",
+      "category": "report"
+    },
+    {
+      "path": "docs/2026-11-19_动态法测量材料杨氏模量/young_fit_parameters_table.tex",
+      "source": "docs/2026-11-19_动态法测量材料杨氏模量/young_fit_parameters_table.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-11-19_动态法测量材料杨氏模量/young_frequency_table.tex",
+      "source": "docs/2026-11-19_动态法测量材料杨氏模量/young_frequency_table.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-11-19_动态法测量材料杨氏模量/young_parameters_table.tex",
+      "source": "docs/2026-11-19_动态法测量材料杨氏模量/young_parameters_table.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-11-19_动态法测量材料杨氏模量/young_uncertainty_table.tex",
+      "source": "docs/2026-11-19_动态法测量材料杨氏模量/young_uncertainty_table.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-11-19_动态法测量材料杨氏模量/young_values.tex",
+      "source": "docs/2026-11-19_动态法测量材料杨氏模量/young_values.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/lab-report-workflow.md",
+      "source": "docs/lab-report-workflow.md",
+      "action": "example",
+      "category": "portable_text"
+    },
+    {
+      "path": "docs/public-mirror-manifest.json",
+      "source": "docs/public-mirror-manifest.json",
+      "action": "add",
+      "category": "public_tooling"
+    },
+    {
+      "path": "docs/public-mirror.md",
+      "source": "docs/public-mirror.md",
+      "action": "add",
+      "category": "public_tooling"
+    },
+    {
+      "path": "docs/templates/ZJU-name.png",
+      "source": "docs/templates/ZJU-name.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/templates/ZJU-name.svg",
+      "source": "docs/templates/ZJU-name.svg",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/templates/experiment_report.pdf",
+      "source": "docs/templates/experiment_report.pdf",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/templates/experiment_report.tex",
+      "source": "docs/templates/experiment_report.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/templates/lab1_raw_data.jpg",
+      "action": "omit",
+      "category": "private_photo"
+    },
+    {
+      "path": "docs/templates/m1fttcj4/ZJU-name.svg",
+      "source": "docs/templates/m1fttcj4/ZJU-name.svg",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/templates/m1fttcj4/custom.css",
+      "source": "docs/templates/m1fttcj4/custom.css",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/templates/m1fttcj4/prelab-template.md",
+      "source": "docs/templates/m1fttcj4/prelab-template.md",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/templates/m1fttcj4/prelab-template.pdf",
+      "source": "docs/templates/m1fttcj4/prelab-template.pdf",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/templates/m1fttcj4/report-template.md",
+      "source": "docs/templates/m1fttcj4/report-template.md",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/templates/prelab-template.pdf",
+      "source": "docs/templates/prelab-template.pdf",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/templates/prelab-template.tex",
+      "source": "docs/templates/prelab-template.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/templates/signature.png",
+      "action": "omit",
+      "category": "private_photo"
+    },
+    {
+      "path": "out/reports/2026-06-12_relativity.md",
+      "source": "out/reports/2026-06-12_relativity.md",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "out/reports/2026-06-12_relativity.pdf",
+      "source": "out/reports/2026-06-12_relativity.pdf",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "output/lab1_optics_explanations/01_autocollimation.png",
+      "source": "output/lab1_optics_explanations/01_autocollimation.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "output/lab1_optics_explanations/01_autocollimation.svg",
+      "source": "output/lab1_optics_explanations/01_autocollimation.svg",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "output/lab1_optics_explanations/02_line_alignment.png",
+      "source": "output/lab1_optics_explanations/02_line_alignment.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "output/lab1_optics_explanations/02_line_alignment.svg",
+      "source": "output/lab1_optics_explanations/02_line_alignment.svg",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "output/lab1_optics_explanations/03_slit_width.png",
+      "source": "output/lab1_optics_explanations/03_slit_width.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "output/lab1_optics_explanations/03_slit_width.svg",
+      "source": "output/lab1_optics_explanations/03_slit_width.svg",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "output/lab1_optics_explanations/04_oblique_grating.png",
+      "source": "output/lab1_optics_explanations/04_oblique_grating.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "output/lab1_optics_explanations/04_oblique_grating.svg",
+      "source": "output/lab1_optics_explanations/04_oblique_grating.svg",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "output/lab1_optics_explanations/05_resolving_power.png",
+      "source": "output/lab1_optics_explanations/05_resolving_power.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "output/lab1_optics_explanations/05_resolving_power.svg",
+      "source": "output/lab1_optics_explanations/05_resolving_power.svg",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "output/lab1_optics_explanations/draw_diagrams.py",
+      "source": "output/lab1_optics_explanations/draw_diagrams.py",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "output/lab1_optics_explanations/geometry_checks.json",
+      "source": "output/lab1_optics_explanations/geometry_checks.json",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "output/lab1_optics_explanations/render_diagrams.cjs",
+      "source": "output/lab1_optics_explanations/render_diagrams.cjs",
+      "action": "example",
+      "category": "portable_text"
+    },
+    {
+      "path": "requirements-public.txt",
+      "source": "requirements-public.txt",
+      "action": "add",
+      "category": "public_tooling"
+    },
+    {
+      "path": "requirements.txt",
+      "source": "requirements.txt",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "scripts/2026-04-12.ipynb",
+      "source": "scripts/2026-04-12.ipynb",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "scripts/_selftest_utils.py",
+      "source": "scripts/_selftest_utils.py",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "scripts/deps.py",
+      "source": "scripts/deps.py",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "scripts/export_public_mirror.py",
+      "source": "scripts/export_public_mirror.py",
+      "action": "add",
+      "category": "public_tooling"
+    },
+    {
+      "path": "scripts/lab1_apex_angle.py",
+      "source": "scripts/lab1_apex_angle.py",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "scripts/lab1_grating.py",
+      "source": "scripts/lab1_grating.py",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "scripts/lab2_photoelectric.py",
+      "source": "scripts/lab2_photoelectric.py",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "scripts/lab3_collision.py",
+      "source": "scripts/lab3_collision.py",
+      "action": "example",
+      "category": "portable_text"
+    },
+    {
+      "path": "scripts/lab4_oscilloscope.py",
+      "source": "scripts/lab4_oscilloscope.py",
+      "action": "example",
+      "category": "portable_text"
+    },
+    {
+      "path": "scripts/lab4_sound.py",
+      "source": "scripts/lab4_sound.py",
+      "action": "example",
+      "category": "portable_text"
+    },
+    {
+      "path": "scripts/lab5_franck_hertz.py",
+      "source": "scripts/lab5_franck_hertz.py",
+      "action": "example",
+      "category": "portable_text"
+    },
+    {
+      "path": "scripts/lab6_young_modulus.py",
+      "source": "scripts/lab6_young_modulus.py",
+      "action": "example",
+      "category": "portable_text"
+    },
+    {
+      "path": "scripts/template_analysis.py",
+      "source": "scripts/template_analysis.py",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "scripts/test_export_public_mirror.py",
+      "source": "scripts/test_export_public_mirror.py",
+      "action": "add",
+      "category": "public_tooling"
+    },
+    {
+      "path": "scripts/test_lab1_grating.py",
+      "source": "scripts/test_lab1_grating.py",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "scripts/test_lab2_photoelectric.py",
+      "source": "scripts/test_lab2_photoelectric.py",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "scripts/test_lab3_collision.py",
+      "source": "scripts/test_lab3_collision.py",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "scripts/utils.py",
+      "source": "scripts/utils.py",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "scripts/utils/__init__.py",
+      "source": "scripts/utils/__init__.py",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "scripts/utils/formulas.py",
+      "source": "scripts/utils/formulas.py",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "scripts/utils/io.py",
+      "source": "scripts/utils/io.py",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "scripts/utils/physics.py",
+      "source": "scripts/utils/physics.py",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "scripts/utils/table.py",
+      "source": "scripts/utils/table.py",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "scripts/utils/uncertainty.py",
+      "source": "scripts/utils/uncertainty.py",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "symbols.md",
+      "source": "symbols.md",
+      "action": "keep",
+      "category": "project"
+    }
+  ]
+}

@@ -1,0 +1,737 @@
+{
+  "frequency_Hz": 40000.0,
+  "frequency_uncertainty_Hz": null,
+  "temperatures_C": [
+    21.65,
+    21.64,
+    21.63
+  ],
+  "mean_temperature_C": 21.64,
+  "theoretical_speed_m_s": 344.32915316362363,
+  "phase_step": "full",
+  "methods": [
+    {
+      "method": "standing",
+      "spacing_wavelengths": 0.5,
+      "pairs": [
+        {
+          "method": "standing",
+          "pair": 1,
+          "x_i_mm": 8.171,
+          "x_i_plus_6_mm": 33.995,
+          "distance_mm": 25.823999999999998,
+          "wavelength_mm": 8.607999999999999,
+          "speed_m_s": 344.31999999999994
+        },
+        {
+          "method": "standing",
+          "pair": 2,
+          "x_i_mm": 12.55,
+          "x_i_plus_6_mm": 38.551,
+          "distance_mm": 26.001,
+          "wavelength_mm": 8.667,
+          "speed_m_s": 346.68
+        },
+        {
+          "method": "standing",
+          "pair": 3,
+          "x_i_mm": 16.857,
+          "x_i_plus_6_mm": 43.15,
+          "distance_mm": 26.293,
+          "wavelength_mm": 8.764333333333333,
+          "speed_m_s": 350.5733333333333
+        },
+        {
+          "method": "standing",
+          "pair": 4,
+          "x_i_mm": 21.215,
+          "x_i_plus_6_mm": 47.45,
+          "distance_mm": 26.235000000000003,
+          "wavelength_mm": 8.745000000000001,
+          "speed_m_s": 349.80000000000007
+        },
+        {
+          "method": "standing",
+          "pair": 5,
+          "x_i_mm": 25.491,
+          "x_i_plus_6_mm": 51.938,
+          "distance_mm": 26.447000000000003,
+          "wavelength_mm": 8.815666666666667,
+          "speed_m_s": 352.62666666666667
+        },
+        {
+          "method": "standing",
+          "pair": 6,
+          "x_i_mm": 29.769,
+          "x_i_plus_6_mm": 56.272,
+          "distance_mm": 26.503,
+          "wavelength_mm": 8.834333333333333,
+          "speed_m_s": 353.37333333333333
+        }
+      ],
+      "difference": {
+        "wavelength_mm": 8.739055555555556,
+        "u_A_wavelength_mm": 0.03558510057195375
+      },
+      "least_squares": {
+        "wavelength_mm": 8.747097902097902,
+        "u_A_wavelength_mm": 0.024226196536548672,
+        "slope_mm": 4.373548951048951,
+        "intercept_mm": 3.6893484848484803,
+        "u_A_slope_mm": 0.012113098268274336,
+        "r_squared": 0.9999232975590931,
+        "sse_mm2": 0.20981982400932514
+      },
+      "fit_rows": [
+        {
+          "method": "standing",
+          "index": 1,
+          "position_mm": 8.171,
+          "fit_position_mm": 8.062897435897431,
+          "residual_mm": 0.10810256410256791
+        },
+        {
+          "method": "standing",
+          "index": 2,
+          "position_mm": 12.55,
+          "fit_position_mm": 12.436446386946383,
+          "residual_mm": 0.11355361305361811
+        },
+        {
+          "method": "standing",
+          "index": 3,
+          "position_mm": 16.857,
+          "fit_position_mm": 16.809995337995332,
+          "residual_mm": 0.04700466200466735
+        },
+        {
+          "method": "standing",
+          "index": 4,
+          "position_mm": 21.215,
+          "fit_position_mm": 21.183544289044285,
+          "residual_mm": 0.03145571095571498
+        },
+        {
+          "method": "standing",
+          "index": 5,
+          "position_mm": 25.491,
+          "fit_position_mm": 25.557093240093238,
+          "residual_mm": -0.06609324009323814
+        },
+        {
+          "method": "standing",
+          "index": 6,
+          "position_mm": 29.769,
+          "fit_position_mm": 29.930642191142187,
+          "residual_mm": -0.1616421911421888
+        },
+        {
+          "method": "standing",
+          "index": 7,
+          "position_mm": 33.995,
+          "fit_position_mm": 34.30419114219114,
+          "residual_mm": -0.3091911421911391
+        },
+        {
+          "method": "standing",
+          "index": 8,
+          "position_mm": 38.551,
+          "fit_position_mm": 38.67774009324009,
+          "residual_mm": -0.1267400932400875
+        },
+        {
+          "method": "standing",
+          "index": 9,
+          "position_mm": 43.15,
+          "fit_position_mm": 43.05128904428904,
+          "residual_mm": 0.09871095571095623
+        },
+        {
+          "method": "standing",
+          "index": 10,
+          "position_mm": 47.45,
+          "fit_position_mm": 47.424837995337995,
+          "residual_mm": 0.025162004662007575
+        },
+        {
+          "method": "standing",
+          "index": 11,
+          "position_mm": 51.938,
+          "fit_position_mm": 51.79838694638694,
+          "residual_mm": 0.1396130536130613
+        },
+        {
+          "method": "standing",
+          "index": 12,
+          "position_mm": 56.272,
+          "fit_position_mm": 56.171935897435894,
+          "residual_mm": 0.10006410256410447
+        }
+      ]
+    },
+    {
+      "method": "phase",
+      "spacing_wavelengths": 1.0,
+      "pairs": [
+        {
+          "method": "phase",
+          "pair": 1,
+          "x_i_mm": 9.174,
+          "x_i_plus_6_mm": 61.724,
+          "distance_mm": 52.55,
+          "wavelength_mm": 8.758333333333333,
+          "speed_m_s": 350.3333333333333
+        },
+        {
+          "method": "phase",
+          "pair": 2,
+          "x_i_mm": 17.991,
+          "x_i_plus_6_mm": 70.42,
+          "distance_mm": 52.429,
+          "wavelength_mm": 8.738166666666666,
+          "speed_m_s": 349.52666666666664
+        },
+        {
+          "method": "phase",
+          "pair": 3,
+          "x_i_mm": 26.502,
+          "x_i_plus_6_mm": 78.766,
+          "distance_mm": 52.26400000000001,
+          "wavelength_mm": 8.710666666666668,
+          "speed_m_s": 348.42666666666673
+        },
+        {
+          "method": "phase",
+          "pair": 4,
+          "x_i_mm": 35.274,
+          "x_i_plus_6_mm": 87.56,
+          "distance_mm": 52.286,
+          "wavelength_mm": 8.714333333333334,
+          "speed_m_s": 348.5733333333334
+        },
+        {
+          "method": "phase",
+          "pair": 5,
+          "x_i_mm": 44.173,
+          "x_i_plus_6_mm": 96.195,
+          "distance_mm": 52.02199999999999,
+          "wavelength_mm": 8.670333333333332,
+          "speed_m_s": 346.8133333333333
+        },
+        {
+          "method": "phase",
+          "pair": 6,
+          "x_i_mm": 53.076,
+          "x_i_plus_6_mm": 104.812,
+          "distance_mm": 51.736,
+          "wavelength_mm": 8.622666666666666,
+          "speed_m_s": 344.90666666666664
+        }
+      ],
+      "difference": {
+        "wavelength_mm": 8.702416666666666,
+        "u_A_wavelength_mm": 0.020003506637032067
+      },
+      "least_squares": {
+        "wavelength_mm": 8.699681818181817,
+        "u_A_wavelength_mm": 0.014854879337632527,
+        "slope_mm": 8.699681818181817,
+        "intercept_mm": 0.590984848484851,
+        "u_A_slope_mm": 0.014854879337632527,
+        "r_squared": 0.9999708446098984,
+        "sse_mm2": 0.3155544393939392
+      },
+      "fit_rows": [
+        {
+          "method": "phase",
+          "index": 1,
+          "position_mm": 9.174,
+          "fit_position_mm": 9.290666666666668,
+          "residual_mm": -0.11666666666666892
+        },
+        {
+          "method": "phase",
+          "index": 2,
+          "position_mm": 17.991,
+          "fit_position_mm": 17.990348484848486,
+          "residual_mm": 0.0006515151515138484
+        },
+        {
+          "method": "phase",
+          "index": 3,
+          "position_mm": 26.502,
+          "fit_position_mm": 26.690030303030305,
+          "residual_mm": -0.1880303030303061
+        },
+        {
+          "method": "phase",
+          "index": 4,
+          "position_mm": 35.274,
+          "fit_position_mm": 35.38971212121212,
+          "residual_mm": -0.11571212121211971
+        },
+        {
+          "method": "phase",
+          "index": 5,
+          "position_mm": 44.173,
+          "fit_position_mm": 44.089393939393936,
+          "residual_mm": 0.08360606060606557
+        },
+        {
+          "method": "phase",
+          "index": 6,
+          "position_mm": 53.076,
+          "fit_position_mm": 52.78907575757576,
+          "residual_mm": 0.2869242424242415
+        },
+        {
+          "method": "phase",
+          "index": 7,
+          "position_mm": 61.724,
+          "fit_position_mm": 61.488757575757575,
+          "residual_mm": 0.23524242424242203
+        },
+        {
+          "method": "phase",
+          "index": 8,
+          "position_mm": 70.42,
+          "fit_position_mm": 70.18843939393939,
+          "residual_mm": 0.23156060606061146
+        },
+        {
+          "method": "phase",
+          "index": 9,
+          "position_mm": 78.766,
+          "fit_position_mm": 78.8881212121212,
+          "residual_mm": -0.12212121212120053
+        },
+        {
+          "method": "phase",
+          "index": 10,
+          "position_mm": 87.56,
+          "fit_position_mm": 87.58780303030302,
+          "residual_mm": -0.027803030303019227
+        },
+        {
+          "method": "phase",
+          "index": 11,
+          "position_mm": 96.195,
+          "fit_position_mm": 96.28748484848484,
+          "residual_mm": -0.09248484848484395
+        },
+        {
+          "method": "phase",
+          "index": 12,
+          "position_mm": 104.812,
+          "fit_position_mm": 104.98716666666667,
+          "residual_mm": -0.17516666666666936
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "method": "standing",
+      "processing": "difference",
+      "wavelength_mm": 8.739055555555556,
+      "u_A_wavelength_mm": 0.03558510057195375,
+      "speed_m_s": 349.56222222222226,
+      "u_A_speed_m_s": 1.4234040228781502,
+      "relative_error_percent": 1.519786811694071,
+      "r_squared": null
+    },
+    {
+      "method": "standing",
+      "processing": "least_squares",
+      "wavelength_mm": 8.747097902097902,
+      "u_A_wavelength_mm": 0.024226196536548672,
+      "speed_m_s": 349.88391608391606,
+      "u_A_speed_m_s": 0.9690478614619469,
+      "relative_error_percent": 1.6132130751219997,
+      "r_squared": 0.9999232975590931
+    },
+    {
+      "method": "phase",
+      "processing": "difference",
+      "wavelength_mm": 8.702416666666666,
+      "u_A_wavelength_mm": 0.020003506637032067,
+      "speed_m_s": 348.09666666666664,
+      "u_A_speed_m_s": 0.8001402654812827,
+      "relative_error_percent": 1.094160476517276,
+      "r_squared": null
+    },
+    {
+      "method": "phase",
+      "processing": "least_squares",
+      "wavelength_mm": 8.699681818181817,
+      "u_A_wavelength_mm": 0.014854879337632527,
+      "speed_m_s": 347.9872727272727,
+      "u_A_speed_m_s": 0.5941951735053012,
+      "relative_error_percent": 1.0623903117232512,
+      "r_squared": 0.9999708446098984
+    }
+  ],
+  "qa_relative_uncertainty_percent": 0.3513578249639822,
+  "csv_tables": [
+    {
+      "name": "Summary",
+      "filename": "sound_summary.csv",
+      "fields": [
+        "method",
+        "processing",
+        "wavelength_mm",
+        "u_A_wavelength_mm",
+        "speed_m_s",
+        "u_A_speed_m_s",
+        "relative_error_percent",
+        "r_squared"
+      ],
+      "rows": [
+        {
+          "method": "standing",
+          "processing": "difference",
+          "wavelength_mm": 8.739055555555556,
+          "u_A_wavelength_mm": 0.03558510057195375,
+          "speed_m_s": 349.56222222222226,
+          "u_A_speed_m_s": 1.4234040228781502,
+          "relative_error_percent": 1.519786811694071,
+          "r_squared": null
+        },
+        {
+          "method": "standing",
+          "processing": "least_squares",
+          "wavelength_mm": 8.747097902097902,
+          "u_A_wavelength_mm": 0.024226196536548672,
+          "speed_m_s": 349.88391608391606,
+          "u_A_speed_m_s": 0.9690478614619469,
+          "relative_error_percent": 1.6132130751219997,
+          "r_squared": 0.9999232975590931
+        },
+        {
+          "method": "phase",
+          "processing": "difference",
+          "wavelength_mm": 8.702416666666666,
+          "u_A_wavelength_mm": 0.020003506637032067,
+          "speed_m_s": 348.09666666666664,
+          "u_A_speed_m_s": 0.8001402654812827,
+          "relative_error_percent": 1.094160476517276,
+          "r_squared": null
+        },
+        {
+          "method": "phase",
+          "processing": "least_squares",
+          "wavelength_mm": 8.699681818181817,
+          "u_A_wavelength_mm": 0.014854879337632527,
+          "speed_m_s": 347.9872727272727,
+          "u_A_speed_m_s": 0.5941951735053012,
+          "relative_error_percent": 1.0623903117232512,
+          "r_squared": 0.9999708446098984
+        }
+      ]
+    },
+    {
+      "name": "Differences",
+      "filename": "sound_successive_differences.csv",
+      "fields": [
+        "method",
+        "pair",
+        "x_i_mm",
+        "x_i_plus_6_mm",
+        "distance_mm",
+        "wavelength_mm",
+        "speed_m_s"
+      ],
+      "rows": [
+        {
+          "method": "standing",
+          "pair": 1,
+          "x_i_mm": 8.171,
+          "x_i_plus_6_mm": 33.995,
+          "distance_mm": 25.823999999999998,
+          "wavelength_mm": 8.607999999999999,
+          "speed_m_s": 344.31999999999994
+        },
+        {
+          "method": "standing",
+          "pair": 2,
+          "x_i_mm": 12.55,
+          "x_i_plus_6_mm": 38.551,
+          "distance_mm": 26.001,
+          "wavelength_mm": 8.667,
+          "speed_m_s": 346.68
+        },
+        {
+          "method": "standing",
+          "pair": 3,
+          "x_i_mm": 16.857,
+          "x_i_plus_6_mm": 43.15,
+          "distance_mm": 26.293,
+          "wavelength_mm": 8.764333333333333,
+          "speed_m_s": 350.5733333333333
+        },
+        {
+          "method": "standing",
+          "pair": 4,
+          "x_i_mm": 21.215,
+          "x_i_plus_6_mm": 47.45,
+          "distance_mm": 26.235000000000003,
+          "wavelength_mm": 8.745000000000001,
+          "speed_m_s": 349.80000000000007
+        },
+        {
+          "method": "standing",
+          "pair": 5,
+          "x_i_mm": 25.491,
+          "x_i_plus_6_mm": 51.938,
+          "distance_mm": 26.447000000000003,
+          "wavelength_mm": 8.815666666666667,
+          "speed_m_s": 352.62666666666667
+        },
+        {
+          "method": "standing",
+          "pair": 6,
+          "x_i_mm": 29.769,
+          "x_i_plus_6_mm": 56.272,
+          "distance_mm": 26.503,
+          "wavelength_mm": 8.834333333333333,
+          "speed_m_s": 353.37333333333333
+        },
+        {
+          "method": "phase",
+          "pair": 1,
+          "x_i_mm": 9.174,
+          "x_i_plus_6_mm": 61.724,
+          "distance_mm": 52.55,
+          "wavelength_mm": 8.758333333333333,
+          "speed_m_s": 350.3333333333333
+        },
+        {
+          "method": "phase",
+          "pair": 2,
+          "x_i_mm": 17.991,
+          "x_i_plus_6_mm": 70.42,
+          "distance_mm": 52.429,
+          "wavelength_mm": 8.738166666666666,
+          "speed_m_s": 349.52666666666664
+        },
+        {
+          "method": "phase",
+          "pair": 3,
+          "x_i_mm": 26.502,
+          "x_i_plus_6_mm": 78.766,
+          "distance_mm": 52.26400000000001,
+          "wavelength_mm": 8.710666666666668,
+          "speed_m_s": 348.42666666666673
+        },
+        {
+          "method": "phase",
+          "pair": 4,
+          "x_i_mm": 35.274,
+          "x_i_plus_6_mm": 87.56,
+          "distance_mm": 52.286,
+          "wavelength_mm": 8.714333333333334,
+          "speed_m_s": 348.5733333333334
+        },
+        {
+          "method": "phase",
+          "pair": 5,
+          "x_i_mm": 44.173,
+          "x_i_plus_6_mm": 96.195,
+          "distance_mm": 52.02199999999999,
+          "wavelength_mm": 8.670333333333332,
+          "speed_m_s": 346.8133333333333
+        },
+        {
+          "method": "phase",
+          "pair": 6,
+          "x_i_mm": 53.076,
+          "x_i_plus_6_mm": 104.812,
+          "distance_mm": 51.736,
+          "wavelength_mm": 8.622666666666666,
+          "speed_m_s": 344.90666666666664
+        }
+      ]
+    },
+    {
+      "name": "LinearFit",
+      "filename": "sound_linear_fit.csv",
+      "fields": [
+        "method",
+        "index",
+        "position_mm",
+        "fit_position_mm",
+        "residual_mm"
+      ],
+      "rows": [
+        {
+          "method": "standing",
+          "index": 1,
+          "position_mm": 8.171,
+          "fit_position_mm": 8.062897435897431,
+          "residual_mm": 0.10810256410256791
+        },
+        {
+          "method": "standing",
+          "index": 2,
+          "position_mm": 12.55,
+          "fit_position_mm": 12.436446386946383,
+          "residual_mm": 0.11355361305361811
+        },
+        {
+          "method": "standing",
+          "index": 3,
+          "position_mm": 16.857,
+          "fit_position_mm": 16.809995337995332,
+          "residual_mm": 0.04700466200466735
+        },
+        {
+          "method": "standing",
+          "index": 4,
+          "position_mm": 21.215,
+          "fit_position_mm": 21.183544289044285,
+          "residual_mm": 0.03145571095571498
+        },
+        {
+          "method": "standing",
+          "index": 5,
+          "position_mm": 25.491,
+          "fit_position_mm": 25.557093240093238,
+          "residual_mm": -0.06609324009323814
+        },
+        {
+          "method": "standing",
+          "index": 6,
+          "position_mm": 29.769,
+          "fit_position_mm": 29.930642191142187,
+          "residual_mm": -0.1616421911421888
+        },
+        {
+          "method": "standing",
+          "index": 7,
+          "position_mm": 33.995,
+          "fit_position_mm": 34.30419114219114,
+          "residual_mm": -0.3091911421911391
+        },
+        {
+          "method": "standing",
+          "index": 8,
+          "position_mm": 38.551,
+          "fit_position_mm": 38.67774009324009,
+          "residual_mm": -0.1267400932400875
+        },
+        {
+          "method": "standing",
+          "index": 9,
+          "position_mm": 43.15,
+          "fit_position_mm": 43.05128904428904,
+          "residual_mm": 0.09871095571095623
+        },
+        {
+          "method": "standing",
+          "index": 10,
+          "position_mm": 47.45,
+          "fit_position_mm": 47.424837995337995,
+          "residual_mm": 0.025162004662007575
+        },
+        {
+          "method": "standing",
+          "index": 11,
+          "position_mm": 51.938,
+          "fit_position_mm": 51.79838694638694,
+          "residual_mm": 0.1396130536130613
+        },
+        {
+          "method": "standing",
+          "index": 12,
+          "position_mm": 56.272,
+          "fit_position_mm": 56.171935897435894,
+          "residual_mm": 0.10006410256410447
+        },
+        {
+          "method": "phase",
+          "index": 1,
+          "position_mm": 9.174,
+          "fit_position_mm": 9.290666666666668,
+          "residual_mm": -0.11666666666666892
+        },
+        {
+          "method": "phase",
+          "index": 2,
+          "position_mm": 17.991,
+          "fit_position_mm": 17.990348484848486,
+          "residual_mm": 0.0006515151515138484
+        },
+        {
+          "method": "phase",
+          "index": 3,
+          "position_mm": 26.502,
+          "fit_position_mm": 26.690030303030305,
+          "residual_mm": -0.1880303030303061
+        },
+        {
+          "method": "phase",
+          "index": 4,
+          "position_mm": 35.274,
+          "fit_position_mm": 35.38971212121212,
+          "residual_mm": -0.11571212121211971
+        },
+        {
+          "method": "phase",
+          "index": 5,
+          "position_mm": 44.173,
+          "fit_position_mm": 44.089393939393936,
+          "residual_mm": 0.08360606060606557
+        },
+        {
+          "method": "phase",
+          "index": 6,
+          "position_mm": 53.076,
+          "fit_position_mm": 52.78907575757576,
+          "residual_mm": 0.2869242424242415
+        },
+        {
+          "method": "phase",
+          "index": 7,
+          "position_mm": 61.724,
+          "fit_position_mm": 61.488757575757575,
+          "residual_mm": 0.23524242424242203
+        },
+        {
+          "method": "phase",
+          "index": 8,
+          "position_mm": 70.42,
+          "fit_position_mm": 70.18843939393939,
+          "residual_mm": 0.23156060606061146
+        },
+        {
+          "method": "phase",
+          "index": 9,
+          "position_mm": 78.766,
+          "fit_position_mm": 78.8881212121212,
+          "residual_mm": -0.12212121212120053
+        },
+        {
+          "method": "phase",
+          "index": 10,
+          "position_mm": 87.56,
+          "fit_position_mm": 87.58780303030302,
+          "residual_mm": -0.027803030303019227
+        },
+        {
+          "method": "phase",
+          "index": 11,
+          "position_mm": 96.195,
+          "fit_position_mm": 96.28748484848484,
+          "residual_mm": -0.09248484848484395
+        },
+        {
+          "method": "phase",
+          "index": 12,
+          "position_mm": 104.812,
+          "fit_position_mm": 104.98716666666667,
+          "residual_mm": -0.17516666666666936
+        }
+      ]
+    }
+  ]
+}

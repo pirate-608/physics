@@ -1,0 +1,145 @@
+% !TeX program = xelatex
+% 基于 docs/templates/prelab-template.tex，内容依据 materials 中的讲义与课件。
+\documentclass[12pt, a4paper]{ctexart}
+
+% ================= 宏包引入 =================
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xeCJK}
+\usepackage{setspace}
+\usepackage{calc}
+\usepackage{enumitem}
+\usepackage{indentfirst}
+\usepackage{fontspec}
+\usepackage{amsmath}
+
+% ================= 页面设置 =================
+\geometry{
+  a4paper,
+  left=2cm,
+  right=2cm,
+  top=2.5cm,
+  bottom=2cm
+}
+
+% ================= 字体设置 =================
+\setCJKmainfont{SimSun}[BoldFont=SimHei]
+\setCJKsansfont{SimHei}
+\setmainfont{Times New Roman}
+
+% ================= 封面命令 =================
+\newcommand{\coverline}[1]{\underline{\makebox[#1]{}}}
+\newcommand{\coverval}[2]{\underline{\makebox[#1][l]{#2}}}
+\newcommand{\coverdate}[2]{\underline{\makebox[#1][c]{#2}}}
+
+% ================= 封面信息 =================
+\newcommand{\theTitle}{物理实验预习报告}
+\newcommand{\expName}{光电效应测定普朗克常数}
+\newcommand{\teacher}{}
+\newcommand{\className}{}
+\newcommand{\studentName}{}
+\newcommand{\studentID}{}
+\newcommand{\expYear}{2026}
+\newcommand{\expMonth}{10}
+\newcommand{\expDay}{15}
+\newcommand{\expWeekday}{四}
+\newcommand{\expTime}{上午}
+
+\newcommand{\SchoolLogo}{%
+  \IfFileExists{ZJU-name.png}{%
+    \includegraphics[width=0.45\textwidth]{ZJU-name.png}%
+  }{%
+    {\heiti\fontsize{26pt}{34pt}\selectfont 浙江大学}%
+  }%
+}
+
+\begin{document}
+
+% ================= 封面 =================
+\begin{titlepage}
+  \centering
+  \vspace*{1cm}
+  \SchoolLogo
+
+  \vspace{1.5cm}
+
+  {\heiti\fontsize{32pt}{40pt}\selectfont
+  \textbf{\theTitle}}
+
+  \vspace{2.5cm}
+
+  {\fontsize{14pt}{22pt}\selectfont
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{r l}
+      \textbf{实验名称：} & \coverval{8cm}{\expName} \\[0.1cm]
+      \textbf{指导教师：} & \coverval{8cm}{\teacher} \\[0.5cm]
+      \textbf{班级：}     & \coverval{8cm}{\className} \\[0.1cm]
+      \textbf{姓名：}     & \coverval{8cm}{\studentName} \\[0.1cm]
+      \textbf{学号：}     & \coverval{8cm}{\studentID} \\
+    \end{tabular}
+  }
+
+  \vspace{2.5cm}
+
+  {\fontsize{14pt}{20pt}\selectfont
+    \textbf{实验日期：}
+    \coverdate{1.2cm}{\expYear} 年
+    \coverdate{1cm}{\expMonth} 月
+    \coverdate{1cm}{\expDay} 日 \hspace{1cm}
+    星期 \coverdate{1cm}{\expWeekday} \expTime
+  }
+
+  \vfill
+  {\fontsize{14pt}{20pt}\selectfont 浙江大学物理实验教学中心}
+  \vspace*{1.5cm}
+\end{titlepage}
+
+% ================= 正文 =================
+\setstretch{1.5}
+
+\section*{1. 实验综述}
+
+\vspace{0.3cm}
+
+目的：理解光电效应规律，验证爱因斯坦方程，测定普朗克常数。
+
+汞灯经滤光片提供单色光，由$h\nu=W+E_{k,\max}$、
+$E_{k,\max}=eU_a$得
+\[
+  U_a=\frac{h}{e}\nu-\frac{W}{e}=a\nu+b,\qquad h=ea.
+\]
+固定光阑与距离，用零电流法测各频率$\nu=c/\lambda$的遏止电压，
+在电流为零时取$U_a=|U_{\mathrm{AK}}|$（$U_{\mathrm{AK}}$表示光电管阳极A相对阴极K的电压）；
+拟合求$h$，截距给出逸出功$W=-eb$、红限频率$\nu_0=W/h$。
+频率低于$\nu_0$时不发射光电子。
+测伏安曲线，固定频率改变光阑或距离，验证饱和电流与光强成正比。
+
+\vspace{0.5cm}
+
+\section*{2. 实验重点}
+
+\vspace{0.3cm}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em,
+    itemsep=0.2em, topsep=0pt, parsep=0pt]
+  \item 光强影响饱和电流，频率决定遏止电压。
+  \item 汞灯与测试仪预热20min；断开光电信号调零，遮光并接通信号测暗电流；
+    每组遏止电压测量前及换量程后重新调零。
+  \item 测遏止电压、伏安曲线分别选$-4.5\sim+2.5\,\mathrm{V}$、
+    $-4.5\sim+30\,\mathrm{V}$电压档。
+\end{enumerate}
+
+\vspace{0.5cm}
+
+\section*{3. 实验难点}
+
+\vspace{0.3cm}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em,
+    itemsep=0.2em, topsep=0pt, parsep=0pt]
+  \item 零点附近电流微弱，需细调电压并待读数稳定。
+  \item 暗电流、杂散光及阳极反向电流会使零点偏移，须据伏安曲线判断零电流法是否适用。
+  \item 测不同频率时保持光阑与距离不变，非测量时遮光。
+\end{enumerate}
+
+\end{document}

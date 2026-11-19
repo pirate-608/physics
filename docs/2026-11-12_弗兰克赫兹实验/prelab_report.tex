@@ -1,0 +1,106 @@
+% !TeX program = xelatex
+% 模板：docs/templates/prelab-template.tex。
+% 内容依据：materials/103弗兰克-赫兹_2025.pptx，第8、11、12、16至18页；
+% materials/103弗兰克-赫兹实验仪实验指导书.pdf，第2至9页（印刷页码）。
+% 自动测量次数、预热时间采用课堂PPT要求；本次指导教师未提供，封面留空。
+\documentclass[12pt,a4paper]{ctexart}
+\usepackage[left=2cm,right=2cm,top=2.5cm,bottom=2cm]{geometry}
+\usepackage{graphicx,xeCJK,setspace,calc,enumitem,indentfirst,fontspec,amsmath}
+\setCJKmainfont{SimSun}[BoldFont=SimHei]
+\setCJKsansfont{SimHei}
+\setmainfont{Times New Roman}
+\newcommand{\coverval}[2]{\underline{\makebox[#1][l]{#2}}}
+\newcommand{\coverdate}[2]{\underline{\makebox[#1][c]{#2}}}
+\newcommand{\theTitle}{物理实验预习报告}
+\newcommand{\expName}{弗兰克赫兹实验}
+\newcommand{\teacher}{}
+\newcommand{\className}{}
+\newcommand{\studentName}{}
+\newcommand{\studentID}{}
+\newcommand{\expYear}{2026}
+\newcommand{\expMonth}{11}
+\newcommand{\expDay}{12}
+\newcommand{\expWeekday}{四}
+\newcommand{\expTime}{上午}
+\newcommand{\formulanotes}[1]{%
+  \par\begingroup\small\setstretch{1}%
+  \noindent
+  \begin{tabular}{@{}p{0.49\linewidth}@{\hspace{0.02\linewidth}}p{0.49\linewidth}@{}}%
+    #1%
+  \end{tabular}\par\endgroup
+}
+\setlist[enumerate]{label=\arabic*.,leftmargin=2em,itemsep=0.2em,topsep=0pt,parsep=0pt}
+
+\begin{document}
+\begin{titlepage}
+  \centering
+  \vspace*{1cm}
+  \includegraphics[width=0.45\textwidth]{../templates/ZJU-name.png}\par
+  \vspace{1.5cm}
+
+  {\heiti\fontsize{32pt}{40pt}\selectfont\textbf{\theTitle}\par}
+  \vspace{2.5cm}
+
+  {\fontsize{14pt}{22pt}\selectfont
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{r l}
+      \textbf{实验名称：} & \coverval{8cm}{\expName} \\[0.1cm]
+      \textbf{指导教师：} & \coverval{8cm}{\teacher} \\[0.5cm]
+      \textbf{班级：} & \coverval{8cm}{\className} \\[0.1cm]
+      \textbf{姓名：} & \coverval{8cm}{\studentName} \\[0.1cm]
+      \textbf{学号：} & \coverval{8cm}{\studentID} \\
+    \end{tabular}\par
+  }
+  \vspace{2.5cm}
+
+  {\fontsize{14pt}{20pt}\selectfont
+    \textbf{实验日期：}
+    \coverdate{1.2cm}{\expYear} 年
+    \coverdate{1cm}{\expMonth} 月
+    \coverdate{1cm}{\expDay} 日 \hspace{1cm}
+    星期 \coverdate{1cm}{\expWeekday} \expTime\par
+  }
+  \vfill
+  {\fontsize{14pt}{20pt}\selectfont 浙江大学物理实验教学中心\par}
+  \vspace*{1.5cm}
+\end{titlepage}
+
+\setstretch{1.5}
+\raggedbottom
+\section*{1. 实验综述}
+
+本实验用慢电子与氩原子碰撞，测量第一激发电势，验证原子能级的分立性。
+充氩双栅四极管中，灯丝电压控制电子发射，第一栅压减弱空间电荷影响，加速电压提高电子动能，拒斥电压筛去低能电子。
+
+电子能量较低时主要发生弹性碰撞；达到激发能后，非弹性碰撞使电子失能，板极电流下降。
+继续加速后电流回升，形成近等间距的峰谷：
+\[
+  \Delta E=eU_0,\qquad U_0\approx U_{n+1}-U_n.
+\]
+\formulanotes{
+  $\Delta E$：原子获得的激发能（J） & $e$：元电荷（C） \\
+  $U_0$：第一激发电势（V） & $U_n$：第$n$个电流峰对应的加速电压（V） \\
+  $n$：峰的序号 &
+}
+
+自动测量记录峰位，用逐差法求激发电势及不确定度；手动测绘电流与加速电压的关系曲线，分析接触电势差。
+
+\vspace{0.3cm}
+\section*{2. 实验重点}
+
+\begin{enumerate}
+  \item 核对接线，预热20分钟；每次测量前调零，按管上参数设置各路电压。
+  \item 示波器采用外部下降沿触发；自动测量6次，每次记录7个峰位。
+  \item 手动每隔0.5\,V测量，稳定约4秒后读数，峰谷附近加密。
+\end{enumerate}
+
+\vspace{0.3cm}
+\section*{3. 实验难点}
+
+\begin{enumerate}
+  \item 配合调节灯丝、第一栅压和拒斥电压，使峰谷清晰，电流处于量程内。
+  \item 准确判定峰位；接触电势差使曲线平移，用峰间距求激发电势。
+  \item 电流突增时立即降低加速和灯丝电压；连续使用控制在2小时内。
+\end{enumerate}
+
+\end{document}

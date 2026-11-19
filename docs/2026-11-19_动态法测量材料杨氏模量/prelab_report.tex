@@ -1,0 +1,103 @@
+% !TeX program = xelatex
+% 模板：docs/templates/prelab-template.tex。
+% 内容依据：materials/动态法测量材料杨氏模量2025.pptx，第4、16、22至24、27、31、33页。
+% 本次指导教师未提供，封面留空。
+\documentclass[12pt,a4paper]{ctexart}
+\usepackage[left=2cm,right=2cm,top=2.5cm,bottom=2cm]{geometry}
+\usepackage{graphicx,xeCJK,setspace,calc,enumitem,indentfirst,fontspec,amsmath}
+\setCJKmainfont{SimSun}[BoldFont=SimHei]
+\setCJKsansfont{SimHei}
+\setmainfont{Times New Roman}
+\newcommand{\coverval}[2]{\underline{\makebox[#1][l]{#2}}}
+\newcommand{\coverdate}[2]{\underline{\makebox[#1][c]{#2}}}
+\newcommand{\theTitle}{物理实验预习报告}
+\newcommand{\expName}{动态法测量材料杨氏模量}
+\newcommand{\teacher}{}
+\newcommand{\className}{}
+\newcommand{\studentName}{}
+\newcommand{\studentID}{}
+\newcommand{\expYear}{2026}
+\newcommand{\expMonth}{11}
+\newcommand{\expDay}{19}
+\newcommand{\expWeekday}{四}
+\newcommand{\expTime}{上午}
+\newcommand{\formulanotes}[1]{%
+  \par\begingroup\small\setstretch{1}%
+  \noindent\begin{tabular}{@{}p{0.49\linewidth}@{\hspace{0.02\linewidth}}p{0.49\linewidth}@{}}%
+    #1%
+  \end{tabular}\par\endgroup
+}
+\setlist[enumerate]{label=\arabic*.,leftmargin=2em,itemsep=0.2em,topsep=0pt,parsep=0pt}
+
+\begin{document}
+\begin{titlepage}
+  \centering
+  \vspace*{1cm}
+  \includegraphics[width=0.45\textwidth]{../templates/ZJU-name.png}\par
+  \vspace{1.5cm}
+  {\heiti\fontsize{32pt}{40pt}\selectfont\theTitle\par}
+  \vspace{2.5cm}
+
+  {\fontsize{14pt}{22pt}\selectfont
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{r l}
+      \textbf{实验名称：} & \coverval{8cm}{\expName} \\[0.1cm]
+      \textbf{指导教师：} & \coverval{8cm}{\teacher} \\[0.5cm]
+      \textbf{班级：} & \coverval{8cm}{\className} \\[0.1cm]
+      \textbf{姓名：} & \coverval{8cm}{\studentName} \\[0.1cm]
+      \textbf{学号：} & \coverval{8cm}{\studentID} \\
+    \end{tabular}\par
+  }
+  \vspace{2.5cm}
+
+  {\fontsize{14pt}{20pt}\selectfont
+    \textbf{实验日期：}
+    \coverdate{1.2cm}{\expYear} 年
+    \coverdate{1cm}{\expMonth} 月
+    \coverdate{1cm}{\expDay} 日 \hspace{1cm}
+    星期 \coverdate{1cm}{\expWeekday} \expTime\par
+  }
+  \vfill
+  {\fontsize{14pt}{20pt}\selectfont 浙江大学物理实验教学中心\par}
+  \vspace*{1.5cm}
+\end{titlepage}
+
+\setstretch{1.5}
+\raggedbottom
+\section*{1. 实验综述}
+
+杨氏模量是弹性形变范围内应力与应变的比值。本实验先敲击铜棒，观察衰减振动并估计基频；
+再用换能器激振、拾振，以两端自由细长圆棒为模型，用弯曲共振法测量杨氏模量。
+固定悬点扫频，以示波器信号峰峰值最大判定共振。
+
+自由基振的两个节点距同一端分别为$0.224L$和$0.776L$。
+对称移动悬点，测量各位置的共振频率，二次拟合取极小值为自由共振基频。
+测量棒长、直径和质量，计算杨氏模量及其不确定度：
+\[
+  E=1.6067\,\frac{mL^3}{d^4}\,f_1^2.
+\]
+\formulanotes{
+  $E$：杨氏模量（Pa） & $f_1$：自由共振基频（Hz） \\
+  $L$：铜棒长度（m） & $d$：铜棒直径（m） \\
+  $m$：铜棒质量（kg） &
+}
+
+\vspace{0.3cm}
+\section*{2. 实验重点}
+
+\begin{enumerate}
+  \item 长度、不同位置直径各测6次，质量测1次；测微器先查零点。
+  \item 两侧悬线竖直、位置对称；跨过波节位置，共测9点的共振频率。
+  \item 二次拟合求基频，频率不确定度按3倍标准差估计，再传播至杨氏模量。
+\end{enumerate}
+
+\vspace{0.3cm}
+\section*{3. 实验难点}
+
+\begin{enumerate}
+  \item 分清固定悬点扫频时的振幅最大与改变悬点后拟合频率的最小。
+  \item 波节附近信号弱，需缓慢调频，结合敲击法估计值辨别伪共振。
+  \item 直径以四次方影响结果，须修正零点误差并在多处测量。
+\end{enumerate}
+
+\end{document}
