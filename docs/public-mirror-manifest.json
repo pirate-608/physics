@@ -70,6 +70,12 @@
       "category": "project"
     },
     {
+      "path": ".github/workflows/deploy-plunger-pump.yml",
+      "source": ".github/workflows/deploy-plunger-pump.yml",
+      "action": "keep",
+      "category": "project"
+    },
+    {
       "path": ".gitignore",
       "source": ".gitignore",
       "action": "keep",
@@ -1613,6 +1619,228 @@
       "path": "docs/templates/signature.png",
       "action": "omit",
       "category": "private_photo"
+    },
+    {
+      "path": "docs/theoretical_mechanics/plunger-pump-animation.mp4",
+      "source": "docs/theoretical_mechanics/plunger-pump-animation.mp4",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/plunger-pump-engineering.png",
+      "source": "docs/theoretical_mechanics/plunger-pump-engineering.png",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/plunger-pump-interaction.txt",
+      "source": "docs/theoretical_mechanics/plunger-pump-interaction.txt",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/plunger-pump-problem.pdf",
+      "source": "docs/theoretical_mechanics/plunger-pump-problem.pdf",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/plunger-pump-problem.tex",
+      "source": "docs/theoretical_mechanics/plunger-pump-problem.tex",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/plunger-pump-report.pdf",
+      "source": "docs/theoretical_mechanics/plunger-pump-report.pdf",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/plunger-pump-report.tex",
+      "source": "docs/theoretical_mechanics/plunger-pump-report.tex",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/plunger-pump-unity-project.zip",
+      "source": "docs/theoretical_mechanics/plunger-pump-unity-project.zip",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/plunger-pump-unity-web-project.zip",
+      "source": "docs/theoretical_mechanics/plunger-pump-unity-web-project.zip",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/plunger-pump-web.zip",
+      "source": "docs/theoretical_mechanics/plunger-pump-web.zip",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/plunger-pump-web/Build/pump-web-build.data",
+      "source": "docs/theoretical_mechanics/plunger-pump-web/Build/pump-web-build.data",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/plunger-pump-web/Build/pump-web-build.framework.js",
+      "source": "docs/theoretical_mechanics/plunger-pump-web/Build/pump-web-build.framework.js",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/plunger-pump-web/Build/pump-web-build.loader.js",
+      "source": "docs/theoretical_mechanics/plunger-pump-web/Build/pump-web-build.loader.js",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/plunger-pump-web/Build/pump-web-build.wasm",
+      "source": "docs/theoretical_mechanics/plunger-pump-web/Build/pump-web-build.wasm",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/plunger-pump-web/README.md",
+      "source": "docs/theoretical_mechanics/plunger-pump-web/README.md",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/plunger-pump-web/build-config.js",
+      "source": "docs/theoretical_mechanics/plunger-pump-web/build-config.js",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/plunger-pump-web/index.html",
+      "source": "docs/theoretical_mechanics/plunger-pump-web/index.html",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/plunger-pump-web/replay-data.js",
+      "source": "docs/theoretical_mechanics/plunger-pump-web/replay-data.js",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/plunger-pump-web/replay.css",
+      "source": "docs/theoretical_mechanics/plunger-pump-web/replay.css",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/plunger-pump-web/replay.js",
+      "source": "docs/theoretical_mechanics/plunger-pump-web/replay.js",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/plunger-pump-web/serve.py",
+      "source": "docs/theoretical_mechanics/plunger-pump-web/serve.py",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/plunger-pump-web/start-web.cmd",
+      "source": "docs/theoretical_mechanics/plunger-pump-web/start-web.cmd",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/pump-results/a-reaction-audit.csv",
+      "source": "docs/theoretical_mechanics/pump-results/a-reaction-audit.csv",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/pump-results/a-reaction-audit.json",
+      "source": "docs/theoretical_mechanics/pump-results/a-reaction-audit.json",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/pump-results/animation-frame.png",
+      "source": "docs/theoretical_mechanics/pump-results/animation-frame.png",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/pump-results/auto-derivatives.tex",
+      "source": "docs/theoretical_mechanics/pump-results/auto-derivatives.tex",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/pump-results/comparison.json",
+      "source": "docs/theoretical_mechanics/pump-results/comparison.json",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/pump-results/comparison.png",
+      "source": "docs/theoretical_mechanics/pump-results/comparison.png",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/pump-results/convergence.csv",
+      "source": "docs/theoretical_mechanics/pump-results/convergence.csv",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/pump-results/load-rows.tex",
+      "source": "docs/theoretical_mechanics/pump-results/load-rows.tex",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/pump-results/reactions.png",
+      "source": "docs/theoretical_mechanics/pump-results/reactions.png",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/pump-results/report-values.tex",
+      "source": "docs/theoretical_mechanics/pump-results/report-values.tex",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/pump-results/speed-rows.tex",
+      "source": "docs/theoretical_mechanics/pump-results/speed-rows.tex",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/pump-results/startup.csv",
+      "source": "docs/theoretical_mechanics/pump-results/startup.csv",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/pump-results/startup.png",
+      "source": "docs/theoretical_mechanics/pump-results/startup.png",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/pump-results/steady-cycle.csv",
+      "source": "docs/theoretical_mechanics/pump-results/steady-cycle.csv",
+      "action": "keep",
+      "category": "mechanics"
+    },
+    {
+      "path": "docs/theoretical_mechanics/理论力学大作业.docx",
+      "source": "docs/theoretical_mechanics/理论力学大作业.docx",
+      "action": "example",
+      "category": "mechanics"
     },
     {
       "path": "out/reports/2026-06-12_relativity.md",

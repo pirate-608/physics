@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>单缸柱塞泵 · Unity 仿真</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="replay.css">
+  <script src="build-config.js" defer></script>
+  <script src="replay-data.js" defer></script>
+  <script src="replay.js" defer></script>
+</head>
+<body>
+  <main class="layout">
+    <header class="page-title">
+      <p>理论力学 · 单缸柱塞泵</p>
+      <h1>恒力矩驱动下的转速波动与关节载荷</h1>
+    </header>
+    <div class="dashboard">
+      <section class="card scene" aria-label="曲柄滑块机构回放">
+        <div class="stage">
+          <canvas id="unity-canvas" aria-label="Unity 曲柄滑块及作用力"></canvas>
+          <div id="startup" class="startup" role="status">正在加载 Unity…</div>
+          <div id="labels" class="labels" aria-hidden="true" hidden>
+            <i id="point-o">O</i><i id="point-a">A</i><i id="point-b">B</i>
+          </div>
+          <div id="force-scale" class="force-scale" hidden><span></span>50 N</div>
+          <div id="phase" class="phase" data-phase="discharge">排液</div>
+        </div>
+        <div class="controls">
+          <div class="seek">
+            <label for="time">稳态周期</label>
+            <output id="clock" for="time">—</output>
+            <input id="time" type="range" min="0" step="any" value="0" disabled>
+          </div>
+          <div class="transport">
+            <button id="play" class="primary" type="button" disabled>播放</button>
+            <button id="restart" type="button" disabled>回到起点</button>
+            <button id="focus" type="button" disabled>查看 259.85°</button>
+            <label class="speed">播放速度
+              <select id="speed" disabled>
+                <option value="0.03125">1/32×</option>
+                <option value="0.0625" selected>1/16×</option>
+                <option value="0.125">1/8×</option>
+                <option value="0.25">1/4×</option>
+                <option value="1">1×</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </section>
+      <aside class="card readings" aria-labelledby="readings-title">
+        <h2 id="readings-title">瞬时读数</h2>
+        <div class="primary-readings">
+          <div><div class="metric-name">曲柄转角 <i>θ</i></div><p><output id="angle">—</output> <span>°</span></p></div>
+          <div><div class="metric-name">曲柄转速</div><p><output id="rpm">—</output> <span>r/min</span></p></div>
+        </div>
+        <h3><span class="mark reaction"></span>A 点反力 <span class="on-body">连杆对曲柄</span></h3>
+        <dl class="forces">
+          <div><dt>水平分量 <i>F</i><sub>Ax</sub></dt><dd><output id="fax">—</output> N</dd></div>
+          <div><dt>竖直分量 <i>F</i><sub>Ay</sub></dt><dd><output id="fay">—</output> N</dd></div>
+          <div><dt>沿杆分量 <i>F</i><sub>A∥</sub></dt><dd><output id="parallel">—</output> N</dd></div>
+          <div class="transverse"><dt>垂直杆轴 <i>F</i><sub>A⊥</sub></dt><dd><output id="perp">—</output> N</dd></div>
+          <div><dt>反力与杆轴夹角</dt><dd><output id="gap">—</output>°</dd></div>
+        </dl>
+        <p class="signs">沿杆正向为 A → B，法向由该方向逆时针转 90°。</p>
+        <div class="load"><span><span class="mark load-color"></span>柱塞轴向载荷 <i>F</i><sub>x</sub></span><span><output id="fx">—</output> N</span></div>
+      </aside>
+      <div class="traces">
+        <section class="card trace" aria-labelledby="rpm-title">
+          <h2 id="rpm-title">曲柄转速 <span>r/min</span></h2>
+          <canvas id="rpm-plot" aria-label="一个稳态周期的曲柄转速曲线"></canvas>
+        </section>
+        <section class="card trace" aria-labelledby="parallel-title">
+          <h2 id="parallel-title">A 点反力的沿杆分量 <span>N</span></h2>
+          <canvas id="parallel-plot" aria-label="一个稳态周期的沿杆反力曲线"></canvas>
+        </section>
+        <section class="card trace" aria-labelledby="perp-title">
+          <h2 id="perp-title">A 点反力的垂直杆轴分量 <span>N</span></h2>
+          <canvas id="perp-plot" aria-label="一个稳态周期的垂直杆轴反力曲线"></canvas>
+        </section>
+      </div>
+    </div>
+    <footer>驱动力偶 <i>M</i><sub>0</sub> = 0.95 N·m · Unity 回放牛顿–欧拉方程的稳态数值解</footer>
+  </main>
+</body>
+</html>

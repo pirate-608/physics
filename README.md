@@ -17,6 +17,10 @@
 | 2026-11-26 | 直流电桥的应用 | [PDF](docs/2026-11-26_直流电桥的应用/experiment_report.pdf) · [TeX](docs/2026-11-26_直流电桥的应用/experiment_report.tex) |
 | 2026-12-03 | 光的偏振应用研究 | [PDF](docs/2026-12-03_光的偏振应用研究/experiment_report.pdf) · [TeX](docs/2026-12-03_光的偏振应用研究/experiment_report.tex) |
 
+## 理论力学
+
+恒力矩驱动下单缸柱塞泵的转速波动与关节载荷。[在线仿真](https://physics.67656.fun/) · [报告 PDF](docs/theoretical_mechanics/plunger-pump-report.pdf) · [源文件与数据](docs/theoretical_mechanics/)
+
 ## 目录
 
 - `docs/日期_实验名称/`：预习报告、实验报告、讲义、课件及步骤图片。

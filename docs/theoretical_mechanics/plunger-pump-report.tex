@@ -1,0 +1,515 @@
+\documentclass[UTF8,a4paper,zihao=-4]{ctexart}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\definecolor{Mechanism}{HTML}{254E72}
+\definecolor{Load}{HTML}{A7452E}
+\definecolor{Frame}{HTML}{516476}
+
+\setlength{\parskip}{.28\baselineskip}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{6pt}
+\pagestyle{plain}
+\newcommand{\PlungerPumpInReport}{}
+\IfFileExists{pump-results/comparison.json}
+  {\newcommand{\PumpResults}{pump-results/}}
+  {\newcommand{\PumpResults}{docs/theoretical_mechanics/pump-results/}}
+\input{\PumpResults report-values.tex}
+\input{\PumpResults auto-derivatives.tex}
+\input{\PumpResults speed-rows.tex}
+\input{\PumpResults load-rows.tex}
+
+\begin{document}
+
+\begin{center}
+  {\small 理论力学大作业\par}
+  \vspace{.45em}
+  {\zihao{3}\bfseries 恒力矩驱动下单缸柱塞泵的转速波动与关节载荷\par}
+\end{center}
+
+\section{工程背景与题目}
+
+\refstepcounter{figure}\label{fig:engineering}
+\begin{center}
+  \IfFileExists{plunger-pump-engineering.png}
+    {\includegraphics[width=.98\linewidth]{plunger-pump-engineering.png}}
+    {\includegraphics[width=.98\linewidth]{docs/theoretical_mechanics/plunger-pump-engineering.png}}%
+  \par\smallskip
+  {\small 图~\thefigure\quad 电机驱动的单缸卧式柱塞泵}
+\end{center}
+
+图~\ref{fig:engineering}中，电机经曲柄、连杆带动柱塞往复吸排水。
+将曲柄与飞轮、连杆、十字头与柱塞分别视为刚体，轴承和销轴简化为铰链，
+十字头导向简化为滑道。取理想运动副，电机和泵头的作用分别等效为恒力偶和轴向阻力。
+
+\IfFileExists{plunger-pump-problem.tex}
+  {\input{plunger-pump-problem.tex}}
+  {\input{docs/theoretical_mechanics/plunger-pump-problem.tex}}
+
+\clearpage
+\section{手动建模}
+
+\subsection{运动分析}
+
+取固定铰 \(O\) 为坐标原点，沿导轨向右为 \(x\) 正向，竖直向上为 \(y\) 正向，
+逆时针为转动正向。机构有一个独立描述坐标，取为曲柄转角 \(\theta\)。
+记曲柄的角速度和角加速度为 \(\omega=\dot\theta\)、\(\alpha=\dot\omega\)。
+
+\noindent\textbf{位置和转角。}
+图~\ref{fig:mechanism}中，\(A\)、\(B\) 两点的坐标为
+\[
+  x_A=r\cos\theta,\qquad y_A=r\sin\theta,\qquad y_B=0.
+\]
+连杆长为 \(\ell\)，故 \((x_B-x_A)^2+y_A^2=\ell^2\)。
+取图示 \(B\) 在 \(A\) 右侧的位置，记两点的水平距离为 \(d\)，得
+\begin{equation}
+  d=x_B-x_A=\sqrt{\ell^2-r^2\sin^2\theta},\qquad
+  x_B=r\cos\theta+d.
+  \label{eq:closure}
+\end{equation}
+连杆转角 \(\varphi_2\) 从 \(x\) 正向量到 \(AB\) 方向。
+由 \(y_B-y_A=-r\sin\theta\) 得 \(\ell\sin\varphi_2=-r\sin\theta\)，
+且 \(\ell\cos\varphi_2=d>0\)。
+三个刚体的质心坐标和转角为
+\begin{equation}
+\begin{array}{c@{\qquad}lll}
+  & x_G & y_G & \text{转角}\\[.25em]
+  \text{曲柄与飞轮} & x_{G_1}=0 & y_{G_1}=0 & \varphi_1=\theta\\
+  \text{连杆} &
+  x_{G_2}=(r\cos\theta+x_B)/2 &
+  y_{G_2}=r\sin\theta/2 &
+  \varphi_2=-\arcsin\!\bigl((r/\ell)\sin\theta\bigr)\\
+  \text{十字头与柱塞} & x_{G_3}=x_B+e & y_{G_3}=0 & \varphi_3=0
+\end{array}
+\label{eq:poses}
+\end{equation}
+
+\noindent\textbf{质心加速度。}
+以连杆质心的纵坐标 \(y_{G_2}=(r/2)\sin\theta\) 为例。
+先对时间求导，得到竖直速度
+\begin{equation}
+  v_{G_2y}=\frac{\mathrm dy_{G_2}}{\mathrm dt}
+  =\frac{\mathrm dy_{G_2}}{\mathrm d\theta}
+   \frac{\mathrm d\theta}{\mathrm dt}
+  =\frac r2\cos\theta\,\omega.
+  \label{eq:chain-velocity}
+\end{equation}
+接下来对 \(\cos\theta\,\omega\) 求导。两个因子都随时间变化，按乘积求导法则展开。
+\begin{equation}
+\begin{aligned}
+  a_{G_2y}
+    &=\frac{\mathrm d}{\mathrm dt}
+       \left(\frac r2\cos\theta\,\omega\right)\\
+    &=\frac r2\left(
+       -\sin\theta\,\underbrace{\dot\theta}_{\omega}\,\omega
+       +\cos\theta\,\underbrace{\dot\omega}_{\alpha}\right)
+     =\frac r2\left(-\sin\theta\,\omega^2+\cos\theta\,\alpha\right).
+\end{aligned}
+\label{eq:chain-accel}
+\end{equation}
+
+下面求滑块的速度 \(v_B\) 和加速度 \(a_B\)，二者均以向右为正。
+由 \(d^2=\ell^2-r^2\sin^2\theta\)，对时间求导并除以 \(2\)，得
+\(d\dot d=-r^2\sin\theta\cos\theta\,\omega\)。
+再求导时，\(d\dot d\) 的导数为 \(\dot d^2+d\ddot d\)，
+\(\sin\theta\cos\theta\) 的导数为 \((\cos^2\theta-\sin^2\theta)\omega\)。
+将右端的乘积求导后，整理得
+\begin{equation}
+\begin{aligned}
+  \dot d&=-\frac{r^2\sin\theta\cos\theta\,\omega}{d},\\
+  \ddot d
+    &=\frac{-r^2\bigl[(\cos^2\theta-\sin^2\theta)\omega^2
+                       +\sin\theta\cos\theta\,\alpha\bigr]-\dot d^2}{d}.
+\end{aligned}
+\label{eq:d-derivatives}
+\end{equation}
+由 \(x_B=r\cos\theta+d\)，得到
+\begin{equation}
+\begin{aligned}
+  v_B&=-r\sin\theta\,\omega+\dot d,\\
+  a_B&=-r\cos\theta\,\omega^2-r\sin\theta\,\alpha+\ddot d.
+\end{aligned}
+\label{eq:slider-motion}
+\end{equation}
+由式~\eqref{eq:poses}，连杆质心的水平加速度为
+\[
+  a_{G_2x}=\frac{a_{Ax}+a_B}{2}
+  =\frac{-r\cos\theta\,\omega^2-r\sin\theta\,\alpha+a_B}{2}.
+\]
+滑块质心比 \(B\) 恒向右偏 \(e\)，故 \(a_{G_3x}=a_B\)、\(a_{G_3y}=0\)。
+曲柄与飞轮的质心固定，故 \(a_{G_1x}=a_{G_1y}=0\)。
+
+\noindent\textbf{各刚体的角加速度。}
+曲柄与飞轮的角加速度为 \(\alpha_1=\alpha\)，滑块只平动，\(\alpha_3=0\)。
+对连杆的几何关系 \(\ell\sin\varphi_2=-r\sin\theta\) 逐次求导，
+记 \(\omega_2=\dot\varphi_2\)、\(\alpha_2=\dot\omega_2\)，得
+\begin{equation}
+\begin{aligned}
+  \ell\cos\varphi_2\,\omega_2
+    &=-r\cos\theta\,\omega,\\
+  \ell\cos\varphi_2\,\alpha_2-\ell\sin\varphi_2\,\omega_2^2
+    &=r\sin\theta\,\omega^2-r\cos\theta\,\alpha.
+\end{aligned}
+\label{eq:rod-derivatives}
+\end{equation}
+代入 \(\ell\cos\varphi_2=d\)、\(\ell\sin\varphi_2=-r\sin\theta\)，得
+\begin{equation}
+  \omega_2=-\frac{r\cos\theta}{d}\,\omega,\qquad
+  \alpha_2=\frac{r\sin\theta(\omega^2-\omega_2^2)-r\cos\theta\,\alpha}{d}.
+  \label{eq:rod-motion}
+\end{equation}
+
+\subsection{动力学分析}
+
+三个刚体的受力如图~\ref{fig:free-bodies}。
+\(F_{Ox},F_{Oy}\) 是机架对曲柄的反力分量。
+\(F_{Ax},F_{Ay}\) 是连杆对曲柄的反力分量，
+\(F_{Bx},F_{By}\) 是滑块对连杆的反力分量。
+带撇的箭头表示同一铰点作用在另一刚体上的反作用力。
+导轨对滑块的作用等效为通过 \(G_3\) 的竖直反力 \(N\) 和力偶 \(M_g\)。
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+    x=1.14cm, y=1.14cm, line cap=round, line join=round,
+    reactive/.style={draw=Mechanism, line width=.85pt, -{Latex[length=2mm]}},
+    applied/.style={draw=Load, line width=.95pt, -{Latex[length=2mm]}},
+    weight/.style={draw=Frame, line width=.75pt, -{Latex[length=2mm]}},
+    joint/.style={draw=Frame, fill=white, line width=.75pt},
+    every node/.style={font=\small}
+  ]
+  \begin{scope}
+    \coordinate (O1) at (1.25,1.13);
+    \coordinate (A1) at (2.37,1.76);
+    \draw[black!85, line width=1.6pt] (O1) -- (A1);
+    \draw[reactive] (O1) -- (2.02,1.13) node[right] {\(F_{Ox}\)};
+    \draw[reactive] (O1) -- (1.25,2.14) node[above] {\(F_{Oy}\)};
+    \draw[reactive] (A1) -- (3.23,1.76) node[right] {\(F_{Ax}\)};
+    \draw[reactive] (A1) -- (2.37,2.46) node[above] {\(F_{Ay}\)};
+    \draw[applied] (1.12,1.76) arc[start angle=102,end angle=177,radius=.64];
+    \node[text=Load] at (.54,1.84) {\(M_0\)};
+    \draw[weight] (O1) -- (1.25,.34) node[below] {\(m_1g\)};
+    \filldraw[joint] (O1) circle[radius=.060];
+    \filldraw[joint] (A1) circle[radius=.060];
+    \node[below left] at (O1) {\(O=G_1\)};
+    \node[below right] at (A1) {\(A\)};
+    \node at (1.81,-.24) {（a）曲柄与飞轮};
+  \end{scope}
+  \begin{scope}[xshift=4.30cm]
+    \coordinate (A2) at (.99,1.83);
+    \coordinate (B2) at (2.86,1.32);
+    \coordinate (G2) at (1.925,1.575);
+    \draw[black!85, line width=1.6pt] (A2) -- (B2);
+    \draw[reactive] (A2) -- (.20,1.83) node[pos=.65,above] {\(F'_{Ax}\)};
+    \draw[reactive] (A2) -- (.99,.94) node[below] {\(F'_{Ay}\)};
+    \draw[reactive] (B2) -- (3.60,1.32) node[below] {\(F_{Bx}\)};
+    \draw[reactive] (B2) -- (2.86,2.25) node[above] {\(F_{By}\)};
+    \draw[weight] (G2) -- (1.925,.55) node[below] {\(m_2g\)};
+    \filldraw[joint] (A2) circle[radius=.060];
+    \filldraw[joint] (B2) circle[radius=.060];
+    \filldraw[joint] (G2) circle[radius=.041];
+    \node[above] at (A2) {\(A\)};
+    \node[below left] at (B2) {\(B\)};
+    \node[above] at (G2) {\(G_2\)};
+    \node at (1.91,-.24) {（b）连杆};
+  \end{scope}
+  \begin{scope}[xshift=8.92cm]
+    \coordinate (B3) at (1.02,1.45);
+    \coordinate (G3) at (1.77,1.45);
+    \draw[black!85, line width=.8pt] (.60,1.10) rectangle (2.29,1.80);
+    \draw[reactive] (B3) -- (.15,1.45) node[above] {\(F'_{Bx}\)};
+    \draw[reactive] (B3) -- (1.02,.56) node[below] {\(F'_{By}\)};
+    \draw[reactive] (1.77,1.80) -- (1.77,2.53) node[above] {\(N\)};
+    \draw[reactive] (3.06,1.99) arc[start angle=10,end angle=125,radius=.38];
+    \node[text=Mechanism] at (2.85,2.54) {\(M_g\)};
+    \draw[weight] (G3) -- (1.77,.56) node[below] {\(m_3g\)};
+    \draw[applied] (2.29,1.45) -- (3.50,1.45) node[right] {\(F_x\)};
+    \filldraw[joint] (B3) circle[radius=.060];
+    \filldraw[joint] (G3) circle[radius=.041];
+    \node at (1.02,1.65) {\(B\)};
+    \node at (1.96,1.65) {\(G_3\)};
+    \node at (1.90,-.24) {（c）十字头与柱塞};
+  \end{scope}
+\end{tikzpicture}
+\caption{吸水行程中三个刚体的受力图}
+\label{fig:free-bodies}
+\end{figure}
+
+\noindent\textbf{以曲柄与飞轮为研究对象。}
+质心固定。绕 \(O\) 取矩时，图中 \(F_{Ay}\) 使曲柄逆时针转，\(F_{Ax}\)
+使曲柄顺时针转，力臂分别为 \(r\cos\theta\) 和 \(r\sin\theta\)。
+列两个投影方程和取矩方程。
+\begin{equation}
+\begin{aligned}
+  0 &= F_{Ox}+F_{Ax},\\
+  0 &= F_{Oy}+F_{Ay}-m_1g,\\
+  I_O\alpha &= M_0+F_{Ay}r\cos\theta-F_{Ax}r\sin\theta.
+\end{aligned}
+\label{eq:crank}
+\end{equation}
+
+\noindent\textbf{以连杆为研究对象。}
+\(A\) 处的反作用力分量在投影式中为 \(-F_{Ax}\)、\(-F_{Ay}\)。
+两铰点到 \(G_2\) 的距离均为 \(\ell/2\)。例如图中 \(A\) 处向下的力，
+对 \(G_2\) 产生逆时针力矩 \(F_{Ay}(\ell/2)\cos\varphi_2\)。
+列写两个投影方程和对 \(G_2\) 的取矩方程。
+\begin{equation}
+\begin{aligned}
+  m_2a_{G_2x} &= -F_{Ax}+F_{Bx},\\
+  m_2a_{G_2y} &= -F_{Ay}+F_{By}-m_2g,\\
+  I_{G_2}\alpha_2
+    &= (F_{Ay}+F_{By})\frac{\ell}{2}\cos\varphi_2
+       -(F_{Ax}+F_{Bx})\frac{\ell}{2}\sin\varphi_2.
+\end{aligned}
+\label{eq:rod}
+\end{equation}
+式中 \(I_{G_2}=m_2\ell^2/12\)。
+
+\noindent\textbf{以十字头与柱塞为研究对象。}
+滑块的竖直加速度和角加速度均为零。
+图中 \(B\) 处向下的反作用力到 \(G_3\) 的水平距离为 \(e\)，
+对 \(G_3\) 产生逆时针力矩 \(eF_{By}\)。于是
+\begin{equation}
+\begin{aligned}
+  m_3a_B &= F_x-F_{Bx},\\
+  0 &= N-m_3g-F_{By},\\
+  0 &= M_g+eF_{By}.
+\end{aligned}
+\label{eq:slider}
+\end{equation}
+
+\subsection{载荷与初始条件}
+
+令 \(\bar\theta=\theta\bmod 2\pi\)，取 \(0\leq\bar\theta<2\pi\)。
+由式~\eqref{eq:d-derivatives}和式~\eqref{eq:slider-motion}，
+\(v_B=-r\sin\theta\,(1+r\cos\theta/d)\omega\)。
+由于 \(d>|r\cos\theta|\) 且曲柄正转，前半周滑块向左吸水，
+后半周向右排水。液压阻力按运动方向取符号，轴向阻尼力为 \(-cv_B\)。
+在行程端点取下一行程的液压阻力，故
+\begin{equation}
+  F_x=
+  \begin{cases}
+    F_s-cv_B,& 0\leq\bar\theta<\pi,\\
+    -F_d-cv_B,& \pi\leq\bar\theta<2\pi.
+  \end{cases}
+  \label{eq:force}
+\end{equation}
+
+将运动分析所得的 \(a_B\)、\(a_{G_2x}\)、\(a_{G_2y}\) 和 \(\alpha_2\)
+代入式~\eqref{eq:crank}至式~\eqref{eq:slider}，
+即可在给定 \(\theta,\omega\) 时，用九个标量方程联立求
+\(\alpha\)、\(F_{Ox}\)、\(F_{Oy}\)、\(F_{Ax}\)、\(F_{Ay}\)、\(F_{Bx}\)、\(F_{By}\)、\(N\) 和 \(M_g\)。
+这九式与下面的关系和初始条件组成微分--代数定解问题。
+\begin{equation}
+  \dot\theta=\omega,\qquad \dot\omega=\alpha,\qquad
+  \theta(0)=\theta_0,\qquad \omega(0)=\omega_0>0.
+  \label{eq:initial}
+\end{equation}
+
+\clearpage
+\section{自动求导与数值求解}
+
+\subsection{按坐标自动求加速度}
+
+将式~\eqref{eq:poses}的质心坐标和转角录入 SymPy，对 \(\theta\) 分别求一阶、
+二阶导数。记 \(s_\theta=\sin\theta\)、\(c_\theta=\cos\theta\)，\(d\) 仍为式~\eqref{eq:closure}
+中的水平距离。表~\ref{tab:auto-derivatives}由程序生成。
+
+\begin{table}[!htbp]
+\centering
+\caption{SymPy 计算的坐标导数}
+\label{tab:auto-derivatives}
+\small
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+\(f(\theta)\) & \(f'(\theta)\) & \(f''(\theta)\)\\
+\midrule
+\PumpDerivativeRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+将表中的导数按第 2.1 节展开的两步求导关系组合，得到
+\begin{align*}
+  a_B&=x_B'\alpha+x_B''\omega^2,\\
+  a_{G_2x}&=x_{G_2}'\alpha+x_{G_2}''\omega^2,\qquad
+  a_{G_2y}=y_{G_2}'\alpha+y_{G_2}''\omega^2,\\
+  \alpha_2&=\varphi_2'\alpha+\varphi_2''\omega^2 .
+\end{align*}
+曲柄与飞轮的质心坐标为常数，两个质心加速度分量均为零，角加速度为
+\(\alpha_1=\alpha\)。滑块质心的横坐标为 \(x_B+e\)，故
+\(a_{G_3x}=a_B\)、\(a_{G_3y}=0\)、\(\alpha_3=0\)。
+程序将这些符号表达式转换成可供数值计算的函数。
+
+\subsection{仿真参数和积分方法}
+
+三组工况采用表~\ref{tab:simulation-params}的共同参数。
+取 \(\theta_0=0\)、\(\omega_0=20\pi/3\,\mathrm{rad/s}\)（\(200\,\mathrm{r/min}\)）。
+飞轮与曲柄的总质量和质心位置固定，通过改变飞轮的质量分布比较三档惯量。
+\(I_O\) 分别取 \(0.006\)、\(0.012\) 和 \(0.024\,\mathrm{kg\cdot m^2}\)。
+
+\begin{table}[!htbp]
+\centering
+\caption{三组工况的共同参数}
+\label{tab:simulation-params}
+\begin{tabular}{@{}lrl@{\qquad}lrl@{}}
+\toprule
+参数 & 数值 & 单位 & 参数 & 数值 & 单位\\
+\midrule
+曲柄长 \(r\) & 25 & mm & 驱动力偶 \(M_0\) & 0.95 & \(\mathrm{N\cdot m}\)\\
+连杆长 \(\ell\) & 125 & mm & 吸水液压阻力 \(F_s\) & 9.05 & N\\
+质心偏移 \(e\) & 30 & mm & 排水液压阻力 \(F_d\) & 90.48 & N\\
+曲柄和飞轮质量 \(m_1\) & 2.00 & kg & 轴向阻尼 \(c\) & 20.0 & \(\mathrm{N\cdot s/m}\)\\
+连杆质量 \(m_2\) & 0.24 & kg & 重力加速度 \(g\) & 9.81 & \(\mathrm{m/s^2}\)\\
+滑块质量 \(m_3\) & 0.40 & kg & & &\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+给定当前的 \(\theta,\omega\)，式~\eqref{eq:crank}至式~\eqref{eq:slider}对
+\(\alpha\) 和八个约束量是线性的。每一步用 NumPy 的
+\texttt{linalg.solve} 求出这九个量，再用 SciPy 的
+\texttt{solve\_ivp}（RK45）推进式~\eqref{eq:initial}中的
+\(\theta,\omega\)。求解时在死点结束当前行程，以相同的位置和转速
+开始下一行程。输出死点两侧的反力，以保留理想液压载荷切换带来的突变。
+
+积分的相对容差为 \(2\times10^{-9}\)，绝对容差为 \(2\times10^{-11}\)。
+当相邻两圈在右死点的角速度差小于圈初角速度的 \(10^{-7}\) 时，
+取最后一整圈进行对比。导出的时程包含曲柄角、角速度、各刚体位姿、
+三个铰点的反力分量以及导轨反力和力偶。
+
+\subsection{时程与计算核对}
+
+图~\ref{fig:start-history}给出了起动后前五圈的曲柄角和角速度。
+三组工况均保持正转，轻飞轮对应的角速度曲线起伏较大。
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=.99\linewidth]{\PumpResults startup.png}
+  \caption{三组惯量下起动后前五圈的曲柄角和角速度}
+  \label{fig:start-history}
+\end{figure}
+
+用连杆长度检查几何闭合，并将求得的力和加速度回代各运动方程。
+连杆长度的最大绝对误差为 \(\PumpClosureError\,\mathrm m\)，
+平动方程和取矩方程的最大残差数值均在 \(\PumpResidual\) 以内，
+单位分别为 \(\mathrm N\) 和 \(\mathrm{N\cdot m}\)。
+
+另用机械能变化核对外力做功。若 \(E\) 为系统动能与重力势能之和，
+则整个机构的功率方程为
+\[
+ E(t_2)-E(t_1)=\int_{t_1}^{t_2}(M_0\omega+F_xv_B)\,\mathrm dt .
+\]
+三组稳定周期的两边最大差值为 \(\PumpWorkError\,\mathrm J\)。
+将积分容差缩小到原来的 \(1/100\)，每个半周的采样间隔减半后，
+约束载荷峰值的最大相对变化为 \(\PumpPeakChange\)，
+转速波动量的最大变化为 \(\PumpSpeedChange\,\mathrm{rad/s}\)。
+
+\clearpage
+\subsection{稳定周期的约束载荷}
+
+图~\ref{fig:reactions}给出了基准惯量的一个稳定周期。进入排水行程时，
+滑块所受的轴向外力换向，各铰点的水平反力随之突变。
+导轨反力 \(N\) 和力偶 \(M_g\) 分别用图中左右两侧的纵轴读取。
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=.99\linewidth]{\PumpResults reactions.png}
+  \caption{基准惯量下一个稳定周期的约束力时程。浅蓝为吸水，浅橙为排水}
+  \label{fig:reactions}
+\end{figure}
+
+\clearpage
+\section{飞轮惯量对转速与关节载荷的影响}
+
+比较时，以各工况本圈的曲柄转角为横坐标，使吸水和排水行程的位置在图上对齐。
+转速波动取 \(\Delta\omega=\omega_{\max}-\omega_{\min}\)。
+铰链峰值取一个周期内两分量合成的反力大小的最大值，导轨量取绝对峰值。
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=.99\linewidth]{\PumpResults comparison.png}
+  \caption{三档飞轮惯量下的稳定周期对比。浅蓝为吸水，浅橙为排水}
+  \label{fig:inertia-comparison}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{转速和周期对比}
+\label{tab:speed}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+工况 & \(I_O/(\mathrm{kg\cdot m^2})\) & 周期/s
+& \(\omega_{\min}/(\mathrm{rad/s})\) & \(\omega_{\max}/(\mathrm{rad/s})\)
+& \(\Delta\omega/(\mathrm{rad/s})\)\\
+\midrule
+\PumpSpeedRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{一个稳定周期内的约束载荷峰值}
+\label{tab:loads}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+工况 & \(O\) 铰/N & \(A\) 铰/N & \(B\) 铰/N & \(\lvert N\rvert_{\max}/\mathrm N\)
+ & \(\lvert M_g\rvert_{\max}/(\mathrm{N\cdot m})\)\\
+\midrule
+\PumpLoadRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+由图~\ref{fig:inertia-comparison}和表~\ref{tab:speed}，
+飞轮惯量从低档增至高档时，转速波动下降 \PumpSpeedReduction\%。
+排水负载增大后，曲柄在排水阶段出现一段明显的减速过程。
+较大的飞轮惯量使同一周期内的角速度变化变小，三个工况的周期仍接近。
+
+铰链峰值的变化比转速波动小。由表~\ref{tab:loads}，
+同样增加惯量，\(O\)、\(A\)、\(B\) 铰峰值分别下降
+\PumpOLoadReduction\%、\PumpALoadReduction\% 和 \PumpBLoadReduction\%。
+基准工况的 \(A\) 铰反力峰值出现在排水行程，
+对应曲柄角为 \(\PumpBasePeakAngle^\circ\)。
+导轨法向反力的绝对峰值从 \(\PumpGuideLight\,\mathrm N\) 增至
+\(\PumpGuideHeavy\,\mathrm N\)。在本模型的三档参数下，增加飞轮惯量
+主要改善转速均匀性，对各处峰值载荷的影响取决于所考察的约束。
+
+\section{仿真动画与反力方向核对}
+
+将基准工况的位姿和力分量逐帧输入 Unity，用正交相机沿机构平面的法向渲染。
+左图中，滑块轴向力 \(F_x\) 和连杆作用在曲柄上的 \(A\) 铰反力采用同一比例尺。
+\(A\) 铰反力箭头由式~\eqref{eq:crank}至式~\eqref{eq:slider}求出的
+\(F_{Ax}\)、\(F_{Ay}\) 确定。
+
+取沿 \(A\) 指向 \(B\) 的杆轴方向为正，将该方向逆时针转 \(90^\circ\) 定为横向正向。
+将两个反力分量投影到这两个方向，得到
+\[
+\begin{aligned}
+F_{A\parallel}&=F_{Ax}\cos\varphi_2+F_{Ay}\sin\varphi_2,\\
+F_{A\perp}&=-F_{Ax}\sin\varphi_2+F_{Ay}\cos\varphi_2.
+\end{aligned}
+\]
+在 \(\theta=259.85^\circ\) 的排水位置，\(F_{Ax}=-105.11\,\mathrm N\)、
+\(F_{Ay}=-23.72\,\mathrm N\)，故 \(F_{A\parallel}=-107.72\,\mathrm N\)、
+\(F_{A\perp}=-2.56\,\mathrm N\)。此时合力与杆轴的锐角为 \(1.36^\circ\)。
+连杆的自重、质心加速度和角加速度均纳入力的计算。
+用滑块的水平投影方程和连杆的三个运动方程反算 \(A\) 铰反力，
+所得分量与原求解结果一致。
+
+动画以实际仿真时间的 \(1/32\) 速播放，在上述位置暂停显示分量和夹角。
+右侧分解示意仅将横向显示比例放大 \(16\) 倍，下方给出同一周期的实际横向分量。
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=.90\linewidth]{\PumpResults animation-frame.png}
+  \caption{排水行程的 Unity 回放及 \(A\) 铰反力核对。右上横向显示放大 \(16\) 倍}
+\end{figure}
+
+\end{document}

@@ -1,0 +1,1 @@
+window.pumpBuild = {"loaderUrl":"Build/pump-web-build.loader.js","dataUrl":"Build/pump-web-build.data","frameworkUrl":"Build/pump-web-build.framework.js","codeUrl":"Build/pump-web-build.wasm","streamingAssetsUrl":"StreamingAssets","companyName":"Theoretical Mechanics","productName":"Plunger Pump Replay","productVersion":"1.0.0"};

@@ -1,0 +1,170 @@
+{
+  "light": {
+    "params": {
+      "r": 0.025,
+      "ell": 0.125,
+      "e": 0.03,
+      "m1": 2.0,
+      "m2": 0.24,
+      "m3": 0.4,
+      "gravity": 9.81,
+      "torque": 0.95,
+      "suction_force": 9.05,
+      "discharge_force": 90.48,
+      "damping": 20.0,
+      "theta0": 0.0,
+      "omega0": 20.943951023931955,
+      "inertia": 0.006
+    },
+    "cycles": 51,
+    "cycle_end_difference_rad_s": -1.6821610238082485e-06,
+    "period_s": 0.2567609666839701,
+    "omega_min_rad_s": 16.940775762287227,
+    "omega_max_rad_s": 33.019893714359014,
+    "speed_range_rad_s": 16.079117952071787,
+    "F_O_N": {
+      "peak": 117.46735679050313,
+      "angle_deg": 229.49549101680563,
+      "phase": 1
+    },
+    "F_A_N": {
+      "peak": 112.54715162173248,
+      "angle_deg": 224.694062198602,
+      "phase": 1
+    },
+    "F_B_N": {
+      "peak": 108.34036700818739,
+      "angle_deg": 236.00800146680592,
+      "phase": 1
+    },
+    "N_N": {
+      "peak": 15.143416501191876,
+      "angle_deg": 264.5405412509452,
+      "phase": 1
+    },
+    "M_g_Nm": {
+      "peak": 0.5720224950357563,
+      "angle_deg": 264.5405412509452,
+      "phase": 1
+    },
+    "checks": {
+      "residual": 3.4861002973229915e-14,
+      "length_error_m": 2.7755575615628914e-17,
+      "cycle_work_error_J": 6.654422089802381e-06,
+      "peak_relative_change": 3.6336042835902784e-06,
+      "speed_range_change_rad_s": 3.285974869982056e-08
+    }
+  },
+  "base": {
+    "params": {
+      "r": 0.025,
+      "ell": 0.125,
+      "e": 0.03,
+      "m1": 2.0,
+      "m2": 0.24,
+      "m3": 0.4,
+      "gravity": 9.81,
+      "torque": 0.95,
+      "suction_force": 9.05,
+      "discharge_force": 90.48,
+      "damping": 20.0,
+      "theta0": 0.0,
+      "omega0": 20.943951023931955,
+      "inertia": 0.012
+    },
+    "cycles": 85,
+    "cycle_end_difference_rad_s": 2.088368855623912e-06,
+    "period_s": 0.2507116142618706,
+    "omega_min_rad_s": 21.243644848432524,
+    "omega_max_rad_s": 29.258485339783046,
+    "speed_range_rad_s": 8.014840491350522,
+    "F_O_N": {
+      "peak": 115.29031267618433,
+      "angle_deg": 239.84721441213188,
+      "phase": 1
+    },
+    "F_A_N": {
+      "peak": 109.94435218336186,
+      "angle_deg": 234.76387274170574,
+      "phase": 1
+    },
+    "F_B_N": {
+      "peak": 107.00430035731551,
+      "angle_deg": 245.87856825264205,
+      "phase": 1
+    },
+    "N_N": {
+      "peak": 15.379969157333813,
+      "angle_deg": 266.0333023657922,
+      "phase": 1
+    },
+    "M_g_Nm": {
+      "peak": 0.5791190747200143,
+      "angle_deg": 266.0333023657922,
+      "phase": 1
+    },
+    "checks": {
+      "residual": 4.263256414560601e-14,
+      "length_error_m": 2.7755575615628914e-17,
+      "cycle_work_error_J": 6.301893225035826e-06,
+      "peak_relative_change": 2.702112362268268e-07,
+      "speed_range_change_rad_s": 1.9572087698094265e-05
+    }
+  },
+  "heavy": {
+    "params": {
+      "r": 0.025,
+      "ell": 0.125,
+      "e": 0.03,
+      "m1": 2.0,
+      "m2": 0.24,
+      "m3": 0.4,
+      "gravity": 9.81,
+      "torque": 0.95,
+      "suction_force": 9.05,
+      "discharge_force": 90.48,
+      "damping": 20.0,
+      "theta0": 0.0,
+      "omega0": 20.943951023931955,
+      "inertia": 0.024
+    },
+    "cycles": 170,
+    "cycle_end_difference_rad_s": 2.338836083026763e-06,
+    "period_s": 0.2501666978170647,
+    "omega_min_rad_s": 23.1806008808097,
+    "omega_max_rad_s": 27.210941518517686,
+    "speed_range_rad_s": 4.030340637707987,
+    "F_O_N": {
+      "peak": 114.5770400565268,
+      "angle_deg": 246.7492755505142,
+      "phase": 1
+    },
+    "F_A_N": {
+      "peak": 108.99741815399256,
+      "angle_deg": 242.4851628808483,
+      "phase": 1
+    },
+    "F_B_N": {
+      "peak": 106.58546879054116,
+      "angle_deg": 252.6314952752903,
+      "phase": 1
+    },
+    "N_N": {
+      "peak": 15.50452304664373,
+      "angle_deg": 266.7626672322909,
+      "phase": 1
+    },
+    "M_g_Nm": {
+      "peak": 0.5828556913993119,
+      "angle_deg": 266.7626672322909,
+      "phase": 1
+    },
+    "checks": {
+      "residual": 4.263256414560601e-14,
+      "length_error_m": 2.7755575615628914e-17,
+      "cycle_work_error_J": 6.3939565801973686e-06,
+      "peak_relative_change": 1.203670514453343e-07,
+      "speed_range_change_rad_s": 1.9278839857861385e-06
+    }
+  }
+}

@@ -1,0 +1,90 @@
+% 可单独编译，也可由报告载入。
+\ifdefined\PlungerPumpInReport
+  \let\PlungerPumpFinish\relax
+\else
+  \documentclass[UTF8,a4paper,zihao=-4]{ctexart}
+  \usepackage[margin=25mm]{geometry}
+  \usepackage{amsmath}
+  \usepackage{tikz}
+  \usetikzlibrary{arrows.meta}
+  \setlength{\parskip}{.4\baselineskip}
+  \pagestyle{empty}
+  \newcommand{\PlungerPumpFinish}{\end{document}}
+  \begin{document}
+  \begin{center}
+    {\zihao{3}\bfseries 恒力矩驱动下单缸柱塞泵的转速波动与关节载荷\par}
+  \end{center}
+\fi
+
+\ifdefined\PlungerPumpInReport
+  \refstepcounter{figure}\label{fig:mechanism}
+\fi
+
+\begin{center}
+\begin{tikzpicture}[
+    x=1.35cm, y=1.35cm, line cap=round, line join=round,
+    member/.style={draw=black!85, line width=1.6pt},
+    joint/.style={draw=black!90, fill=white, line width=.8pt},
+    support/.style={draw=black!85, line width=.75pt},
+    markarrow/.style={draw=black!85, line width=.65pt, -{Latex[length=1.9mm]}}
+  ]
+  \coordinate (O) at (1.02,0);
+  \coordinate (A) at (1.76,.83);
+  \coordinate (B) at (6.87,0);
+  \coordinate (G3) at (7.38,0);
+
+  % 固定铰与水平滑道
+  \draw[black!55, loosely dashdotted, line width=.48pt]
+    (O) -- (8.91,0);
+  \draw[markarrow] (8.89,0) -- (9.12,0) node[right] {\(x\)};
+  \draw[support] (O) -- (.735,-.43) -- (1.305,-.43) -- cycle;
+  \draw[support] (.649,-.43) -- (1.391,-.43);
+  \foreach \u in {.742,.849,...,1.385}
+    \draw[support,thin] (\u,-.43) -- ++(-.09,-.10);
+  \draw[support] (6.22,.255) -- (7.98,.255);
+  \draw[support] (6.22,-.255) -- (7.98,-.255);
+  \foreach \u in {6.26,6.375,...,7.89} {
+    \draw[support,thin] (\u,.255) -- ++(.076,.09);
+    \draw[support,thin] (\u,-.255) -- ++(-.076,-.09);
+  }
+
+  % 杆件、圆柱铰与滑块
+  \draw[support,fill=white] (6.49,-.227) rectangle (7.70,.227);
+  \draw[member] (O) -- node[pos=.69,above left=1pt] {\(r\)} (A);
+  \draw[member] (A) -- node[pos=.52,above=3pt] {\(\ell\)} (B);
+  \foreach \p in {O,A,B}
+    \filldraw[joint] (\p) circle[radius=.069];
+  \fill[black!85] (G3) circle[radius=.029];
+  \node[left=3pt] at (O) {\(O\)};
+  \node[above=3pt] at (A) {\(A\)};
+  \node at (6.87,.53) {\(B\)};
+  \node at (7.40,.53) {\(G_3\)};
+
+  % 角度、力偶、轴向力与质心偏移
+  \draw[support,thin] (1.57,0) arc[start angle=0,end angle=48,radius=.55];
+  \node at (1.71,.27) {\(\theta\)};
+  \draw[markarrow] (.86,.76) arc[start angle=102,end angle=174,radius=.78];
+  \node at (.17,.63) {\(M_0\)};
+  \draw[markarrow] (7.70,0) -- node[above=1pt] {\(F_x\)} (8.59,0);
+  \draw[black!60,thin] (6.87,-.35) -- (6.87,-.675)
+                        (7.38,-.35) -- (7.38,-.675);
+  \draw[black!85,thin,{Latex[length=1.45mm]}-{Latex[length=1.45mm]}]
+    (6.87,-.60) -- node[below=1pt] {\(e\)} (7.38,-.60);
+\end{tikzpicture}
+\ifdefined\PlungerPumpInReport
+  \par\smallskip
+  {\small 图~\thefigure\quad 曲柄滑块机构简图}
+\fi
+\end{center}
+
+图示柱塞泵的曲柄滑块机构，\(OA=r\)，\(AB=\ell>r\)。
+曲柄与飞轮固连，总质量为 \(m_1\)，质心在 \(O\)，对 \(O\) 的转动惯量为 \(I_O\)。
+\(AB\) 为质量 \(m_2\) 的均匀细杆，滑块质量为 \(m_3\)，质心 \(G_3\) 如图。
+
+曲柄受恒力偶 \(M_0\)。吸、排水时的液压阻力大小分别为 \(F_s\)、\(F_d\)（\(F_d>F_s\)）。
+轴向阻尼力的大小与滑块速率成正比，系数为 \(c\)。两种阻力的合力记为 \(F_x\)。
+
+给定初始转角 \(\theta_0\) 和初始角速度 \(\omega_0>0\)，试求曲柄正转期间的运动和约束力，
+并比较不同 \(I_O\) 下的转速波动与铰链峰值载荷。
+
+\PlungerPumpFinish
