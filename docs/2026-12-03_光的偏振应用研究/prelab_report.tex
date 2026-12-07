@@ -1,0 +1,121 @@
+% !TeX program = xelatex
+% 模板：docs/templates/prelab-template.tex。
+% 内容依据：materials中实验讲义、实验操作与数据记录参考及光的偏振应用研究2025.pptx（第7、10至12、16至22页）。
+\documentclass[12pt,a4paper]{ctexart}
+\usepackage[left=2cm,right=2cm,top=2.5cm,bottom=2cm]{geometry}
+\usepackage{graphicx,xeCJK,setspace,calc,enumitem,indentfirst,fontspec,amsmath}
+\setCJKmainfont{SimSun}[BoldFont=SimHei]
+\setCJKsansfont{SimHei}
+\setmainfont{Times New Roman}
+\newcommand{\coverval}[2]{\underline{\makebox[#1][l]{#2}}}
+\newcommand{\coverdate}[2]{\underline{\makebox[#1][c]{#2}}}
+\newcommand{\theTitle}{物理实验预习报告}
+\newcommand{\expName}{光的偏振应用研究}
+\newcommand{\teacher}{}
+\newcommand{\className}{}
+\newcommand{\studentName}{}
+\newcommand{\studentID}{}
+\newcommand{\expYear}{2026}
+\newcommand{\expMonth}{12}
+\newcommand{\expDay}{03}
+\newcommand{\expWeekday}{四}
+\newcommand{\expTime}{上午}
+\newcommand{\formulanotes}[1]{%
+  \par\begingroup\small\setstretch{1}%
+  \noindent
+  \begin{tabular}{@{}p{0.49\linewidth}@{\hspace{0.02\linewidth}}p{0.49\linewidth}@{}}%
+    #1%
+  \end{tabular}\par\endgroup
+}
+\setlist[enumerate]{label=\arabic*.,leftmargin=2em,itemsep=0.2em,topsep=0pt,parsep=0pt}
+
+\begin{document}
+\begin{titlepage}
+  \centering
+  \vspace*{1cm}
+  \includegraphics[width=0.45\textwidth]{../templates/ZJU-name.png}\par
+  \vspace{1.5cm}
+  {\heiti\fontsize{32pt}{40pt}\selectfont\theTitle\par}
+  \vspace{2.5cm}
+
+  {\fontsize{14pt}{22pt}\selectfont
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{r l}
+      \textbf{实验名称：} & \coverval{8cm}{\expName} \\[0.1cm]
+      \textbf{指导教师：} & \coverval{8cm}{\teacher} \\[0.5cm]
+      \textbf{班级：} & \coverval{8cm}{\className} \\[0.1cm]
+      \textbf{姓名：} & \coverval{8cm}{\studentName} \\[0.1cm]
+      \textbf{学号：} & \coverval{8cm}{\studentID} \\
+    \end{tabular}\par
+  }
+  \vspace{2.5cm}
+
+  {\fontsize{14pt}{20pt}\selectfont
+    \textbf{实验日期：}
+    \coverdate{1.2cm}{\expYear} 年
+    \coverdate{1cm}{\expMonth} 月
+    \coverdate{1cm}{\expDay} 日 \hspace{1cm}
+    星期 \coverdate{1cm}{\expWeekday} \expTime\par
+  }
+  \vfill
+  {\fontsize{14pt}{20pt}\selectfont 浙江大学物理实验教学中心\par}
+  \vspace*{1.5cm}
+\end{titlepage}
+
+\setstretch{1.5}
+\ctexset{section={beforeskip=1.1ex,afterskip=0.6ex}}
+\raggedbottom
+\section*{1. 实验综述}
+
+本实验利用反射偏振与马吕斯定律，完成以下三项测量。
+
+\noindent\textbf{（1）测量黑色平板折射率}
+
+布儒斯特角处，光矢量平行入射面的p光反射消失。
+以p偏振激光照射平板，寻找反射光电流极小的位置，测出布儒斯特角。空气入射时：
+\[
+  n=\tan\alpha_0.
+\]
+\formulanotes{
+  $n$：黑色平板折射率（无量纲） & $\alpha_0$：布儒斯特角（$^\circ$）
+}
+
+\smallskip
+\noindent\textbf{（2）标定偏振片的偏振化方向}
+
+保持光束方向不变，将激光偏振方向改为垂直入射面的s方向，仍以布儒斯特角入射。
+在反射光路中放入偏振片，转一周记录两个极大、两个极小位置。
+极大时透振轴平行于反射光偏振方向，极小时垂直，据此归算并平均得到指针角度偏差。
+
+\smallskip
+\noindent\textbf{（3）研究光电流与光强的关系}
+
+转动偏振片改变入射光强，用万用表微安挡测量光电池短路电流。由马吕斯定律：
+\[
+  I=I_0\cos^2\phi,\qquad \phi=\beta-\Delta\beta.
+\]
+\formulanotes{
+  $I_0$：偏振片前的光强（W/m$^2$） & $I$：偏振片后的光强（W/m$^2$） \\
+  $\phi$：入射光矢量与透振轴夹角（$^\circ$） & $\beta$：偏振片指针角坐标（$^\circ$） \\
+  $\Delta\beta$：指针角度的等效偏差（$^\circ$） &
+}
+先测本底，将去本底后的光电流对$\cos^2\phi$作图；若近似为直线，说明光电流与光强成正比。
+拓展时可利用所得标定关系，将入射、反射光电流换算为光强，测量平板反射率。
+
+\section*{2. 实验重点}
+
+\begin{enumerate}
+  \item 等高调光、光束经过转轴，p光双侧各测6次以求折射率；不直视激光。
+  \item 改用s光，在布儒斯特角处转偏振片一周，记录4个极值角并标定透振方向。
+  \item 测量本底，从极大值附近每隔10$^\circ$取光电流，共8点；修正指针角后检验线性。
+\end{enumerate}
+
+\section*{3. 实验难点}
+
+\begin{enumerate}
+  \item 测反射极小时，探头要跟随反射光，缓慢逼近极小位置，避免光束偏离探头造成假极小。
+  \item 绕自身光轴转动激光器时保持光束位置不变，区分p、s偏振方向与偏振片指针方向。
+  \item 极值角须归算到同一等效区间；保持本底、探头接收条件及光学面清洁状态稳定。
+\end{enumerate}
+
+\end{document}

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "layout": "public",
-  "public_gitignore": "# Python 环境、缓存和测试产物\n__pycache__/\n*.py[cod]\n.venv/\nvenv/\nenv/\n.pytest_cache/\n.mypy_cache/\n.ruff_cache/\n.coverage\nhtmlcov/\n.ipynb_checkpoints/\n\n# 本地环境变量（示例配置可提交）\n.env\n.env.*\n!.env.example\n!.env.template\n\n# LaTeX 编译中间产物；正式 PDF、TeX 和图表保留\n*.aux\n*.log\n*.out\n*.toc\n*.lof\n*.lot\n*.fls\n*.fdb_latexmk\n*.synctex.gz\n*.synctex(busy)\n*.xdv\n*.dvi\n*.nav\n*.snm\n*.vrb\n*.bcf\n*.blg\n*.run.xml\n\n# 编辑器、笔记软件工作区和系统文件\n.vscode/\n.idea/\n.obsidian/\n.DS_Store\nThumbs.db\nDesktop.ini\n*.swp\n*.swo\n*~\n\n# Office 锁文件、自动保存和临时文件\n~$*\n.~lock.*#\n*.tmp\n*.temp\n.tmp/\ntmp/\ntemp/\n\n# 工作区内的个人文件和误放入实验目录的其他课程文稿\n/profile.*\n/data/raw/lab4/第二部分_理论视角与案例背景_重回汉唐.docx\n/data/raw/lab4/第四部分：重回汉唐的平衡机制.docx\n\n# 含视频的超大课件（约285 MiB），仅在本地保留\n/docs/2026-10-29_示波器的使用+声速测定/materials/声速的测定2025.pptx\n\n# Private original photos and signatures\n/data/raw/lab1/lab1_raw_data.jpg\n/data/raw/lab1/lab1_raw_data1.jpg\n/data/raw/lab1/lab1_raw_data2.jpg\n/data/raw/lab2/lab2_raw_data​.jpg\n/data/raw/lab3/lab3_raw_data.jpg\n/data/raw/lab4/lab​4_v​_​sound​_raw_data.jpg\n/data/raw/lab4/raw​_data1​.jpg\n/data/raw/lab5/raw​_data​.jpg\n/data/raw/lab6/raw​.jpg\n/docs/2026-09-24_分光计的调整和使用+光栅衍射/lab1_raw_data.jpg\n/docs/2026-10-15_光电效应测定普朗克常数/assets/images/raw​.jpg\n/docs/2026-10-15_光电效应测定普朗克常数/figures/raw_data.jpg\n/docs/2026-10-22_碰撞实验/figures/raw_data.jpg\n/docs/2026-10-29_示波器的使用+声速测定/figures/raw_data1.jpg\n/docs/2026-10-29_示波器的使用+声速测定/figures/sound_raw_data.jpg\n/docs/2026-11-12_弗兰克赫兹实验/figures/franck_hertz_raw_data.jpg\n/docs/2026-11-19_动态法测量材料杨氏模量/figures/young_raw_data.jpg\n/docs/templates/lab1_raw_data.jpg\n/docs/templates/signature.png\n/data/raw/**/*.jpg\n/data/raw/**/*.jpeg\n/data/raw/**/*.png\n",
+  "public_gitignore": "# Python 环境、缓存和测试产物\n__pycache__/\n*.py[cod]\n.venv/\nvenv/\nenv/\n.pytest_cache/\n.mypy_cache/\n.ruff_cache/\n.coverage\nhtmlcov/\n.ipynb_checkpoints/\n\n# 本地环境变量（示例配置可提交）\n.env\n.env.*\n!.env.example\n!.env.template\n\n# LaTeX 编译中间产物；正式 PDF、TeX 和图表保留\n*.aux\n*.log\n*.out\n*.toc\n*.lof\n*.lot\n*.fls\n*.fdb_latexmk\n*.synctex.gz\n*.synctex(busy)\n*.xdv\n*.dvi\n*.nav\n*.snm\n*.vrb\n*.bcf\n*.blg\n*.run.xml\n\n# 编辑器、笔记软件工作区和系统文件\n.vscode/\n.idea/\n.obsidian/\n.DS_Store\nThumbs.db\nDesktop.ini\n*.swp\n*.swo\n*~\n\n# Office 锁文件、自动保存和临时文件\n~$*\n.~lock.*#\n*.tmp\n*.temp\n.tmp/\ntmp/\ntemp/\n\n# 工作区内的个人文件和误放入实验目录的其他课程文稿\n/profile.*\n/data/raw/lab4/第二部分_理论视角与案例背景_重回汉唐.docx\n/data/raw/lab4/第四部分：重回汉唐的平衡机制.docx\n\n# 含视频的超大课件（约285 MiB），仅在本地保留\n/docs/2026-10-29_示波器的使用+声速测定/materials/声速的测定2025.pptx\n\n# Private original photos and signatures\n/data/raw/lab1/lab1_raw_data.jpg\n/data/raw/lab1/lab1_raw_data1.jpg\n/data/raw/lab1/lab1_raw_data2.jpg\n/data/raw/lab2/lab2_raw_data​.jpg\n/data/raw/lab3/lab3_raw_data.jpg\n/data/raw/lab4/lab​4_v​_​sound​_raw_data.jpg\n/data/raw/lab4/raw​_data1​.jpg\n/data/raw/lab5/raw​_data​.jpg\n/data/raw/lab6/raw​.jpg\n/docs/2026-09-24_分光计的调整和使用+光栅衍射/lab1_raw_data.jpg\n/docs/2026-10-15_光电效应测定普朗克常数/assets/images/raw​.jpg\n/docs/2026-10-15_光电效应测定普朗克常数/figures/raw_data.jpg\n/docs/2026-10-22_碰撞实验/figures/raw_data.jpg\n/docs/2026-10-29_示波器的使用+声速测定/figures/raw_data1.jpg\n/docs/2026-10-29_示波器的使用+声速测定/figures/sound_raw_data.jpg\n/docs/2026-11-12_弗兰克赫兹实验/figures/franck_hertz_raw_data.jpg\n/docs/2026-11-19_动态法测量材料杨氏模量/figures/young_raw_data.jpg\n/docs/templates/lab1_raw_data.jpg\n/docs/templates/signature.png\n/data/raw/**/*.jpg\n/data/raw/**/*.jpeg\n/data/raw/**/*.png\n\n# Lab 7 original data photo\n/data/raw/lab7/raw​_data​.jpg\n",
   "files": [
     {
       "path": ".agents/skills/physics-lab-data-analysis/SKILL.md",
@@ -80,6 +80,12 @@
       "source": "AGENTS.md",
       "action": "example",
       "category": "portable_text"
+    },
+    {
+      "path": "README.md",
+      "source": "README.md",
+      "action": "add",
+      "category": "project"
     },
     {
       "path": "data/processed/lab2/all/data_summary.csv",
@@ -352,6 +358,102 @@
       "category": "project"
     },
     {
+      "path": "data/processed/lab7/balance_results.csv",
+      "source": "data/processed/lab7/balance_results.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab7/bridge_rt_fit_zh.png",
+      "source": "data/processed/lab7/bridge_rt_fit_zh.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab7/bridge_rt_fit_zh.svg",
+      "source": "data/processed/lab7/bridge_rt_fit_zh.svg",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab7/lab7_results.json",
+      "source": "data/processed/lab7/lab7_results.json",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab7/lab7_results.md",
+      "source": "data/processed/lab7/lab7_results.md",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab7/temperature_fit.csv",
+      "source": "data/processed/lab7/temperature_fit.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab7/temperature_results.csv",
+      "source": "data/processed/lab7/temperature_results.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab8/lab8_results.json",
+      "source": "data/processed/lab8/lab8_results.json",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab8/lab8_results.md",
+      "source": "data/processed/lab8/lab8_results.md",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab8/photocurrent_fit.csv",
+      "source": "data/processed/lab8/photocurrent_fit.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab8/photocurrent_fit_zh.pdf",
+      "source": "data/processed/lab8/photocurrent_fit_zh.pdf",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab8/photocurrent_fit_zh.png",
+      "source": "data/processed/lab8/photocurrent_fit_zh.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab8/photocurrent_results.csv",
+      "source": "data/processed/lab8/photocurrent_results.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab8/polarization_angle_results.csv",
+      "source": "data/processed/lab8/polarization_angle_results.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab8/refractive_index_results.csv",
+      "source": "data/processed/lab8/refractive_index_results.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/processed/lab8/refractive_index_summary.csv",
+      "source": "data/processed/lab8/refractive_index_summary.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
       "path": "data/raw/lab1/README.md",
       "source": "data/raw/lab1/README.md",
       "action": "keep",
@@ -501,6 +603,40 @@
     },
     {
       "path": "data/raw/lab6/raw​.jpg",
+      "action": "omit",
+      "category": "private_photo"
+    },
+    {
+      "path": "data/raw/lab7/lab7_raw_data.csv",
+      "source": "data/raw/lab7/lab7_raw_data.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/raw/lab7/lab7_raw_data.md",
+      "source": "data/raw/lab7/lab7_raw_data.md",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/raw/lab7/raw​_data​.jpg",
+      "action": "omit",
+      "category": "private_photo"
+    },
+    {
+      "path": "data/raw/lab8/lab8_raw_data.csv",
+      "source": "data/raw/lab8/lab8_raw_data.csv",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/raw/lab8/lab8_raw_data.md",
+      "source": "data/raw/lab8/lab8_raw_data.md",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "data/raw/lab8/raw​_data.jpg",
       "action": "omit",
       "category": "private_photo"
     },
@@ -1163,6 +1299,228 @@
       "category": "project"
     },
     {
+      "path": "docs/2026-11-26_直流电桥的应用/bridge_balance_table.tex",
+      "source": "docs/2026-11-26_直流电桥的应用/bridge_balance_table.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-11-26_直流电桥的应用/bridge_temperature_table.tex",
+      "source": "docs/2026-11-26_直流电桥的应用/bridge_temperature_table.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-11-26_直流电桥的应用/bridge_values.tex",
+      "source": "docs/2026-11-26_直流电桥的应用/bridge_values.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-11-26_直流电桥的应用/experiment_report.pdf",
+      "source": "docs/2026-11-26_直流电桥的应用/experiment_report.pdf",
+      "action": "example",
+      "category": "report"
+    },
+    {
+      "path": "docs/2026-11-26_直流电桥的应用/experiment_report.tex",
+      "source": "docs/2026-11-26_直流电桥的应用/experiment_report.tex",
+      "action": "example",
+      "category": "report"
+    },
+    {
+      "path": "docs/2026-11-26_直流电桥的应用/figures/bridge_balanced_circuit.pdf",
+      "source": "docs/2026-11-26_直流电桥的应用/figures/bridge_balanced_circuit.pdf",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-11-26_直流电桥的应用/figures/bridge_balanced_circuit.png",
+      "source": "docs/2026-11-26_直流电桥的应用/figures/bridge_balanced_circuit.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-11-26_直流电桥的应用/figures/bridge_balanced_circuit.svg",
+      "source": "docs/2026-11-26_直流电桥的应用/figures/bridge_balanced_circuit.svg",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-11-26_直流电桥的应用/figures/bridge_rt_fit_zh.png",
+      "source": "docs/2026-11-26_直流电桥的应用/figures/bridge_rt_fit_zh.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-11-26_直流电桥的应用/figures/bridge_temperature_circuit.pdf",
+      "source": "docs/2026-11-26_直流电桥的应用/figures/bridge_temperature_circuit.pdf",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-11-26_直流电桥的应用/figures/bridge_temperature_circuit.png",
+      "source": "docs/2026-11-26_直流电桥的应用/figures/bridge_temperature_circuit.png",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-11-26_直流电桥的应用/figures/bridge_temperature_circuit.svg",
+      "source": "docs/2026-11-26_直流电桥的应用/figures/bridge_temperature_circuit.svg",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-11-26_直流电桥的应用/materials/questions​.jpg",
+      "source": "docs/2026-11-26_直流电桥的应用/materials/questions​.jpg",
+      "action": "keep",
+      "category": "teaching_material"
+    },
+    {
+      "path": "docs/2026-11-26_直流电桥的应用/materials/temperature_coefficient1.jpg",
+      "source": "docs/2026-11-26_直流电桥的应用/materials/temperature_coefficient1.jpg",
+      "action": "keep",
+      "category": "teaching_material"
+    },
+    {
+      "path": "docs/2026-11-26_直流电桥的应用/materials/temperature_coefficient2.jpg",
+      "source": "docs/2026-11-26_直流电桥的应用/materials/temperature_coefficient2.jpg",
+      "action": "keep",
+      "category": "teaching_material"
+    },
+    {
+      "path": "docs/2026-11-26_直流电桥的应用/materials/temperature_coefficient3.jpg",
+      "source": "docs/2026-11-26_直流电桥的应用/materials/temperature_coefficient3.jpg",
+      "action": "keep",
+      "category": "teaching_material"
+    },
+    {
+      "path": "docs/2026-11-26_直流电桥的应用/materials/惠斯登电桥2025.pptx",
+      "source": "docs/2026-11-26_直流电桥的应用/materials/惠斯登电桥2025.pptx",
+      "action": "keep",
+      "category": "teaching_material"
+    },
+    {
+      "path": "docs/2026-11-26_直流电桥的应用/prelab_content.tex",
+      "source": "docs/2026-11-26_直流电桥的应用/prelab_content.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-11-26_直流电桥的应用/prelab_report.pdf",
+      "source": "docs/2026-11-26_直流电桥的应用/prelab_report.pdf",
+      "action": "example",
+      "category": "report"
+    },
+    {
+      "path": "docs/2026-11-26_直流电桥的应用/prelab_report.tex",
+      "source": "docs/2026-11-26_直流电桥的应用/prelab_report.tex",
+      "action": "example",
+      "category": "report"
+    },
+    {
+      "path": "docs/2026-12-03_光的偏振应用研究/experiment_report.pdf",
+      "source": "docs/2026-12-03_光的偏振应用研究/experiment_report.pdf",
+      "action": "example",
+      "category": "report"
+    },
+    {
+      "path": "docs/2026-12-03_光的偏振应用研究/experiment_report.tex",
+      "source": "docs/2026-12-03_光的偏振应用研究/experiment_report.tex",
+      "action": "example",
+      "category": "report"
+    },
+    {
+      "path": "docs/2026-12-03_光的偏振应用研究/figures/photocurrent_fit_zh.pdf",
+      "source": "docs/2026-12-03_光的偏振应用研究/figures/photocurrent_fit_zh.pdf",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-12-03_光的偏振应用研究/instruction.md",
+      "source": "docs/2026-12-03_光的偏振应用研究/instruction.md",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-12-03_光的偏振应用研究/materials/128光的偏振及其应用（实验操作与数据记录参考）.pdf",
+      "source": "docs/2026-12-03_光的偏振应用研究/materials/128光的偏振及其应用（实验操作与数据记录参考）.pdf",
+      "action": "keep",
+      "category": "teaching_material"
+    },
+    {
+      "path": "docs/2026-12-03_光的偏振应用研究/materials/128光的偏振应用研究（实验讲义）.pdf",
+      "source": "docs/2026-12-03_光的偏振应用研究/materials/128光的偏振应用研究（实验讲义）.pdf",
+      "action": "keep",
+      "category": "teaching_material"
+    },
+    {
+      "path": "docs/2026-12-03_光的偏振应用研究/materials/i-I_relationship.png",
+      "source": "docs/2026-12-03_光的偏振应用研究/materials/i-I_relationship.png",
+      "action": "keep",
+      "category": "teaching_material"
+    },
+    {
+      "path": "docs/2026-12-03_光的偏振应用研究/materials/polarization_angle.png",
+      "source": "docs/2026-12-03_光的偏振应用研究/materials/polarization_angle.png",
+      "action": "keep",
+      "category": "teaching_material"
+    },
+    {
+      "path": "docs/2026-12-03_光的偏振应用研究/materials/refractive_index.png",
+      "source": "docs/2026-12-03_光的偏振应用研究/materials/refractive_index.png",
+      "action": "keep",
+      "category": "teaching_material"
+    },
+    {
+      "path": "docs/2026-12-03_光的偏振应用研究/materials/光的偏振应用研究2025.pptx",
+      "source": "docs/2026-12-03_光的偏振应用研究/materials/光的偏振应用研究2025.pptx",
+      "action": "keep",
+      "category": "teaching_material"
+    },
+    {
+      "path": "docs/2026-12-03_光的偏振应用研究/polarization_angle_table.tex",
+      "source": "docs/2026-12-03_光的偏振应用研究/polarization_angle_table.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-12-03_光的偏振应用研究/polarization_current_table.tex",
+      "source": "docs/2026-12-03_光的偏振应用研究/polarization_current_table.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-12-03_光的偏振应用研究/polarization_refractive_table.tex",
+      "source": "docs/2026-12-03_光的偏振应用研究/polarization_refractive_table.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-12-03_光的偏振应用研究/polarization_values.tex",
+      "source": "docs/2026-12-03_光的偏振应用研究/polarization_values.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-12-03_光的偏振应用研究/prelab_content.tex",
+      "source": "docs/2026-12-03_光的偏振应用研究/prelab_content.tex",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "docs/2026-12-03_光的偏振应用研究/prelab_report.pdf",
+      "source": "docs/2026-12-03_光的偏振应用研究/prelab_report.pdf",
+      "action": "example",
+      "category": "report"
+    },
+    {
+      "path": "docs/2026-12-03_光的偏振应用研究/prelab_report.tex",
+      "source": "docs/2026-12-03_光的偏振应用研究/prelab_report.tex",
+      "action": "example",
+      "category": "report"
+    },
+    {
       "path": "docs/lab-report-workflow.md",
       "source": "docs/lab-report-workflow.md",
       "action": "example",
@@ -1377,6 +1735,12 @@
       "category": "project"
     },
     {
+      "path": "scripts/draw_lab7_circuits.py",
+      "source": "scripts/draw_lab7_circuits.py",
+      "action": "keep",
+      "category": "project"
+    },
+    {
       "path": "scripts/export_public_mirror.py",
       "source": "scripts/export_public_mirror.py",
       "action": "add",
@@ -1431,6 +1795,18 @@
       "category": "portable_text"
     },
     {
+      "path": "scripts/lab7_bridge.py",
+      "source": "scripts/lab7_bridge.py",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "scripts/lab8_polarization.py",
+      "source": "scripts/lab8_polarization.py",
+      "action": "keep",
+      "category": "project"
+    },
+    {
       "path": "scripts/template_analysis.py",
       "source": "scripts/template_analysis.py",
       "action": "keep",
@@ -1457,6 +1833,12 @@
     {
       "path": "scripts/test_lab3_collision.py",
       "source": "scripts/test_lab3_collision.py",
+      "action": "keep",
+      "category": "project"
+    },
+    {
+      "path": "scripts/test_lab7_bridge.py",
+      "source": "scripts/test_lab7_bridge.py",
       "action": "keep",
       "category": "project"
     },

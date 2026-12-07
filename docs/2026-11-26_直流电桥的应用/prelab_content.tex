@@ -1,0 +1,77 @@
+\subsection*{实验综述}
+
+\subsubsection*{（1）平衡电桥（惠斯通电桥）测未知电阻}
+% BEGIN LAB7 CIRCUIT balanced
+\begin{center}
+  \includegraphics[width=0.75\linewidth]{figures/bridge_balanced_circuit.pdf}\par
+  {\small 平衡电桥原理图}
+\end{center}
+% END LAB7 CIRCUIT balanced
+
+
+调节比较电阻，使检流计示零；两支路中点等电位，有：
+\[
+  R_x=\frac{R_1}{R_2}R_S,\qquad R_x=\sqrt{R_SR'_S}.
+\]
+\formulanotes{
+  $R_x$：待测电阻（$\Omega$） & $R_1,R_2$：比率臂电阻（$\Omega$） \\
+  $R_S$：交换前比较电阻读数（$\Omega$） & $R'_S$：交换后比较电阻读数（$\Omega$）
+}
+第二式由互换待测电阻与比较电阻、分别调平衡得到，可减小比率臂误差。
+完成电阻测量后，测一次电桥灵敏度。
+
+\subsubsection*{（2）卧式电桥测Cu50温度系数}
+
+非平衡电桥将铜电阻随温度的变化转换为输出电压。
+先在初始温度下调节预平衡，记录输出电压最接近零时的基准阻值$R$，
+再记录8组温度及对应电压，按完整关系换算电阻：
+\[
+  U_g=\frac{\delta E}{4+2\delta},\qquad
+  \delta=\frac{\Delta R}{R},\qquad R_t=R+\Delta R.
+\]
+\formulanotes{
+  $U_g$：电桥输出电压（V） & $E$：电源电压，本实验为3.0 V \\
+  $\delta$：电阻相对改变量（无量纲） & $\Delta R$：铜电阻改变量（$\Omega$） \\
+  $R$：初始温度下的基准阻值（$\Omega$） & $R_t$：温度$t$时的铜电阻（$\Omega$）
+}
+
+
+% BEGIN LAB7 CIRCUIT PAGE
+\clearpage
+% END LAB7 CIRCUIT PAGE
+
+% BEGIN LAB7 CIRCUIT temperature
+\begin{center}
+  \includegraphics[width=0.75\linewidth]{figures/bridge_temperature_circuit.pdf}\par
+  {\small 卧式电桥测温等效电路}
+\end{center}
+% END LAB7 CIRCUIT temperature
+
+测量温区内铜电阻近似随温度线性变化，作$R_t-t$图，由直线截距和斜率求温度系数：
+\[
+  R_t=R_0(1+\alpha t),\qquad \alpha=\frac{k}{R_0}.
+\]
+\formulanotes{
+  $R_0$：0\,$^\circ$C时的铜电阻（$\Omega$） & $t$：温度（$^\circ$C） \\
+  $\alpha$：电阻温度系数（$^\circ$C$^{-1}$） & $k$：$R_t-t$直线斜率（$\Omega/{}^\circ$C）
+}
+
+\vspace{0.15cm}
+\subsection*{实验重点}
+
+\begin{enumerate}
+  \item 平衡电桥用交换法测电阻，保留4位有效数字，并测一次灵敏度。
+  \item 卧式电桥先测初始基准阻值$R$，保持电源和基准桥臂不变，记录实际温度及对应电压。
+  \item 用完整公式求各温度下的阻值，作图求$R_0$和$\alpha$，并与理论值比较。
+\end{enumerate}
+
+\vspace{0.1cm}
+\subsection*{实验难点}
+
+难点集中在卧式电桥测Cu50温度系数：
+\begin{enumerate}
+  \item 初始温度下须测定基准阻值$R$，作为计算后续$\Delta R$的依据。
+  受调节精度限制，输出电压通常难以恰好为零，取电压最接近零时的电阻读数。
+  \item 加热至设定温度后，温度仍会继续上升，需停止加热并等待温度稳定。
+  此时应及时同步读取实际温度与电压，避免等待过久进入降温阶段。
+\end{enumerate}

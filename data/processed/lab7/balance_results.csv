@@ -1,0 +1,2 @@
+﻿r1_before_ohm,r2_before_ohm,r1_after_ohm,r2_after_ohm,rs_ohm,rs_swapped_ohm,delta_d_div,delta_rs_ohm,knob_count,resistance_ohm,sensitivity_div,relative_uncertainty,relative_uncertainty_percent,uncertainty_ohm
+200.0,200.0,200.0,200.0,224.3,224.3,30.0,0.1,6,224.3,67290.0,0.0010535039697827015,0.10535039697827016,0.23630094042225996

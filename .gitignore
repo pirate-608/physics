@@ -88,3 +88,6 @@ temp/
 /data/raw/**/*.jpg
 /data/raw/**/*.jpeg
 /data/raw/**/*.png
+
+# Lab 7 original data photo
+/data/raw/lab7/raw​_data​.jpg

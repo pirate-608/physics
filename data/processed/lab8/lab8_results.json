@@ -1,0 +1,161 @@
+{
+  "background_current_uA": 0.017,
+  "refractive_rows": [
+    {
+      "trial": 1,
+      "theta1_deg": 78.0,
+      "theta2_deg": 292.8,
+      "theta_deg": 53.7,
+      "refractive_index": 1.3613350362962873
+    },
+    {
+      "trial": 2,
+      "theta1_deg": 78.5,
+      "theta2_deg": 291.9,
+      "theta_deg": 53.349999999999994,
+      "refractive_index": 1.344049160233615
+    },
+    {
+      "trial": 3,
+      "theta1_deg": 77.9,
+      "theta2_deg": 292.5,
+      "theta_deg": 53.65,
+      "refractive_index": 1.3588480745684246
+    },
+    {
+      "trial": 4,
+      "theta1_deg": 78.4,
+      "theta2_deg": 292.0,
+      "theta_deg": 53.4,
+      "refractive_index": 1.3465011422702093
+    },
+    {
+      "trial": 5,
+      "theta1_deg": 77.5,
+      "theta2_deg": 291.5,
+      "theta_deg": 53.5,
+      "refractive_index": 1.3514224379458082
+    },
+    {
+      "trial": 6,
+      "theta1_deg": 78.0,
+      "theta2_deg": 292.0,
+      "theta_deg": 53.5,
+      "refractive_index": 1.3514224379458082
+    }
+  ],
+  "refractive_summary": {
+    "n_measurements": 6,
+    "mean_theta_deg": 53.51666666666666,
+    "mean_theta_rad": 0.9340420380256319,
+    "uA_theta_rad": 0.000973498145522873,
+    "uA_theta_deg": 0.05577733510227306,
+    "refractive_index": 1.3522449110314185,
+    "uA_refractive_index": 0.0027536040469644902
+  },
+  "calibration_rows": [
+    {
+      "index": 1,
+      "extremum": "maximum",
+      "beta_deg": 247.1,
+      "equivalent_beta_deg": 67.1
+    },
+    {
+      "index": 2,
+      "extremum": "minimum",
+      "beta_deg": 337.6,
+      "equivalent_beta_deg": 67.60000000000002
+    },
+    {
+      "index": 3,
+      "extremum": "maximum",
+      "beta_deg": 71.9,
+      "equivalent_beta_deg": 71.9
+    },
+    {
+      "index": 4,
+      "extremum": "minimum",
+      "beta_deg": 159.1,
+      "equivalent_beta_deg": 69.1
+    }
+  ],
+  "mean_offset_deg": 68.92500000000001,
+  "photocurrent_rows": [
+    {
+      "index": 1,
+      "beta_deg": 60.0,
+      "current_uA": 207.0,
+      "phi_deg": -8.925000000000011,
+      "cos2_phi": 0.9759311303765238,
+      "net_current_uA": 206.983,
+      "fitted_current_uA": 203.29344810798648,
+      "residual_uA": 3.689551892013526
+    },
+    {
+      "index": 2,
+      "beta_deg": 70.0,
+      "current_uA": 209.0,
+      "phi_deg": 1.0749999999999886,
+      "cos2_phi": 0.9996480177991697,
+      "net_current_uA": 208.983,
+      "fitted_current_uA": 206.37003618630337,
+      "residual_uA": 2.6129638136966378
+    },
+    {
+      "index": 3,
+      "beta_deg": 80.0,
+      "current_uA": 199.0,
+      "phi_deg": 11.074999999999989,
+      "cos2_phi": 0.9630999802558483,
+      "net_current_uA": 198.983,
+      "fitted_current_uA": 201.62897322184816,
+      "residual_uA": -2.645973221848152
+    },
+    {
+      "index": 4,
+      "beta_deg": 90.0,
+      "current_uA": 180.8,
+      "phi_deg": 21.07499999999999,
+      "cos2_phi": 0.8706952504658713,
+      "net_current_uA": 180.78300000000002,
+      "fitted_current_uA": 189.64210137877143,
+      "residual_uA": -8.859101378771413
+    },
+    {
+      "index": 5,
+      "beta_deg": 50.0,
+      "current_uA": 197.0,
+      "phi_deg": -18.92500000000001,
+      "cos2_phi": 0.8948099246350613,
+      "net_current_uA": 196.983,
+      "fitted_current_uA": 192.77029091474674,
+      "residual_uA": 4.212709085253266
+    },
+    {
+      "index": 6,
+      "beta_deg": 40.0,
+      "current_uA": 174.1,
+      "phi_deg": -28.92500000000001,
+      "cos2_phi": 0.7660688152086915,
+      "net_current_uA": 174.083,
+      "fitted_current_uA": 176.06981266934852,
+      "residual_uA": -1.9868126693485237
+    },
+    {
+      "index": 7,
+      "beta_deg": 30.0,
+      "current_uA": 158.2,
+      "phi_deg": -38.92500000000001,
+      "cos2_phi": 0.6052358799106525,
+      "net_current_uA": 158.183,
+      "fitted_current_uA": 155.20633752099567,
+      "residual_uA": 2.976662479004318
+    }
+  ],
+  "photocurrent_fit": {
+    "n_measurements": 7,
+    "slope_uA": 129.72141004384957,
+    "intercept_uA": 76.69428576985582,
+    "r_squared": 0.9357819342011768
+  }
+}

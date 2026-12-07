@@ -1,0 +1,245 @@
+% !TeX program = xelatex
+% 模板：docs/templates/experiment_report.tex；重算：python
+% scripts/lab7_bridge.py。
+\documentclass[12pt,a4paper]{ctexart}
+\usepackage[left=2cm,right=2cm,top=2.5cm,bottom=2cm]{geometry}
+\usepackage{graphicx,xeCJK,setspace,calc,enumitem,indentfirst,fontspec}
+\usepackage{amsmath,booktabs,float,caption,needspace,url}
+\setCJKmainfont{SimSun}[BoldFont=SimHei]
+\setCJKsansfont{SimHei}
+\setmainfont{Times New Roman}
+\captionsetup{font=small,labelsep=quad,skip=4pt}
+\newcommand{\coverval}[2]{\underline{\makebox[#1][l]{#2}}}
+\newcommand{\coverdate}[2]{\underline{\makebox[#1][c]{#2}}}
+\newcommand{\formulanotes}[1]{%
+  \par\begingroup\small\setstretch{1}%
+  \noindent
+  \begin{tabular}{@{}p{0.49\linewidth}@{\hspace{0.02\linewidth}}p{0.49\linewidth}@{}}%
+    #1%
+  \end{tabular}\par\endgroup\vspace{3pt}%
+}
+\setlist[enumerate]{label=\arabic*.,leftmargin=2em,itemsep=0.2em,topsep=0pt,parsep=0pt}
+\newcommand{\theTitle}{物理实验报告}
+\newcommand{\expName}{直流电桥的应用}
+\newcommand{\tableID}{}
+\newcommand{\teacher}{}
+\newcommand{\className}{}
+\newcommand{\studentName}{}
+\newcommand{\studentID}{}
+\newcommand{\expYear}{2026}
+\newcommand{\expMonth}{11}
+\newcommand{\expDay}{26}
+\newcommand{\expWeekday}{四}
+\newcommand{\expTime}{上午}
+\input{bridge_values.tex}
+
+\begin{document}
+\begin{titlepage}
+  \centering
+  \vspace*{1cm}
+  \includegraphics[width=0.45\textwidth]{../templates/ZJU-name.png}\par
+  \vspace{1.5cm}
+  {\heiti\fontsize{32pt}{40pt}\selectfont\theTitle\par}
+  \vspace{2.5cm}
+  {\fontsize{14pt}{22pt}\selectfont
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{r l}
+      \textbf{实验名称：} & \coverval{8cm}{\expName} \\[0.1cm]
+      \textbf{实验桌号：} & \coverval{8cm}{\tableID} \\[0.1cm]
+      \textbf{指导教师：} & \coverval{8cm}{\teacher} \\[0.5cm]
+      \textbf{班级：} & \coverval{8cm}{\className} \\[0.1cm]
+      \textbf{姓名：} & \coverval{8cm}{\studentName} \\[0.1cm]
+      \textbf{学号：} & \coverval{8cm}{\studentID} \\
+    \end{tabular}\par
+  }
+  \vspace{2cm}
+  {\fontsize{14pt}{20pt}\selectfont
+    \textbf{实验日期：}
+    \coverdate{1.2cm}{\expYear} 年
+    \coverdate{1cm}{\expMonth} 月
+    \coverdate{1cm}{\expDay} 日 \hspace{1cm}
+    星期 \coverdate{1cm}{\expWeekday} \expTime\par
+  }
+  \vfill
+  {\fontsize{14pt}{20pt}\selectfont 浙江大学物理实验教学中心\par}
+  \vspace*{1.5cm}
+\end{titlepage}
+
+\setstretch{1.5}
+\raggedbottom
+\section{预习报告}
+\input{prelab_content.tex}
+
+\clearpage
+\section{原始数据}
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox[c][3cm][c]{0.85\linewidth}{\centering 原始数据照片\\（公开版省略）}}
+  \caption{平衡电桥与卧式电桥原始记录}
+\end{figure}
+
+\clearpage
+\section{结果与分析}
+\setstretch{1.2}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\subsection{数据处理与结果}
+\subsubsection*{（1）平衡电桥测未知电阻}
+
+比率臂保持不变，交换待测电阻与比较电阻后各调平衡一次；电桥灵敏度测一次。
+\begin{table}[H]
+  \centering\small\singlespacing
+  \caption{交换法读数及灵敏度测量}
+  \renewcommand{\arraystretch}{1.15}
+  \setlength{\tabcolsep}{7pt}
+  \input{bridge_balance_table.tex}
+\end{table}
+\[
+  R_x=\sqrt{R_SR'_S}=\BridgeRx\,\Omega.
+\]
+\formulanotes{
+  $R_x$：待测电阻（$\Omega$） & $R_S$：交换前比较电阻（$\Omega$） \\
+  $R'_S$：交换后比较电阻（$\Omega$） &
+}
+\[
+  S=\frac{\Delta d}{\Delta R_S/R_S}
+  =\frac{\BridgeDeltaD}{\BridgeDeltaRs/\BridgeRsPrime}
+  =\BridgeSensitivity\,\text{格}.
+\]
+\formulanotes{
+  $S$：电桥灵敏度（格） & $\Delta d$：检流计偏转格数（格） \\
+  $\Delta R_S$：比较电阻改变量（$\Omega$） & $R_S$：测灵敏度时的比较电阻（$\Omega$）
+}
+
+\subsubsection*{（2）卧式电桥测Cu50温度系数}
+
+开始升温前，先调节预平衡。0.4 mV为调桥后最接近零的实测读数，后续8组升温数据见后表。
+\begin{table}[H]
+  \centering\small\singlespacing
+  \caption{Cu50预平衡点（近似值）}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{rrr}
+    \toprule
+    初始温度/℃ & 基准阻值$R$/Ω & 初始输出电压/mV \\
+    \midrule
+    \BridgeInitialTemperature & \BridgeReferenceResistance
+    & \BridgeInitialVoltage \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+电源电压$E=\BridgeSupplyVoltage\,\mathrm V$。后续实测电压换算为V，按完整关系反解电阻变化量：
+\[
+  \Delta R=\frac{4RU_g}{E-2U_g},\qquad R_t=R+\Delta R.
+\]
+\formulanotes{
+  $R$：初始基准阻值（$\Omega$） & $U_g$：电桥实测输出电压（V） \\
+  $E$：电源电压（V） & $\Delta R$：相对基准的电阻增量（$\Omega$） \\
+  $R_t$：温度$t$时的铜电阻（$\Omega$） & $t$：温度（℃）
+}
+\begin{table}[H]
+  \centering\small\singlespacing
+  \caption{升温测量及电阻换算结果（*号表示剔除点）}
+  \renewcommand{\arraystretch}{1.15}
+  \setlength{\tabcolsep}{12pt}
+  \input{bridge_temperature_table.tex}
+\end{table}
+
+对其余\BridgeFitCount 组数据作含截距的最小二乘拟合：
+\[
+  R_t=kt+b,\qquad
+  k=\BridgeSlope\,\Omega/{}^\circ\mathrm C,\quad
+  b=\BridgeIntercept\,\Omega.
+\]
+\formulanotes{
+  $k$：电阻随温度变化的斜率（$\Omega/{}^\circ$C） & $b$：拟合直线截距（$\Omega$）
+}
+由$R_t=R_0(1+\alpha t)$得：
+\[
+  R_0=b=\BridgeIntercept\,\Omega,\qquad
+  \alpha=\frac{k}{b}=\BridgeAlphaMilli\times10^{-3}\,{}^\circ\mathrm
+  C^{-1}.
+\]
+\formulanotes{
+  $R_0$：外推至0\,$^\circ$C的铜电阻（$\Omega$） &
+  $\alpha$：电阻温度系数（$^\circ$C$^{-1}$）
+}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.91\textwidth]{figures/bridge_rt_fit_zh.png}
+  \caption{Cu50电阻与温度的最小二乘拟合，$R^2=\BridgeRSquared$\BridgeFitExclusionNote}
+\end{figure}
+
+\subsection{误差分析}
+\subsubsection*{（1）平衡电桥测未知电阻}
+
+六旋钮电阻箱取$m=\BridgeKnobs$，人眼可辨偏转取0.2小格：
+\[
+  \frac{\Delta R_x}{R_x}
+  =\sqrt{\left(0.001+\frac{0.002m}{R_S}\right)^2
+  +\left(\frac{0.2}{S}\right)^2}
+  =\BridgeRelativeUncertaintyPercent\%.
+\]
+\formulanotes{
+  $\Delta R_x$：待测电阻的不确定度（$\Omega$） & $m$：电阻箱旋钮数（无量纲）
+}
+式中电阻数值以Ω计，$R_S$和$S$的含义同前。
+\[
+  \Delta R_x=\BridgeUncertainty\,\Omega,\qquad
+  R_x=(\BridgeRxRounded\pm\BridgeUncertaintyRounded)\,\Omega.
+\]
+
+\subsubsection*{（2）卧式电桥测Cu50温度系数}
+
+Cu50标称温度系数\footnote{GUILCOR，Cu50产品资料：\url{https://www.guilcor.com/cu50}。}取
+$\alpha_{\text{标}}=\BridgeAlphaReferenceMilli\times10^{-3}\,{}^\circ\mathrm
+C^{-1}$，相对误差为：
+\[
+  \frac{|\alpha-\alpha_{\text{标}}|}{\alpha_{\text{标}}}\times100\%
+  =\BridgeAlphaErrorPercent\%.
+\]
+\formulanotes{
+  $\alpha$：实测温度系数（$^\circ$C$^{-1}$） &
+  $\alpha_{\text{标}}$：标称温度系数（$^\circ$C$^{-1}$）
+}
+主要误差来源是初始调桥时的残余电压，以及停热后的温度变化与读数时差。
+初始点取最接近零的电压；升温测量在停热后短暂稳定时同步读取实际温度和电压。
+
+\subsection{实验探讨}
+\noindent\textbf{平衡电桥：}测得$R_x=(\BridgeRxRounded\pm\BridgeUncertaintyRounded)\,\Omega$。
+\par\noindent\textbf{卧式电桥：}Cu50阻值随温度近似线性增加，剔除的两组数据恰为实验操作中发现仪器加热无法稳定到标定温度的数值点，$\alpha=\BridgeAlphaMilli\times10^{-3}\,{}^\circ\mathrm
+C^{-1}$，相对误差为\BridgeAlphaErrorPercent\%。
+
+\clearpage
+\section{思考题}
+\begin{enumerate}[itemsep=0.65em,topsep=0.3em]
+  \item \textbf{为了提高电桥测量灵敏度，应采取哪些措施？为什么？}
+    \par\noindent
+    在电阻允许功率内提高电源电压，选用更灵敏的检流计，并使各桥臂阻值尽量接近，
+    可在相同的电阻相对变化下，产生更大的指针偏转（放大信噪比）。
+
+  \item \textbf{用电桥测电阻时，若线路接通后检流计指针总是在一个方向偏转或总不偏转，试分析是什么原因？}
+    \par\noindent
+    总向一侧偏转，可能是比率臂 $R_1$ 和 $R_2$ 选取不合适（过大或过小），调节范围内找不到平衡点，或接线有误。
+    总不偏转，可能是电源未接通、回路断路、检流计短接或损坏；也可能恰好已平衡，
+    改变比较电阻 $R_S$ 后再观察即可区分。
+
+  \item \textbf{惠斯登电桥比率臂选取的原则是什么？为什么要这样选取？}
+    \par\noindent
+    根据待测电阻的估计值选取比率，使比较电阻的读数有4位有效数字，
+    以减小读数的相对误差。满足读数要求时，比率尽量接近1，以保持较好的电桥灵敏度。
+
+  \item \textbf{简述非平衡电桥与平衡电桥之间的区别。}
+    \par\noindent
+    平衡电桥每次测量都调至输出为零，由平衡条件求未知电阻。
+    非平衡电桥以基准状态为参考，测量输出电压来求桥臂电阻的变化，适合连续测量变化量。
+
+  \item \textbf{非平衡电桥在工程中有哪些应用？举例说明。}
+    \par\noindent
+    电子秤利用应变片受力后的电阻变化，使电桥输出电压反映重量；
+    热电阻测温电桥把温度引起的阻值变化转成电压，用于温度显示或恒温控制。
+\end{enumerate}
+
+\end{document}

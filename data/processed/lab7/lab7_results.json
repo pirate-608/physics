@@ -1,0 +1,121 @@
+{
+  "supply_voltage_V": 3.0,
+  "balance": {
+    "r1_before_ohm": 200.0,
+    "r2_before_ohm": 200.0,
+    "r1_after_ohm": 200.0,
+    "r2_after_ohm": 200.0,
+    "rs_ohm": 224.3,
+    "rs_swapped_ohm": 224.3,
+    "delta_d_div": 30.0,
+    "delta_rs_ohm": 0.1,
+    "knob_count": 6,
+    "resistance_ohm": 224.3,
+    "sensitivity_div": 67290.0,
+    "relative_uncertainty": 0.0010535039697827015,
+    "relative_uncertainty_percent": 0.10535039697827016,
+    "uncertainty_ohm": 0.23630094042225996
+  },
+  "reference": {
+    "temperature_C": 21.1,
+    "voltage_mV": 0.4,
+    "resistance_ohm": 54.8
+  },
+  "excluded_temperature_indices": [
+    6,
+    7
+  ],
+  "temperature_rows": [
+    {
+      "index": 1,
+      "temperature_C": 33.1,
+      "voltage_mV": 35.4,
+      "delta_resistance_ohm": 2.6490782466202374,
+      "resistance_ohm": 57.44907824662023,
+      "included_in_fit": true,
+      "fitted_resistance_ohm": 57.437191737852125,
+      "residual_ohm": 0.011886508768107262
+    },
+    {
+      "index": 2,
+      "temperature_C": 39.1,
+      "voltage_mV": 52.1,
+      "delta_resistance_ohm": 3.9437530216175154,
+      "resistance_ohm": 58.743753021617515,
+      "included_in_fit": true,
+      "fitted_resistance_ohm": 58.74266087816683,
+      "residual_ohm": 0.001092143450684091
+    },
+    {
+      "index": 3,
+      "temperature_C": 46.3,
+      "voltage_mV": 71.9,
+      "delta_resistance_ohm": 5.517988936348996,
+      "resistance_ohm": 60.317988936348996,
+      "included_in_fit": true,
+      "fitted_resistance_ohm": 60.30922384654448,
+      "residual_ohm": 0.008765089804519732
+    },
+    {
+      "index": 4,
+      "temperature_C": 50.0,
+      "voltage_mV": 81.3,
+      "delta_resistance_ohm": 6.280735884965108,
+      "resistance_ohm": 61.08073588496511,
+      "included_in_fit": true,
+      "fitted_resistance_ohm": 61.11426314973855,
+      "residual_ohm": -0.033527264773439924
+    },
+    {
+      "index": 5,
+      "temperature_C": 55.5,
+      "voltage_mV": 96.2,
+      "delta_resistance_ohm": 7.510699529847558,
+      "resistance_ohm": 62.310699529847554,
+      "included_in_fit": true,
+      "fitted_resistance_ohm": 62.31094319502702,
+      "residual_ohm": -0.00024366517946816657
+    },
+    {
+      "index": 6,
+      "temperature_C": 60.2,
+      "voltage_mV": 100.6,
+      "delta_resistance_ohm": 7.878919536944403,
+      "resistance_ohm": 62.6789195369444,
+      "included_in_fit": false,
+      "fitted_resistance_ohm": 63.33356068827354,
+      "residual_ohm": -0.6546411513291446
+    },
+    {
+      "index": 7,
+      "temperature_C": 64.5,
+      "voltage_mV": 110.7,
+      "delta_resistance_ohm": 8.732973439861802,
+      "resistance_ohm": 63.5329734398618,
+      "included_in_fit": false,
+      "fitted_resistance_ohm": 64.26914690549908,
+      "residual_ohm": -0.736173465637286
+    },
+    {
+      "index": 8,
+      "temperature_C": 70.5,
+      "voltage_mV": 134.4,
+      "delta_resistance_ohm": 10.786643233743412,
+      "resistance_ohm": 65.58664323374342,
+      "included_in_fit": true,
+      "fitted_resistance_ohm": 65.57461604581378,
+      "residual_ohm": 0.012027187929632532
+    }
+  ],
+  "temperature_fit": {
+    "n": 6,
+    "total_n": 8,
+    "slope_ohm_per_C": 0.21757819005245102,
+    "intercept_ohm": 50.23535364711599,
+    "alpha_per_C": 0.00433117663669403,
+    "alpha_reference_per_C": 0.00428,
+    "relative_error_percent": 1.1957158106081767,
+    "r_squared": 0.9999636010779399,
+    "reference_url": "https://www.guilcor.com/cu50"
+  }
+}

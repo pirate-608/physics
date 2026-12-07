@@ -1,0 +1,12 @@
+﻿experiment,record,index,r1_ohm,r2_ohm,rs_ohm,rs_swapped_ohm,delta_d_div,delta_rs_ohm,temperature_C,voltage_mV,reference_resistance_ohm
+balance,before_swap,1,200.0,200.0,224.3,,,,,,
+balance,after_swap,1,200.0,200.0,,224.3,30,0.1,,,
+temperature,reference,0,,,,,,,21.1,0.4,54.8
+temperature,measurement,1,,,,,,,33.1,35.4,
+temperature,measurement,2,,,,,,,39.1,52.1,
+temperature,measurement,3,,,,,,,46.3,71.9,
+temperature,measurement,4,,,,,,,50,81.3,
+temperature,measurement,5,,,,,,,55.5,96.2,
+temperature,measurement,6,,,,,,,60.2,100.6,
+temperature,measurement,7,,,,,,,64.5,110.7,
+temperature,measurement,8,,,,,,,70.5,134.4,
