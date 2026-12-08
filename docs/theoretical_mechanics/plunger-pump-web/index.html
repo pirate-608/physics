@@ -5,16 +5,22 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>单缸柱塞泵 · Unity 仿真</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="replay.css">
-  <script src="build-config.js" defer></script>
-  <script src="replay-data.js" defer></script>
-  <script src="replay.js" defer></script>
+  <link rel="stylesheet" href="replay.css?v=769666b52513">
+  <script src="build-config.js?v=769666b52513" defer></script>
+  <script src="replay-data.js?v=769666b52513" defer></script>
+  <script src="replay.js?v=769666b52513" defer></script>
 </head>
 <body>
   <main class="layout">
     <header class="page-title">
-      <p>理论力学 · 单缸柱塞泵</p>
-      <h1>恒力矩驱动下的转速波动与关节载荷</h1>
+      <div>
+        <p>理论力学 · 单缸柱塞泵</p>
+        <h1>恒力偶与恒速驱动仿真</h1>
+      </div>
+      <fieldset class="modes" aria-label="驱动模式">
+        <label><input type="radio" name="mode" value="torque" checked disabled>恒力偶</label>
+        <label><input type="radio" name="mode" value="servo" disabled>恒转速</label>
+      </fieldset>
     </header>
     <div class="dashboard">
       <section class="card scene" aria-label="曲柄滑块机构回放">
@@ -55,6 +61,10 @@
           <div><div class="metric-name">曲柄转角 <i>θ</i></div><p><output id="angle">—</output> <span>°</span></p></div>
           <div><div class="metric-name">曲柄转速</div><p><output id="rpm">—</output> <span>r/min</span></p></div>
         </div>
+        <div class="drive-readout" id="drive-readout">
+          <span><span id="torque-label">驱动力偶</span> <i>M</i><sub id="torque-symbol">0</sub></span>
+          <span class="drive-value"><span id="braking" hidden>制动</span> <output id="torque">—</output> N·m</span>
+        </div>
         <h3><span class="mark reaction"></span>A 点反力 <span class="on-body">连杆对曲柄</span></h3>
         <dl class="forces">
           <div><dt>水平分量 <i>F</i><sub>Ax</sub></dt><dd><output id="fax">—</output> N</dd></div>
@@ -71,6 +81,10 @@
           <h2 id="rpm-title">曲柄转速 <span>r/min</span></h2>
           <canvas id="rpm-plot" aria-label="一个稳态周期的曲柄转速曲线"></canvas>
         </section>
+        <section class="card trace" aria-labelledby="torque-title">
+          <h2 id="torque-title">驱动力偶 <span>N·m</span></h2>
+          <canvas id="torque-plot" aria-label="一个稳态周期的驱动力偶曲线"></canvas>
+        </section>
         <section class="card trace" aria-labelledby="parallel-title">
           <h2 id="parallel-title">A 点反力的沿杆分量 <span>N</span></h2>
           <canvas id="parallel-plot" aria-label="一个稳态周期的沿杆反力曲线"></canvas>
@@ -81,7 +95,7 @@
         </section>
       </div>
     </div>
-    <footer>驱动力偶 <i>M</i><sub>0</sub> = 0.95 N·m · Unity 回放牛顿–欧拉方程的稳态数值解</footer>
+    <footer>Unity 回放牛顿–欧拉方程的稳态数值解。两种模式按相同的周期平均转速比较。</footer>
   </main>
 </body>
 </html>

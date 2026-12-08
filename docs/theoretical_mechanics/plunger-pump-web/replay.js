@@ -1,41 +1,52 @@
 "use strict";
 
-const { phases, period, focusTime, radius, rodLength } = window.pumpData;
-const [, discharge] = phases;
-const switchTime = discharge[0][0];
+const { modes, focusAngle, radius, rodLength } = window.pumpData;
 const rpmPerRadPerSecond = 60 / (2 * Math.PI);
 const byId = id => document.getElementById(id);
 const canvas = byId("unity-canvas");
 const seek = byId("time");
 const play = byId("play");
 const speed = byId("speed");
-const controls = [seek, play, speed, byId("restart"), byId("focus")];
+const modeOptions = [...document.querySelectorAll('input[name="mode"]')];
+const controls = [seek, play, speed, byId("restart"), byId("focus"), ...modeOptions];
 const fields = Object.fromEntries(
-  ["clock", "phase", "angle", "rpm", "fax", "fay", "parallel", "perp", "gap", "fx"]
+  ["clock", "phase", "angle", "rpm", "torque", "fax", "fay", "parallel", "perp", "gap", "fx"]
     .map(id => [id, byId(id)])
 );
 
 let unity;
-let time = focusTime;
+let mode = modeOptions.find(option => option.checked).value;
+let cycle = modes[mode];
+let time = timeAtAngle(focusAngle);
 let animation = null;
 let previousTick;
-seek.max = period;
+seek.max = cycle.period;
 
-function sampleAt(t) {
-  const phase = t < switchTime ? 0 : 1;
-  const samples = phases[phase];
+function bracket(samples, column, value) {
   let low = 0;
   let high = samples.length - 1;
   while (high - low > 1) {
     const mid = Math.floor((low + high) / 2);
-    if (samples[mid][0] <= t) low = mid;
+    if (samples[mid][column] <= value) low = mid;
     else high = mid;
   }
+  return [samples[low], samples[high]];
+}
+
+function timeAtAngle(angle) {
+  const { phases } = cycle;
+  const stroke = angle < phases[1][0][1] ? phases[0] : phases[1];
+  const [a, b] = bracket(stroke, 1, angle);
+  return a[0] + (angle - a[1]) / (b[1] - a[1]) * (b[0] - a[0]);
+}
+
+function sampleAt(t) {
+  const { phases } = cycle;
+  const phase = t < phases[1][0][0] ? 0 : 1;
   // Interpolate within one stroke so the load can jump at the stroke boundary.
-  const a = samples[low];
-  const b = samples[high];
+  const [a, b] = bracket(phases[phase], 0, t);
   const fraction = (t - a[0]) / (b[0] - a[0]);
-  const [, theta, omega, fx, fax, fay] = a.map((value, i) => value + fraction * (b[i] - value));
+  const [, theta, omega, fx, fax, fay, , , torque] = a.map((value, i) => value + fraction * (b[i] - value));
   const ax = radius * Math.cos(theta);
   const ay = radius * Math.sin(theta);
   const d = Math.sqrt(rodLength ** 2 - ay ** 2);
@@ -43,12 +54,14 @@ function sampleAt(t) {
   const along = (d * fax - ay * fay) / rodLength;
   const normal = (ay * fax + d * fay) / rodLength;
   const gap = Math.atan2(Math.abs(normal), Math.abs(along));
-  return { phase, theta, omega, ax, ay, bx, fx, fax, fay, along, normal, gap };
+  return { phase, theta, omega, ax, ay, bx, fx, fax, fay, along, normal, gap, torque };
 }
 
 const charts = [
   { canvas: byId("rpm-plot"), value: row => row[2] * rpmPerRadPerSecond,
     ticks: [200, 240, 280], color: "#146256", current: s => s.omega * rpmPerRadPerSecond },
+  { canvas: byId("torque-plot"), value: row => row[8],
+    ticks: [-0.5, 0, 1, 2, 3], color: "#2c637c", current: s => s.torque },
   { canvas: byId("parallel-plot"), value: row => row[7],
     ticks: [-120, -80, -40, 0, 40], color: "#7839a1", current: s => s.along },
   { canvas: byId("perp-plot"), value: row => row[6],
@@ -56,6 +69,7 @@ const charts = [
 ];
 
 function drawPlot(chart, current) {
+  const { phases, period } = cycle;
   const { canvas: plot, ticks, color } = chart;
   const w = plot.clientWidth;
   const h = plot.clientHeight;
@@ -73,7 +87,8 @@ function drawPlot(chart, current) {
   const y = value => bottom - (value - yMin) / (yMax - yMin) * (bottom - top);
 
   g.fillStyle = "#fcf4ef";
-  g.fillRect(x(switchTime), top, right - x(switchTime), bottom - top);
+  const transition = x(phases[1][0][0]);
+  g.fillRect(transition, top, right - transition, bottom - top);
   g.font = "11px system-ui";
   g.textBaseline = "middle";
   g.textAlign = "right";
@@ -89,18 +104,21 @@ function drawPlot(chart, current) {
     g.fillText(tick, left - 6, py);
   }
   g.textAlign = "center";
-  for (let ms = 0; ms <= 250; ms += 50) g.fillText(ms, x(ms / 1000), h - 14);
+  for (let ms = 0; ms <= 1000 * period; ms += 50) g.fillText(ms, x(ms / 1000), h - 14);
   g.textAlign = "right";
   g.fillText("ms", w, h - 6);
 
   g.strokeStyle = color;
   g.lineWidth = 1.65;
-  for (const stroke of phases) {
-    g.beginPath();
-    g.moveTo(x(stroke[0][0]), y(chart.value(stroke[0])));
-    for (const row of stroke.slice(1)) g.lineTo(x(row[0]), y(chart.value(row)));
-    g.stroke();
+  if (chart.trace?.cycle !== cycle || chart.trace.w !== w || chart.trace.h !== h) {
+    const curve = new Path2D();
+    for (const stroke of phases) {
+      curve.moveTo(x(stroke[0][0]), y(chart.value(stroke[0])));
+      for (const row of stroke.slice(1)) curve.lineTo(x(row[0]), y(chart.value(row)));
+    }
+    chart.trace = { cycle, w, h, curve };
   }
+  g.stroke(chart.trace.curve);
   const now = x(time);
   g.strokeStyle = "#596e80";
   g.lineWidth = 1;
@@ -120,12 +138,17 @@ function showSample() {
   const s = sampleAt(time);
   const degrees = radians => radians * 180 / Math.PI;
   seek.value = time;
-  fields.clock.value = `${(1000 * time).toFixed(2)} / ${(1000 * period).toFixed(2)} ms`;
+  fields.clock.value = `${(1000 * time).toFixed(2)} / ${(1000 * cycle.period).toFixed(2)} ms`;
   seek.setAttribute("aria-valuetext", `${(1000 * time).toFixed(2)} 毫秒`);
   fields.phase.textContent = s.phase ? "排液" : "吸液";
   fields.phase.dataset.phase = s.phase ? "discharge" : "suction";
   fields.angle.value = degrees(s.theta).toFixed(2);
-  fields.rpm.value = (s.omega * rpmPerRadPerSecond).toFixed(1);
+  fields.rpm.value = (s.omega * rpmPerRadPerSecond).toFixed(2);
+  fields.torque.value = s.torque.toFixed(3);
+  byId("torque-label").textContent = mode === "servo" ? "伺服力偶目标值" : "驱动力偶";
+  byId("torque-symbol").textContent = mode === "servo" ? "s" : "0";
+  byId("braking").hidden = s.torque >= 0;
+  byId("drive-readout").dataset.braking = String(s.torque < 0);
   fields.fax.value = s.fax.toFixed(2);
   fields.fay.value = s.fay.toFixed(2);
   fields.parallel.value = s.along.toFixed(2);
@@ -159,7 +182,7 @@ function pause() {
 
 function tick(now) {
   if (previousTick !== undefined) {
-    time = (time + Math.min(100, now - previousTick) * Number(speed.value) / 1000) % period;
+    time = (time + Math.min(100, now - previousTick) * Number(speed.value) / 1000) % cycle.period;
     showSample();
   }
   previousTick = now;
@@ -179,9 +202,25 @@ play.addEventListener("click", () => {
     animation = requestAnimationFrame(tick);
   }
 });
-seek.addEventListener("input", () => jumpTo(Number(seek.value)));
+seek.addEventListener("input", () => {
+  const value = seek.valueAsNumber;
+  const transition = cycle.phases[1][0][0];
+  // The browser may round a range input's value at a stroke boundary.
+  jumpTo(Math.abs(value - transition) < 1e-12 ? transition : value);
+});
 byId("restart").addEventListener("click", () => jumpTo(0));
-byId("focus").addEventListener("click", () => jumpTo(focusTime));
+byId("focus").addEventListener("click", () => jumpTo(timeAtAngle(focusAngle)));
+for (const option of modeOptions) {
+  option.addEventListener("change", () => {
+    const { theta } = sampleAt(time);
+    mode = option.value;
+    cycle = modes[mode];
+    seek.max = cycle.period;
+    time = timeAtAngle(theta);
+    previousTick = undefined;
+    showSample();
+  });
+}
 new ResizeObserver(showSample).observe(document.querySelector(".dashboard"));
 showSample();
 
